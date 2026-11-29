@@ -20,8 +20,10 @@ string CsvQuoted(string value)
 void OnStart()
 {
    const string csvName = "algin_mt5_nov2025_anchors.csv";
+   const string candidateName = "algin_mt5_dec18_cpi_candidates.csv";
    const string markerName = "algin_mt5_nov2025_anchors.complete";
-   if(FileIsExist(csvName, FILE_COMMON) || FileIsExist(markerName, FILE_COMMON))
+   if(FileIsExist(csvName, FILE_COMMON) || FileIsExist(candidateName, FILE_COMMON) ||
+      FileIsExist(markerName, FILE_COMMON))
    {
       Print("MT5_NOV2025_STALE_OUTPUT_REFUSED");
       return;
@@ -56,8 +58,19 @@ void OnStart()
       Print("MT5_NOV2025_CSV_UNAVAILABLE");
       return;
    }
+   int candidates = FileOpen(candidateName, FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_COMMON, 0, CP_UTF8);
+   if(candidates == INVALID_HANDLE)
+   {
+      FileClose(csv);
+      FileDelete(csvName, FILE_COMMON);
+      Print("MT5_NOV2025_CPI_CANDIDATE_FILE_UNAVAILABLE");
+      return;
+   }
    bool complete = FileWriteString(csv,
       "schema_version,window_server_date,source_currency,value_id,event_id,server_time,time_mode_code,event_code,event_name,anchor_status,source_day_event_codes\r\n") > 0;
+   complete = (FileWriteString(candidates,
+      "schema_version,window_server_date,source_currency,value_id,event_id,server_time,time_mode_code,event_code,event_name\r\n") > 0) && complete;
+   int candidateCount = 0;
    for(int day = 0; day < ANCHOR_COUNT; day++)
    {
       if(day > 0) Sleep(1000);
@@ -94,6 +107,18 @@ void OnStart()
             }
             if(StringLen(dayCodes) > 0) dayCodes += ";";
             dayCodes += event.event_code;
+            if(StringFind(event.event_code, "consumer-price") >= 0 ||
+               StringFind(event.event_code, "cpi") >= 0)
+            {
+               string detail = "1," + CsvQuoted(TimeToString(days[day], TIME_DATE)) +
+                               ",USD," + (string)values[i].id + "," +
+                               (string)values[i].event_id + "," +
+                               CsvQuoted(TimeToString(values[i].time, TIME_DATE|TIME_SECONDS)) + "," +
+                               (string)((int)event.time_mode) + "," +
+                               CsvQuoted(event.event_code) + "," + CsvQuoted(event.name) + "\r\n";
+               if(FileWriteString(candidates, detail) <= 0) dayOk = false;
+               candidateCount++;
+            }
          }
          if(event.event_code != codes[day]) continue;
          matches++;
@@ -125,6 +150,13 @@ void OnStart()
    }
    FileFlush(csv);
    FileClose(csv);
+   FileFlush(candidates);
+   FileClose(candidates);
+   if(candidateCount <= 0)
+   {
+      Print("MT5_NOV2025_CPI_CANDIDATE_INVENTORY_EMPTY");
+      complete = false;
+   }
    if(!complete)
    {
       Print("MT5_NOV2025_INCOMPLETE_PARTIAL_UNVERIFIED");
@@ -134,6 +166,7 @@ void OnStart()
    if(marker == INVALID_HANDLE)
    {
       FileDelete(csvName, FILE_COMMON);
+      FileDelete(candidateName, FILE_COMMON);
       Print("MT5_NOV2025_MARKER_UNAVAILABLE");
       return;
    }
@@ -146,8 +179,10 @@ void OnStart()
    {
       FileDelete(markerName, FILE_COMMON);
       FileDelete(csvName, FILE_COMMON);
+      FileDelete(candidateName, FILE_COMMON);
       Print("MT5_NOV2025_MARKER_WRITE_FAILED");
       return;
    }
-   Print("MT5_NOV2025_FIVE_DAY_QUERIES_COMPLETE_CODE_ABSENCE_MAY_EXIST_SERVER_CLOCK_ONLY");
+   PrintFormat("MT5_NOV2025_FIVE_DAY_QUERIES_COMPLETE CPI_CANDIDATES=%d SERVER_CLOCK_ONLY",
+               candidateCount);
 }

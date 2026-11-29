@@ -117,9 +117,11 @@ jobs:
             Set-Content -LiteralPath $config -Encoding ascii
           $common = Join-Path $env:APPDATA 'MetaQuotes\Terminal\Common\Files'
           $csv = Join-Path $common 'algin_mt5_nov2025_anchors.csv'
+          $candidates = Join-Path $common 'algin_mt5_dec18_cpi_candidates.csv'
           $marker = Join-Path $common 'algin_mt5_nov2025_anchors.complete'
           $expected = [Text.Encoding]::UTF8.GetBytes("ALGIN_MT5_NOV2025_COMPLETE_V1`n")
-          if ((Test-Path -LiteralPath $csv) -or (Test-Path -LiteralPath $marker)) {
+          if ((Test-Path -LiteralPath $csv) -or (Test-Path -LiteralPath $candidates) -or
+              (Test-Path -LiteralPath $marker)) {
             throw 'MT5_NOV2025_STALE_OUTPUT_REFUSED'
           }
           $process = $null
@@ -128,9 +130,11 @@ jobs:
             $deadline = [DateTime]::UtcNow.AddSeconds(180)
             $complete = $false
             while ([DateTime]::UtcNow -lt $deadline) {
-              if ((Test-Path -LiteralPath $csv) -and (Test-Path -LiteralPath $marker)) {
+              if ((Test-Path -LiteralPath $csv) -and (Test-Path -LiteralPath $candidates) -and
+                  (Test-Path -LiteralPath $marker)) {
                 try {
                   if ((Get-Item -LiteralPath $csv).Length -gt 0 -and
+                      (Get-Item -LiteralPath $candidates).Length -gt 0 -and
                       [Convert]::ToHexString([IO.File]::ReadAllBytes($marker)) -ceq
                       [Convert]::ToHexString($expected)) {
                     $complete = $true
@@ -148,6 +152,7 @@ jobs:
               throw 'MT5_NOV2025_INCOMPLETE_NO_UTC_CLAIM'
             }
             Copy-Item -LiteralPath $csv -Destination (Join-Path $evidence 'algin_mt5_nov2025_anchors.csv')
+            Copy-Item -LiteralPath $candidates -Destination (Join-Path $evidence 'algin_mt5_dec18_cpi_candidates.csv')
             Copy-Item -LiteralPath $marker -Destination (Join-Path $evidence 'algin_mt5_nov2025_anchors.complete')
             Set-Content -LiteralPath (Join-Path $evidence 'status.txt') -Value 'COMPLETE: FIVE_RAW_SERVER_CLOCK_ANCHORS; UTC_NOT_ATTESTED'
             Write-Host 'MT5_NOV2025_FIVE_DATE_EXPORT_COMPLETE; SERVER_TIME_ONLY'
@@ -158,6 +163,9 @@ jobs:
             }
             if ((Test-Path -LiteralPath $csv) -and !(Test-Path -LiteralPath $marker)) {
               Copy-Item -LiteralPath $csv -Destination (Join-Path $evidence 'nov2025-UNVERIFIED-PARTIAL.csv')
+            }
+            if ((Test-Path -LiteralPath $candidates) -and !(Test-Path -LiteralPath $marker)) {
+              Copy-Item -LiteralPath $candidates -Destination (Join-Path $evidence 'dec18-candidates-UNVERIFIED-PARTIAL.csv')
             }
             $logs = Join-Path $install 'MQL5\Logs'
             if (Test-Path -LiteralPath $logs) {
@@ -208,6 +216,7 @@ jobs:
         run: |
           python -u -m analytics.mt5_calendar_nov2025_probe \
             --csv "$RUNNER_TEMP/category30-nov2025-raw/algin_mt5_nov2025_anchors.csv" \
+            --candidates-csv "$RUNNER_TEMP/category30-nov2025-raw/algin_mt5_dec18_cpi_candidates.csv" \
             --marker "$RUNNER_TEMP/category30-nov2025-raw/algin_mt5_nov2025_anchors.complete" \
             --bls-input "$RUNNER_TEMP/category30-official-bls/snapshots/bls-2025.html" \
             --bls-sha256 '06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1' \

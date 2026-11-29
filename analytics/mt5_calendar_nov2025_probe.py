@@ -5,6 +5,7 @@ No inferred timezone policy, historical news completeness, or trade execution.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import csv
 from hashlib import sha256
 import json
@@ -28,6 +29,67 @@ ANCHORS = (
     ("2025-12-16", "nonfarm-payrolls", "Employment Situation for "),
     ("2025-12-18", "consumer-price-index-mm", "Consumer Price Index for "),
 )
+DEC18_DAY = "2025-12-18"
+
+
+def analyze_dec18_candidates(raw: bytes, anchor_report: dict):
+    """Attest CPI-related metadata; never equate a plausible code to CPI m/m."""
+    if not isinstance(raw, bytes) or not 0 < len(raw) <= 60_000:
+        raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_SIZE_INVALID")
+    try:
+        reader = csv.DictReader(raw.decode("utf-8-sig").splitlines(), strict=True)
+        if reader.fieldnames != list(HEADER):
+            raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_SCHEMA_INVALID")
+        rows = list(reader)
+    except (UnicodeDecodeError, csv.Error) as exc:
+        raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_CSV_INVALID") from exc
+    if not 0 < len(rows) <= 30:
+        raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_COUNT_INVALID")
+    anchor = next((e for e in anchor_report["anchors"] if e["day"] == DEC18_DAY), None)
+    if anchor is None:
+        raise Mt5UtcCalibrationError("MT5_DEC18_CPI_ANCHOR_UNAVAILABLE")
+    official = _utc_instant(anchor["official_bls_utc"])
+    inventory = Counter(anchor.get("source_day_event_codes", []))
+    seen = set()
+    candidates = []
+    for row in rows:
+        if None in row or any(value is None for value in row.values()):
+            raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_MALFORMED")
+        code = row["event_code"]
+        if (row["schema_version"] != "1" or row["source_currency"] != "USD" or
+                row["window_server_date"] != "2025.12.18" or
+                not ("consumer-price" in code or "cpi" in code)):
+            raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_IDENTITY_INVALID")
+        value_id = _positive_id(row["value_id"])
+        _positive_id(row["event_id"])
+        if value_id in seen:
+            raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_DUPLICATE")
+        seen.add(value_id)
+        if inventory:
+            inventory[code] -= 1
+            if inventory[code] < 0:
+                raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_NOT_IN_SOURCE_INVENTORY")
+        if not 0 < len(row["event_name"]) <= 200:
+            raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_NAME_INVALID")
+        if row["time_mode_code"] not in ("0", "1", "2", "3"):
+            raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_TIME_MODE_INVALID")
+        server = _server_clock(row["server_time"])
+        if server.strftime("%Y-%m-%d") != DEC18_DAY:
+            raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_TIME_DATE_INVALID")
+        offset = None
+        if row["time_mode_code"] == "0":
+            offset = int((server - official.replace(tzinfo=None)).total_seconds())
+            if abs(offset) > 14 * 3600 or offset % 3600:
+                raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_OFFSET_INVALID")
+        candidates.append({
+            "event_code": code, "event_name": row["event_name"],
+            "event_id": row["event_id"], "value_id": row["value_id"],
+            "mt5_time_mode_code": row["time_mode_code"],
+            "mt5_server_time": row["server_time"],
+            "server_minus_official_cpi_utc_seconds": offset,
+            "identity_as_cpi_mm_certified": False,
+        })
+    return candidates
 
 
 def analyze_nov2025(raw: bytes, marker: bytes, bls_events: list[dict], *, bls_sha: str):
@@ -134,6 +196,7 @@ def analyze_nov2025(raw: bytes, marker: bytes, bls_events: list[dict], *, bls_sh
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", required=True, type=Path)
+    parser.add_argument("--candidates-csv", required=True, type=Path)
     parser.add_argument("--marker", required=True, type=Path)
     parser.add_argument("--bls-input", required=True, type=Path)
     parser.add_argument("--bls-sha256", required=True)
@@ -144,12 +207,17 @@ def main(argv=None):
     parsed, _ = parse_bls_year(official_raw, 2025)
     report = analyze_nov2025(args.csv.read_bytes(), args.marker.read_bytes(), parsed,
                              bls_sha=digest)
+    candidates_raw = args.candidates_csv.read_bytes()
+    report["dec18_candidate_csv_sha256"] = sha256(candidates_raw).hexdigest()
+    report["dec18_cpi_related_candidates"] = analyze_dec18_candidates(candidates_raw, report)
+    report["dec18_cpi_mm_alternative_identity_certified"] = False
     _write_new(args.output, (json.dumps(report, sort_keys=True, indent=2) + "\n").encode())
     print("MT5_NOV2025_ANOMALY_RESEARCH_ONLY " + json.dumps({
         "anchor_count": report["anchor_count"],
         "available_anchors": report["available_anchor_count"],
         "code_absent_days": report["expected_code_absent_days"],
         "unique_offsets_seconds": report["unique_observed_offsets_seconds"],
+        "dec18_cpi_related_candidates": len(report["dec18_cpi_related_candidates"]),
         "backtest_permitted": False,
     }, sort_keys=True), flush=True)
 
