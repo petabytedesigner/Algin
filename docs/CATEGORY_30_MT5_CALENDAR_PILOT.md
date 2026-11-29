@@ -165,6 +165,46 @@ The live news filter and historical P/L backtest must **remain disabled** until
 the timezone anomaly, collection completeness and as-known-then semantics are
 addressed in separate acceptance gates.
 
+### Targeted November–December 2025 anomaly investigation
+
+The separate read-only workflow
+[`category30-mt5-nov2025-anomaly.yml`](../.github/workflows/category30-mt5-nov2025-anomaly.yml)
+is isolated from the established 20-anchor gate. Its
+[verified GitHub Actions run 46304619968](https://github.com/petabytedesigner/Algin/actions/runs/46304619968)
+completed all three jobs and independently matched five BLS publication dates
+to a fresh MetaQuotes-Demo snapshot. It preserved both the full five-day
+query-status evidence and the pinned official-source comparison artifact.
+
+| Official BLS release | MT5 expected code | MT5 server minus official UTC |
+| --- | --- | --- |
+| 24 Oct 2025 CPI | `consumer-price-index-mm` | +2 hours |
+| 20 Nov 2025 NFP | `nonfarm-payrolls` | **+1 hour** |
+| 25 Nov 2025 PPI | `producer-price-index-mm` | **+1 hour** |
+| 16 Dec 2025 NFP | `nonfarm-payrolls` | +2 hours |
+| 18 Dec 2025 CPI | `consumer-price-index-mm` | **Expected code absent** |
+
+On 18 December MT5 returned **26 USD event values**, but none matched the
+specified CPI m/m code. The MQL5 exporter explicitly reported
+`CODE_ABSENT_FROM_NONEMPTY_DAY`, with **no invented event ID or timestamp**.
+This does **not** establish that there was no CPI publication or that MT5 has
+no other CPI code on that date; the full event-code inventory needs a separate
+check. The independent official BLS calendar confirms the publication at
+08:30 EST (13:30 UTC), while the MT5 expected code was not found.
+
+Official BLS release headers also explicitly attest the 08:30 ET publication
+times for the exceptional [20 November employment report](https://www.bls.gov/news.release/archives/empsit_11202025.htm)
+and [25 November producer price report](https://www.bls.gov/news.release/archives/ppi_11252025.htm).
+Their shared one-hour discrepancy is **reproducible across two different MT5
+event codes**, rather than a single anomalous payroll event. The exact cause
+remains unknown. A relationship with unusually rescheduled US releases is a
+*hypothesis*, not an established platform rule.
+
+**Acceptance consequence:** no universal MT5 server-to-UTC offset should be
+applied to the 2023–2026 calendar; no missing expected code may silently mean
+``no high-impact news``. Next research must inspect the 18 December source
+event-code inventory and independently characterize the historical clock
+semantics before collecting/normalizing the full USD/EUR calendar.
+
 The Windows runner has no guaranteed interactive desktop. The launch and data
 availability are empirical questions: the workflow is only successful when
 it actually produces a complete, validated CSV, not simply when MT5 installs.
