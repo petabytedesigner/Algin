@@ -8,9 +8,11 @@ on:
       - .github/workflows/category30-mt5-calendar-pilot.yml
       - analytics/mt5_calendar_raw_probe.py
       - analytics/mt5_calendar_utc_probe.py
+      - analytics/mt5_calendar_dst_probe.py
       - research/mt5_calendar/**
       - tests/test_category30_mt5_calendar_raw_probe.py
       - tests/test_category30_mt5_utc_probe.py
+      - tests/test_category30_mt5_dst_probe.py
       - docs/CATEGORY_30_MT5_CALENDAR_PILOT.md
   pull_request:
     branches: [main]
@@ -18,9 +20,11 @@ on:
       - .github/workflows/category30-mt5-calendar-pilot.yml
       - analytics/mt5_calendar_raw_probe.py
       - analytics/mt5_calendar_utc_probe.py
+      - analytics/mt5_calendar_dst_probe.py
       - research/mt5_calendar/**
       - tests/test_category30_mt5_calendar_raw_probe.py
       - tests/test_category30_mt5_utc_probe.py
+      - tests/test_category30_mt5_dst_probe.py
       - docs/CATEGORY_30_MT5_CALENDAR_PILOT.md
   workflow_dispatch:
 
@@ -45,6 +49,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_category30_mt5_calendar_raw_probe.py -v
           python -m unittest discover -s tests -p test_category30_mt5_utc_probe.py -v
+          python -m unittest discover -s tests -p test_category30_mt5_dst_probe.py -v
 
   mt5_demo_calendar_research:
     # Research branch only: Investor login on an isolated demo account.
@@ -221,6 +226,94 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'MT5_CALENDAR_RAW_VALIDATION_FAILED' }
           Write-Host 'MT5_RAW_CALENDAR_VALIDATED; SERVER_CLOCK_ONLY; BACKTEST_NOT_PERMITTED'
 
+      - name: Compile separate read-only 2023 DST anchor probe
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installPath = Join-Path $env:RUNNER_TEMP 'algin-mt5'
+          $editor = Join-Path $installPath 'metaeditor64.exe'
+          $script = Join-Path $installPath 'MQL5\Scripts\AlginCalendarDstProbe.mq5'
+          $evidence = Join-Path $env:RUNNER_TEMP 'algin-mt5-preflight-evidence'
+          Copy-Item -LiteralPath 'research/mt5_calendar/AlginCalendarDstProbe.mq5' -Destination $script
+          $compile = Start-Process -FilePath $editor -ArgumentList @("/compile:`"$script`"", '/log') -PassThru
+          if (!$compile.WaitForExit(90000)) {
+            Stop-Process -Id $compile.Id -Force
+            throw 'MT5_DST_SCRIPT_COMPILER_TIMEOUT'
+          }
+          $log = [IO.Path]::ChangeExtension($script, '.log')
+          $ex5 = [IO.Path]::ChangeExtension($script, '.ex5')
+          if (Test-Path -LiteralPath $log) {
+            Copy-Item -LiteralPath $log -Destination (Join-Path $evidence 'mt5-dst-compile.log')
+          }
+          $compiled = (Test-Path -LiteralPath $log) -and
+            [bool](Select-String -LiteralPath $log -Pattern 'Result:\s*0 errors,\s*0 warnings' -Quiet) -and
+            (Test-Path -LiteralPath $ex5) -and ((Get-Item -LiteralPath $ex5).Length -gt 0)
+          if (!$compiled) { throw 'MT5_DST_SCRIPT_COMPILATION_FAILED' }
+          Write-Host 'MT5_DST_READ_ONLY_SCRIPT_COMPILED; NO_BROKER_WRITES'
+
+      - name: Export eight bounded cross-DST anchor days on MT5 Demo
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installPath = Join-Path $env:RUNNER_TEMP 'algin-mt5'
+          $terminal = Join-Path $installPath 'terminal64.exe'
+          $config = Join-Path $env:RUNNER_TEMP 'algin-mt5-dst-connection.ini'
+          $source = Get-Content -LiteralPath 'research/mt5_calendar/demo_connection.ini' -Raw
+          if (!$source.Contains('Script=AlginCalendarPilot')) { throw 'MT5_DST_SCRIPT_STARTUP_CONFIG_MISSING' }
+          $source.Replace('Script=AlginCalendarPilot', 'Script=AlginCalendarDstProbe') |
+            Set-Content -LiteralPath $config -Encoding ascii
+          $common = Join-Path $env:APPDATA 'MetaQuotes\Terminal\Common\Files'
+          $csv = Join-Path $common 'algin_mt5_dst_anchors_2023.csv'
+          $marker = Join-Path $common 'algin_mt5_dst_anchors_2023.complete'
+          $evidence = Join-Path $env:RUNNER_TEMP 'algin-mt5-preflight-evidence'
+          $expected = [Text.Encoding]::UTF8.GetBytes("ALGIN_MT5_DST_ANCHORS_COMPLETE_V1`n")
+          if ((Test-Path -LiteralPath $csv) -or (Test-Path -LiteralPath $marker)) {
+            throw 'MT5_DST_STALE_OUTPUT_REFUSED'
+          }
+          $process = $null
+          try {
+            $process = Start-Process -FilePath $terminal -ArgumentList @('/portable', "/config:`"$config`"") -PassThru
+            $deadline = [DateTime]::UtcNow.AddSeconds(240)
+            $complete = $false
+            while ([DateTime]::UtcNow -lt $deadline) {
+              if ((Test-Path -LiteralPath $csv) -and (Test-Path -LiteralPath $marker)) {
+                try {
+                  if ((Get-Item -LiteralPath $csv).Length -gt 0 -and
+                      [Convert]::ToHexString([IO.File]::ReadAllBytes($marker)) -ceq
+                      [Convert]::ToHexString($expected)) {
+                    $complete = $true
+                    break
+                  }
+                }
+                catch [IO.IOException] { }
+              }
+              if ($process.HasExited) { break }
+              Start-Sleep -Seconds 5
+              $process.Refresh()
+            }
+            if (!$complete) {
+              Set-Content -LiteralPath (Join-Path $evidence 'dst-export-status.txt') -Value 'BLOCKED: DST_EXPORT_NOT_COMPLETE'
+              throw 'MT5_DST_EXPORT_NOT_COMPLETED'
+            }
+            Copy-Item -LiteralPath $csv -Destination (Join-Path $evidence 'algin_mt5_dst_anchors_2023.csv')
+            Copy-Item -LiteralPath $marker -Destination (Join-Path $evidence 'algin_mt5_dst_anchors_2023.complete')
+            Set-Content -LiteralPath (Join-Path $evidence 'dst-export-status.txt') -Value 'COMPLETE: RAW_SERVER_CLOCK_ONLY; UTC_NOT_YET_CORRELATED'
+            Write-Host 'MT5_DST_EIGHT_ANCHOR_DAYS_EXPORTED; NO_UTC_CLAIM'
+          }
+          finally {
+            if ($process -and !$process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+            $journalDir = Join-Path $installPath 'MQL5\Logs'
+            if (Test-Path -LiteralPath $journalDir) {
+              $messages = @(Get-ChildItem -LiteralPath $journalDir -Filter '*.log' -File |
+                Sort-Object LastWriteTime -Descending | Select-Object -First 2 |
+                Select-String -Pattern 'MT5_DST_PILOT_' | ForEach-Object { $_.Line })
+              if ($messages.Count -gt 0) {
+                Set-Content -LiteralPath (Join-Path $evidence 'dst-pilot-diagnostics.txt') -Value $messages
+              }
+            }
+            if (Test-Path -LiteralPath $config) { Remove-Item -LiteralPath $config -Force }
+          }
+
       - name: Retain compiler and bounded calendar research evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -242,7 +335,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Check official UTC anchor comparison contract offline
-        run: python -m unittest discover -s tests -p test_category30_mt5_utc_probe.py -v
+        run: |
+          python -m unittest discover -s tests -p test_category30_mt5_utc_probe.py -v
+          python -m unittest discover -s tests -p test_category30_mt5_dst_probe.py -v
       - name: Retrieve validated MT5 source artifact from this run
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -266,6 +361,14 @@ jobs:
             --bls-snapshot "$RUNNER_TEMP/category30-mt5-utc/bls-2023.html" \
             --candidate-csv "$RUNNER_TEMP/category30-mt5-utc/january-2023-utc-candidates.csv" \
             --output "$RUNNER_TEMP/category30-mt5-utc/utc-anchor-report.json"
+      - name: Correlate 2023 spring and autumn DST days against official BLS UTC
+        run: |
+          python -u -m analytics.mt5_calendar_dst_probe \
+            --csv "$RUNNER_TEMP/category30-mt5-evidence/algin_mt5_dst_anchors_2023.csv" \
+            --marker "$RUNNER_TEMP/category30-mt5-evidence/algin_mt5_dst_anchors_2023.complete" \
+            --bls-input "$RUNNER_TEMP/category30-verified-bls/snapshots/bls-2023.html" \
+            --expected-bls-sha256 '2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa' \
+            --output "$RUNNER_TEMP/category30-mt5-utc/2023-cross-dst-anchor-report.json"
       - name: Retain independent UTC anchor research evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

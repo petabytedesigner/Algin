@@ -68,6 +68,20 @@ Only precisely timed rows receive candidate UTC values; untimed/estimated
 rows receive empty UTC. The research CSV is **not** connected to the production
 news filter or to backtest returns.
 
+## Next research stage: 2023 cross-DST anchors
+
+`AlginCalendarDstProbe.mq5` independently requests **eight single-day windows**
+around spring and autumn 2023 releases (March 10/14/15, April 7, October
+6/12, November 3/14). It uses the same read-only Demo constraints and
+separately named raw CSV/marker. The `analytics.mt5_calendar_dst_probe` gate
+matches exact MT5 event codes to dated releases in the pinned official BLS
+2023 snapshot, then records the server-minus-UTC offset for each day.
+
+Neither US nor European DST behavior is hard-coded as the broker's timezone
+rule: conflicting or unexpected offsets must remain visible. This probe does
+not establish exact DST transition instants or certify 2024–2026. A full
+calendar download is deferred until this evidence is reviewed.
+
 The Windows runner has no guaranteed interactive desktop. The launch and data
 availability are empirical questions: the workflow is only successful when
 it actually produces a complete, validated CSV, not simply when MT5 installs.
