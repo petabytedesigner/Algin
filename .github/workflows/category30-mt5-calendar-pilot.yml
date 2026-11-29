@@ -68,8 +68,11 @@ jobs:
             Stop-Process -Id $installResult.Id -Force
             throw 'MT5_INSTALLER_TIMED_OUT'
           }
-          if ($installResult.ExitCode -ne 0) { throw 'MT5_INSTALLER_NONZERO_EXIT' }
           $editor = Join-Path $installPath 'metaeditor64.exe'
+          Write-Host "MT5_INSTALLER_EXIT_CODE=$($installResult.ExitCode)"
+          Write-Host "MT5_INSTALL_DIRECTORY_EXISTS=$(Test-Path -LiteralPath $installPath)"
+          Write-Host "MT5_EDITOR_EXISTS=$(Test-Path -LiteralPath $editor)"
+          if ($installResult.ExitCode -ne 0) { throw 'MT5_INSTALLER_NONZERO_EXIT' }
           for ($i = 0; $i -lt 18 -and !(Test-Path -LiteralPath $editor); $i++) {
             Start-Sleep -Seconds 5
           }
