@@ -118,6 +118,13 @@ Even successful cross-year anchors would not prove point-in-time historic
 calendar availability, every EUR/USD release, or the broker's entire timezone
 transition policy. Full monthly collection remains a separate controlled stage.
 
+The first 2024–2026 trial stopped at the official 4 April 2025 Employment
+Situation date: MT5 returned **zero USD calendar entries** with no API error
+after ten earlier one-day queries. This is **not** proof of a no-news day.
+The bounded follow-up spaces out all twenty requests, retains sanitized
+per-day diagnostics and an explicitly **UNVERIFIED-PARTIAL** CSV if anything
+is missing, and still refuses a completion marker or UTC attestation.
+
 The Windows runner has no guaranteed interactive desktop. The launch and data
 availability are empirical questions: the workflow is only successful when
 it actually produces a complete, validated CSV, not simply when MT5 installs.

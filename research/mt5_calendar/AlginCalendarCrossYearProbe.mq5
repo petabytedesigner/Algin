@@ -75,26 +75,30 @@ void OnStart()
    }
    bool ok = FileWriteString(output,
       "schema_version,window_server_date,source_currency,value_id,event_id,server_time,time_mode_code,event_code,event_name\r\n") > 0;
-   for(int window = 0; window < ANCHOR_COUNT && ok; window++)
+   for(int window = 0; window < ANCHOR_COUNT; window++)
    {
+      // Bound the request rate and retain all missing-day diagnostics.
+      if(window > 0) Sleep(1000);
       MqlCalendarValue values[];
       ResetLastError();
       int count = CalendarValueHistory(values, dates[window], dates[window] + 86400, NULL, "USD");
       if(count <= 0)
       {
-         PrintFormat("MT5_CROSSYEAR_QUERY_UNAVAILABLE index=%d error=%d", window, GetLastError());
+         PrintFormat("MT5_CROSSYEAR_QUERY_UNAVAILABLE index=%d day=%s count=%d error=%d",
+                     window, TimeToString(dates[window], TIME_DATE), count, GetLastError());
          ok = false;
-         break;
+         continue;
       }
       int matches = 0;
-      for(int i = 0; i < ArraySize(values) && ok; i++)
+      bool windowOk = true;
+      for(int i = 0; i < ArraySize(values) && windowOk; i++)
       {
          MqlCalendarEvent event;
          ResetLastError();
          if(!CalendarEventById(values[i].event_id, event))
          {
             PrintFormat("MT5_CROSSYEAR_METADATA_UNAVAILABLE index=%d error=%d", window, GetLastError());
-            ok = false;
+            windowOk = false;
             break;
          }
          if(event.event_code != codes[window]) continue;
@@ -102,7 +106,7 @@ void OnStart()
          if((int)event.time_mode != 0)
          {
             PrintFormat("MT5_CROSSYEAR_ANCHOR_NOT_TIMED index=%d", window);
-            ok = false;
+            windowOk = false;
             break;
          }
          string line = "1," + CsvQuoted(TimeToString(dates[window], TIME_DATE)) +
@@ -113,21 +117,24 @@ void OnStart()
          if(FileWriteString(output, line) <= 0)
          {
             PrintFormat("MT5_CROSSYEAR_CSV_WRITE_FAILED index=%d", window);
-            ok = false;
+            windowOk = false;
          }
       }
+      PrintFormat("MT5_CROSSYEAR_WINDOW index=%d day=%s values=%d anchor_matches=%d",
+                  window, TimeToString(dates[window], TIME_DATE), count, matches);
       if(matches != 1)
       {
          PrintFormat("MT5_CROSSYEAR_AMBIGUOUS_ANCHOR index=%d count=%d", window, matches);
-         ok = false;
+         windowOk = false;
       }
+      if(!windowOk) ok = false;
    }
    FileFlush(output);
    FileClose(output);
    if(!ok)
    {
-      FileDelete(OUTPUT_CSV, FILE_COMMON);
-      Print("MT5_CROSSYEAR_INCOMPLETE_NO_MARKER");
+      // Retain partial records for diagnosis, without a completion marker.
+      Print("MT5_CROSSYEAR_INCOMPLETE_NO_MARKER_PARTIAL_DIAGNOSTIC_ONLY");
       return;
    }
 

@@ -395,6 +395,9 @@ jobs:
           }
           finally {
             if ($process -and !$process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+            if ((Test-Path -LiteralPath $csv) -and !(Test-Path -LiteralPath $marker)) {
+              Copy-Item -LiteralPath $csv -Destination (Join-Path $evidence 'crossyear-UNVERIFIED-PARTIAL.csv')
+            }
             $journalDir = Join-Path $installPath 'MQL5\Logs'
             if (Test-Path -LiteralPath $journalDir) {
               $messages = @(Get-ChildItem -LiteralPath $journalDir -Filter '*.log' -File |
