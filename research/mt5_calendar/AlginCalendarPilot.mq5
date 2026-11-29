@@ -115,15 +115,29 @@ void OnStart()
       return;
    }
 
-   int marker = FileOpen(COMPLETE_MARKER, FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_COMMON, 0, CP_UTF8);
+   // Binary output avoids a text-file BOM/newline conversion in the evidence
+   // sentinel; the Python validator requires exact bytes.
+   int marker = FileOpen(COMPLETE_MARKER, FILE_WRITE|FILE_BIN|FILE_COMMON);
    if(marker == INVALID_HANDLE)
    {
       FileDelete(OUTPUT_CSV, FILE_COMMON);
       Print("MT5_PILOT_COMPLETION_MARKER_UNAVAILABLE");
       return;
    }
-   FileWriteString(marker, "ALGIN_MT5_CALENDAR_EXPORT_COMPLETE_V1\n");
+   uchar markerBytes[];
+   int markerLength = StringToCharArray("ALGIN_MT5_CALENDAR_EXPORT_COMPLETE_V1\n",
+                                        markerBytes, 0, -1, CP_UTF8);
+   bool markerWritten = markerLength > 1 &&
+                        FileWriteArray(marker, markerBytes, 0, markerLength-1) == markerLength-1;
+   FileFlush(marker);
    FileClose(marker);
+   if(!markerWritten)
+   {
+      FileDelete(COMPLETE_MARKER, FILE_COMMON);
+      FileDelete(OUTPUT_CSV, FILE_COMMON);
+      Print("MT5_PILOT_COMPLETION_MARKER_WRITE_FAILED");
+      return;
+   }
    PrintFormat("MT5_PILOT_COMPLETE USD=%d EUR=%d SERVER_TIME_ONLY UTC_NOT_ATTESTED",
                usd_count, eur_count);
 }

@@ -39,6 +39,9 @@
    CSV/marker, bad schema, login failure or terminal shutdown **fails the job**;
    no fabricated or empty fallback is permitted. Runner-side config is removed
    after the process finishes or times out.
+   The completion marker uses exact UTF-8 bytes in binary mode, and the runner
+   waits for the full marker rather than merely for a file to appear. Raw files
+   remain in diagnostic artifacts even if schema validation fails.
 
 The Windows runner has no guaranteed interactive desktop. The launch and data
 availability are empirical questions: the workflow is only successful when

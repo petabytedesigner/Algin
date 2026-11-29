@@ -129,6 +129,7 @@ jobs:
           $csv = Join-Path $commonFiles 'algin_mt5_calendar_raw.csv'
           $marker = Join-Path $commonFiles 'algin_mt5_calendar.complete'
           $evidenceDir = Join-Path $env:RUNNER_TEMP 'algin-mt5-preflight-evidence'
+          $expectedMarker = [Text.Encoding]::UTF8.GetBytes("ALGIN_MT5_CALENDAR_EXPORT_COMPLETE_V1`n")
           if (Test-Path -LiteralPath $csv) { throw 'MT5_STALE_RAW_EXPORT_REFUSED' }
           if (Test-Path -LiteralPath $marker) { throw 'MT5_STALE_COMPLETION_MARKER_REFUSED' }
           if (!(Test-Path -LiteralPath $terminal)) { throw 'MT5_TERMINAL_NOT_INSTALLED' }
@@ -142,8 +143,20 @@ jobs:
             $complete = $false
             while ([DateTime]::UtcNow -lt $deadline) {
               if ((Test-Path -LiteralPath $csv) -and (Test-Path -LiteralPath $marker)) {
-                $complete = $true
-                break
+                try {
+                  # Existence alone is unsafe: marker creation precedes its
+                  # complete write and flush, and the process may still run.
+                  $actualMarker = [IO.File]::ReadAllBytes($marker)
+                  $csvLength = (Get-Item -LiteralPath $csv).Length
+                  if ($csvLength -gt 0 -and
+                      [Convert]::ToHexString($actualMarker) -ceq [Convert]::ToHexString($expectedMarker)) {
+                    $complete = $true
+                    break
+                  }
+                }
+                catch [IO.IOException] {
+                  # Writer still holds the file; only bounded observation.
+                }
               }
               if ($process.HasExited) { break }
               Start-Sleep -Seconds 5
@@ -152,6 +165,10 @@ jobs:
             if (!$complete) {
               # Do not confuse absent evidence with an empty calendar.
               Set-Content -LiteralPath (Join-Path $evidenceDir 'calendar-pilot-status.txt') -Value 'BLOCKED: MT5_DEMO_CALENDAR_EXPORT_NOT_COMPLETED'
+              if (Test-Path -LiteralPath $marker) {
+                $markerBytes = [IO.File]::ReadAllBytes($marker)
+                Set-Content -LiteralPath (Join-Path $evidenceDir 'marker-bytes-hex.txt') -Value ([Convert]::ToHexString($markerBytes))
+              }
               throw 'MT5_DEMO_CALENDAR_EXPORT_NOT_COMPLETED'
             }
             Set-Content -LiteralPath (Join-Path $evidenceDir 'calendar-pilot-status.txt') -Value 'EXPORTED_RAW_SERVER_TIME; UTC_NOT_ATTESTED; BACKTEST_NOT_PERMITTED'
@@ -185,6 +202,9 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $commonFiles = Join-Path $env:APPDATA 'MetaQuotes\Terminal\Common\Files'
           $evidenceDir = Join-Path $env:RUNNER_TEMP 'algin-mt5-preflight-evidence'
+          # Preserve the untouched raw export even if validation rejects it.
+          Copy-Item -LiteralPath (Join-Path $commonFiles 'algin_mt5_calendar_raw.csv') -Destination (Join-Path $evidenceDir 'algin_mt5_calendar_raw.csv')
+          Copy-Item -LiteralPath (Join-Path $commonFiles 'algin_mt5_calendar.complete') -Destination (Join-Path $evidenceDir 'algin_mt5_calendar.complete')
           python -m analytics.mt5_calendar_raw_probe `
             --csv (Join-Path $commonFiles 'algin_mt5_calendar_raw.csv') `
             --marker (Join-Path $commonFiles 'algin_mt5_calendar.complete') `
@@ -192,8 +212,6 @@ jobs:
             --to-server '2023.02.01 00:00:00' `
             --output (Join-Path $evidenceDir 'raw-calendar-validation.json')
           if ($LASTEXITCODE -ne 0) { throw 'MT5_CALENDAR_RAW_VALIDATION_FAILED' }
-          Copy-Item -LiteralPath (Join-Path $commonFiles 'algin_mt5_calendar_raw.csv') -Destination (Join-Path $evidenceDir 'algin_mt5_calendar_raw.csv')
-          Copy-Item -LiteralPath (Join-Path $commonFiles 'algin_mt5_calendar.complete') -Destination (Join-Path $evidenceDir 'algin_mt5_calendar.complete')
           Write-Host 'MT5_RAW_CALENDAR_VALIDATED; SERVER_CLOCK_ONLY; BACKTEST_NOT_PERMITTED'
 
       - name: Retain compiler and bounded calendar research evidence
