@@ -76,17 +76,19 @@ def analyze_dec18_candidates(raw: bytes, anchor_report: dict):
         server = _server_clock(row["server_time"])
         if server.strftime("%Y-%m-%d") != DEC18_DAY:
             raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_TIME_DATE_INVALID")
-        offset = None
+        release_delta = None
         if row["time_mode_code"] == "0":
-            offset = int((server - official.replace(tzinfo=None)).total_seconds())
-            if abs(offset) > 14 * 3600 or offset % 3600:
-                raise Mt5UtcCalibrationError("MT5_DEC18_CPI_CANDIDATE_OFFSET_INVALID")
+            # CPI-related event names may cover *different releases* on the
+            # same day (e.g. Cleveland Fed Median CPI at 18:00 server time).
+            # Measure temporal distance to official BLS CPI, never presume
+            # that every candidate is the same scheduled release or timezone.
+            release_delta = int((server - official.replace(tzinfo=None)).total_seconds())
         candidates.append({
             "event_code": code, "event_name": row["event_name"],
             "event_id": row["event_id"], "value_id": row["value_id"],
             "mt5_time_mode_code": row["time_mode_code"],
             "mt5_server_time": row["server_time"],
-            "server_minus_official_cpi_utc_seconds": offset,
+            "difference_from_official_bls_cpi_utc_seconds_not_timezone": release_delta,
             "identity_as_cpi_mm_certified": False,
         })
     return candidates

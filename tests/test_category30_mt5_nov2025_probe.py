@@ -81,7 +81,7 @@ class November2025ProbeTest(unittest.TestCase):
         ])
         evidence = analyze_dec18_candidates(candidates, report)
         self.assertEqual(2, len(evidence))
-        self.assertEqual(7200, evidence[0]["server_minus_official_cpi_utc_seconds"])
+        self.assertEqual(7200, evidence[0]["difference_from_official_bls_cpi_utc_seconds_not_timezone"])
         self.assertEqual("CPI m/m", evidence[0]["event_name"])
         self.assertFalse(evidence[0]["identity_as_cpi_mm_certified"])
 
@@ -96,7 +96,10 @@ class November2025ProbeTest(unittest.TestCase):
             analyze_dec18_candidates(self._candidate_csv([invalid]), report)
         invalid = list(row)
         invalid[5] = "2025.12.18 15:31:00"
-        with self.assertRaisesRegex(Mt5UtcCalibrationError, "OFFSET_INVALID"):
+        other_instant = analyze_dec18_candidates(self._candidate_csv([invalid]), report)
+        self.assertEqual(7260, other_instant[0]["difference_from_official_bls_cpi_utc_seconds_not_timezone"])
+        invalid[5] = "2025.12.19 15:30:00"
+        with self.assertRaisesRegex(Mt5UtcCalibrationError, "TIME_DATE_INVALID"):
             analyze_dec18_candidates(self._candidate_csv([invalid]), report)
         with self.assertRaisesRegex(Mt5UtcCalibrationError, "DUPLICATE"):
             analyze_dec18_candidates(self._candidate_csv([row, row]), report)
