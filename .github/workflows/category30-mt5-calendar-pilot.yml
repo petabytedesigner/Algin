@@ -69,14 +69,26 @@ jobs:
             throw 'MT5_INSTALLER_TIMED_OUT'
           }
           $editor = Join-Path $installPath 'metaeditor64.exe'
+          $terminal = Join-Path $installPath 'terminal64.exe'
           Write-Host "MT5_INSTALLER_EXIT_CODE=$($installResult.ExitCode)"
           Write-Host "MT5_INSTALL_DIRECTORY_EXISTS=$(Test-Path -LiteralPath $installPath)"
           Write-Host "MT5_EDITOR_EXISTS=$(Test-Path -LiteralPath $editor)"
-          if ($installResult.ExitCode -ne 0) { throw 'MT5_INSTALLER_NONZERO_EXIT' }
+          Set-Content -Path (Join-Path $evidenceDir 'installer-exit-code.txt') -Value $installResult.ExitCode
           for ($i = 0; $i -lt 18 -and !(Test-Path -LiteralPath $editor); $i++) {
             Start-Sleep -Seconds 5
           }
-          if (!(Test-Path -LiteralPath $editor)) { throw 'MT5_METAEDITOR_NOT_INSTALLED' }
+          if (!(Test-Path -LiteralPath $editor) -or !(Test-Path -LiteralPath $terminal)) {
+            throw 'MT5_REQUIRED_BINARIES_NOT_INSTALLED'
+          }
+          foreach ($binary in @($editor, $terminal)) {
+            $binSignature = Get-AuthenticodeSignature -FilePath $binary
+            if ($binSignature.Status -ne 'Valid' -or !$binSignature.SignerCertificate -or $binSignature.SignerCertificate.Subject -notmatch 'MetaQuotes') {
+              throw 'MT5_INSTALLED_BINARY_SIGNATURE_NOT_VERIFIED'
+            }
+          }
+          if ($installResult.ExitCode -ne 0) {
+            Write-Warning 'MT5 installer reported nonzero exit; signed installed binaries verified; compiling only, no terminal launch'
+          }
           $scriptDir = Join-Path $installPath 'MQL5\Scripts'
           New-Item -Path $scriptDir -ItemType Directory -Force | Out-Null
           $script = Join-Path $scriptDir 'AlginCalendarPilot.mq5'
