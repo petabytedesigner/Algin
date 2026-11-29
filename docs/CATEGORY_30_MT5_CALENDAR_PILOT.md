@@ -43,6 +43,8 @@
 The Windows runner has no guaranteed interactive desktop. The launch and data
 availability are empirical questions: the workflow is only successful when
 it actually produces a complete, validated CSV, not simply when MT5 installs.
+The MQL5 script waits up to 90 seconds for its explicitly expected Demo login
+because MT5 starts scripts while the terminal may still be connecting.
 
 The MQL5 pilot refuses disconnected sessions, accepts only 2023–2026 windows
 of at most 32 days, asks for USD and EUR, and marks output complete only if

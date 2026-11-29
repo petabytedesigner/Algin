@@ -57,11 +57,25 @@ void OnStart()
       Print("MT5_PILOT_INVALID_BOUNDED_RANGE");
       return;
    }
+   // MT5 can start its script before the asynchronous Demo login completes.
+   // Bound the wait; never substitute another account or treat no connection
+   // as no historical economic events.
+   for(int attempt = 0; attempt < 60 && !IsStopped(); attempt++)
+   {
+      if(TerminalInfoInteger(TERMINAL_CONNECTED) &&
+         AccountInfoInteger(ACCOUNT_LOGIN) == 5059642948 &&
+         AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_DEMO)
+         break;
+      Sleep(1500);
+   }
    if(!TerminalInfoInteger(TERMINAL_CONNECTED) ||
       AccountInfoInteger(ACCOUNT_LOGIN) != 5059642948 ||
       AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO)
    {
-      Print("MT5_PILOT_EXPECTED_DEMO_ACCOUNT_NOT_CONNECTED");
+      PrintFormat("MT5_PILOT_EXPECTED_DEMO_ACCOUNT_NOT_CONNECTED connected=%d login_match=%d demo=%d",
+                  (int)TerminalInfoInteger(TERMINAL_CONNECTED),
+                  (int)(AccountInfoInteger(ACCOUNT_LOGIN) == 5059642948),
+                  (int)(AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_DEMO));
       return;
    }
 
