@@ -39,12 +39,12 @@ jobs:
       - name: Check raw MT5 export fail-closed contract
         run: python -m unittest discover -s tests -p test_category30_mt5_calendar_raw_probe.py -v
 
-  compile_only_no_calendar_data:
-    # This job only verifies installation and MQL5 compilation. No demo account,
-    # trade authorization, API keys, terminal login, or historical data are used.
-    if: github.event_name != 'pull_request'
+  mt5_demo_calendar_research:
+    # Research branch only: Investor login on an isolated demo account.
+    # Trading is disabled; the calendar is read only and raw server time is not UTC.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/research/category30-mt5-calendar-pilot-2026-11-29'
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Download signed official MetaQuotes installer and compile read-only script
@@ -87,7 +87,7 @@ jobs:
             }
           }
           if ($installResult.ExitCode -ne 0) {
-            Write-Warning 'MT5 installer reported nonzero exit; signed installed binaries verified; compiling only, no terminal launch'
+            Write-Warning 'MT5 installer reported nonzero exit; signed installed binaries independently verified'
           }
           $scriptDir = Join-Path $installPath 'MQL5\Scripts'
           New-Item -Path $scriptDir -ItemType Directory -Force | Out-Null
@@ -116,16 +116,87 @@ jobs:
           if ($compile.ExitCode -ne 0) {
             Write-Warning 'MetaEditor process exited nonzero, but EX5 and compiler 0-error/0-warning report are independently verified'
           }
-          Write-Host 'MT5_SCRIPT_COMPILED; HISTORICAL_CALENDAR_NOT_FETCHED; UTC_NOT_ATTESTED'
+          Write-Host 'MT5_SCRIPT_COMPILED; HISTORICAL_CALENDAR_NOT_YET_FETCHED; UTC_NOT_ATTESTED'
 
-      - name: State exact evidentiary boundary
-        if: success()
+      - name: Run bounded read-only MT5 Demo calendar export
         shell: pwsh
         run: |
-          Write-Host 'ALGIN_MT5_COMPILE_ONLY_SUCCESS'
-          Write-Host 'NO_MT5_DEMO_CONNECTION, NO_HISTORICAL_EVENTS, NO_BACKTEST_PERMITTED'
+          $ErrorActionPreference = 'Stop'
+          $installPath = Join-Path $env:RUNNER_TEMP 'algin-mt5'
+          $terminal = Join-Path $installPath 'terminal64.exe'
+          $config = Join-Path $env:RUNNER_TEMP 'algin-mt5-demo-connection.ini'
+          $commonFiles = Join-Path $env:APPDATA 'MetaQuotes\Terminal\Common\Files'
+          $csv = Join-Path $commonFiles 'algin_mt5_calendar_raw.csv'
+          $marker = Join-Path $commonFiles 'algin_mt5_calendar.complete'
+          $evidenceDir = Join-Path $env:RUNNER_TEMP 'algin-mt5-preflight-evidence'
+          if (Test-Path -LiteralPath $csv) { throw 'MT5_STALE_RAW_EXPORT_REFUSED' }
+          if (Test-Path -LiteralPath $marker) { throw 'MT5_STALE_COMPLETION_MARKER_REFUSED' }
+          if (!(Test-Path -LiteralPath $terminal)) { throw 'MT5_TERMINAL_NOT_INSTALLED' }
+          Copy-Item -LiteralPath 'research/mt5_calendar/demo_connection.ini' -Destination $config
+          $process = $null
+          try {
+            # The official /config switch starts the one-month, read-only script;
+            # /portable uses the verified installed directory for script discovery.
+            $process = Start-Process -FilePath $terminal -ArgumentList @('/portable', "/config:`"$config`"") -PassThru
+            $deadline = [DateTime]::UtcNow.AddSeconds(180)
+            $complete = $false
+            while ([DateTime]::UtcNow -lt $deadline) {
+              if ((Test-Path -LiteralPath $csv) -and (Test-Path -LiteralPath $marker)) {
+                $complete = $true
+                break
+              }
+              if ($process.HasExited) { break }
+              Start-Sleep -Seconds 5
+              $process.Refresh()
+            }
+            if (!$complete) {
+              # Do not confuse absent evidence with an empty calendar.
+              Set-Content -LiteralPath (Join-Path $evidenceDir 'calendar-pilot-status.txt') -Value 'BLOCKED: MT5_DEMO_CALENDAR_EXPORT_NOT_COMPLETED'
+              throw 'MT5_DEMO_CALENDAR_EXPORT_NOT_COMPLETED'
+            }
+            Set-Content -LiteralPath (Join-Path $evidenceDir 'calendar-pilot-status.txt') -Value 'EXPORTED_RAW_SERVER_TIME; UTC_NOT_ATTESTED; BACKTEST_NOT_PERMITTED'
+            Write-Host 'MT5_DEMO_CALENDAR_RAW_EXPORT_COMPLETE; UTC_NOT_ATTESTED'
+          }
+          finally {
+            if ($process -and !$process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+            # Keep only ALGIN's own diagnostic tags, not raw terminal/account journals.
+            $journalDir = Join-Path $installPath 'MQL5\Logs'
+            if (Test-Path -LiteralPath $journalDir) {
+              $pilotLines = @(
+                Get-ChildItem -LiteralPath $journalDir -Filter '*.log' -File |
+                  Sort-Object LastWriteTime -Descending |
+                  Select-Object -First 2 |
+                  Select-String -Pattern 'MT5_PILOT_' |
+                  ForEach-Object { $_.Line }
+              )
+              if ($pilotLines.Count -gt 0) {
+                Set-Content -LiteralPath (Join-Path $evidenceDir 'pilot-diagnostics.txt') -Value $pilotLines
+              }
+            }
+            if (Test-Path -LiteralPath $config) { Remove-Item -LiteralPath $config -Force }
+          }
 
-      - name: Retain compiler evidence without broker data
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: Validate exported historical calendar evidence
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $commonFiles = Join-Path $env:APPDATA 'MetaQuotes\Terminal\Common\Files'
+          $evidenceDir = Join-Path $env:RUNNER_TEMP 'algin-mt5-preflight-evidence'
+          python -m analytics.mt5_calendar_raw_probe `
+            --csv (Join-Path $commonFiles 'algin_mt5_calendar_raw.csv') `
+            --marker (Join-Path $commonFiles 'algin_mt5_calendar.complete') `
+            --from-server '2023.01.01 00:00:00' `
+            --to-server '2023.02.01 00:00:00' `
+            --output (Join-Path $evidenceDir 'raw-calendar-validation.json')
+          if ($LASTEXITCODE -ne 0) { throw 'MT5_CALENDAR_RAW_VALIDATION_FAILED' }
+          Copy-Item -LiteralPath (Join-Path $commonFiles 'algin_mt5_calendar_raw.csv') -Destination (Join-Path $evidenceDir 'algin_mt5_calendar_raw.csv')
+          Copy-Item -LiteralPath (Join-Path $commonFiles 'algin_mt5_calendar.complete') -Destination (Join-Path $evidenceDir 'algin_mt5_calendar.complete')
+          Write-Host 'MT5_RAW_CALENDAR_VALIDATED; SERVER_CLOCK_ONLY; BACKTEST_NOT_PERMITTED'
+
+      - name: Retain compiler and bounded calendar research evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

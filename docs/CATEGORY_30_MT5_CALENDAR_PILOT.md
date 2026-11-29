@@ -1,6 +1,6 @@
 # Category 30.2 — MT5 economic-calendar feasibility pilot
 
-**Status: research preflight, not historical data collection or validated backtest.**
+**Status: one-month read-only Demo retrieval trial; no validated historical backtest.**
 
 ## Scope and rationale
 
@@ -16,7 +16,7 @@
   isolated `research/mt5_calendar/AlginCalendarPilot.mq5` uses the official
   `CalendarValueHistory` read API with an explicit **one-month maximum**.
 
-## Current preflight
+## Research workflow
 
 `.github/workflows/category30-mt5-calendar-pilot.yml`:
 
@@ -27,8 +27,22 @@
    verifies its Windows Authenticode signature, records SHA-256, installs
    MT5 via the officially documented `/auto` mode and compiles **our**
    read-only MQL5 pilot with the official `metaeditor64.exe /compile:` CLI.
-3. This is a **compile-only** preflight. It does **not** launch the terminal,
-   connect an account, query calendar history, or claim data completeness.
+3. After successful compilation, the Windows job launches the terminal in
+   portable mode with an explicitly authorized, **Demo-only Investor** account
+   configuration at `research/mt5_calendar/demo_connection.ini`. Its password is
+   intentionally in this public research branch at the account owner's request;
+   the account must never be used for real trading. The main trading password is
+   never used. Automated trading and DLL imports remain disabled.
+4. The startup script attempts **2023-01-01 through 2023-02-01** for both
+   USD and EUR. A complete export is independently checked by the Python
+   validator and attached to the workflow run as research evidence. A missing
+   CSV/marker, bad schema, login failure or terminal shutdown **fails the job**;
+   no fabricated or empty fallback is permitted. Runner-side config is removed
+   after the process finishes or times out.
+
+The Windows runner has no guaranteed interactive desktop. The launch and data
+availability are empirical questions: the workflow is only successful when
+it actually produces a complete, validated CSV, not simply when MT5 installs.
 
 The MQL5 pilot refuses disconnected sessions, accepts only 2023–2026 windows
 of at most 32 days, asks for USD and EUR, and marks output complete only if
@@ -44,19 +58,15 @@ server's clock**, with potential historical daylight-saving changes.
 Do not convert using the current offset, the runner's timezone, the OANDA
 clock, or an assumed fixed `UTC+2`/`UTC+3`.
 
-Future steps, only after preflight succeeds and source access is authorized:
+Future steps, only after a successful bounded demo export:
 
-1. Run one-month USD/EUR MT5 export on an **isolated demo connection**;
-   never reuse OANDA credentials as MT5 credentials.
-2. Validate raw bytes, marker, schema, date bounds, currency inventory,
-   duplicates and source hash with `analytics.mt5_calendar_raw_probe`.
-3. Independently establish historic trade-server UTC offsets, particularly
+1. Independently establish historic trade-server UTC offsets, particularly
    for U.S./European DST mismatch weeks. Cross-check all major NFP/CPI/FOMC
    events against BLS/Fed source dates and exact release times, as well as
    important ECB/Eurostat events before treating their windows as verified.
-4. Expand to monthly windows from 2023-01 through the chosen end date; ensure
+2. Expand to monthly windows from 2023-01 through the chosen end date; ensure
    adjacent windows do not lose or duplicate releases at boundaries.
-5. Preserve raw exports, hashes, account/server metadata without secrets,
+3. Preserve raw exports, hashes, account/server metadata without secrets,
    source provenance, offset evidence and validation artifacts. Permit
    `NEWS_CLEAR` only where full source coverage can be attested.
 
@@ -65,7 +75,7 @@ would have known then (scheduled-event edits and impact classifications can
 change). Unknown coverage or uncertain timing remains `NEWS_UNKNOWN`; this
 preflight never grants permission for net P/L claims.
 
-## Offline validation (after a future MT5 demo export)
+## Offline validation (also executed by the workflow after export)
 
 ```bash
 python -m analytics.mt5_calendar_raw_probe \

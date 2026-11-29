@@ -1,6 +1,5 @@
 // Category 30 MT5 calendar *research* exporter. No broker orders or trades.
 // Time fields are RAW MT5 trade-server clocks, NOT UTC timestamps.
-#property script_show_inputs
 #property description "Read-only, bounded MT5 historical economic calendar pilot for ALGIN"
 
 input datetime InpFromServer = D'2023.01.01 00:00:00';
@@ -58,9 +57,11 @@ void OnStart()
       Print("MT5_PILOT_INVALID_BOUNDED_RANGE");
       return;
    }
-   if(!TerminalInfoInteger(TERMINAL_CONNECTED) || AccountInfoInteger(ACCOUNT_LOGIN) == 0)
+   if(!TerminalInfoInteger(TERMINAL_CONNECTED) ||
+      AccountInfoInteger(ACCOUNT_LOGIN) != 5059642948 ||
+      AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO)
    {
-      Print("MT5_PILOT_NO_CONNECTED_ACCOUNT");
+      Print("MT5_PILOT_EXPECTED_DEMO_ACCOUNT_NOT_CONNECTED");
       return;
    }
 
