@@ -99,6 +99,25 @@ use this sample to normalize all 2023–2026 economic releases. The next gates
 must cover cross-year anchors, source-time semantics and source completeness
 before any backtest news filtering is permitted.
 
+## Cross-year research gate — 2024 through 2026
+
+`AlginCalendarCrossYearProbe.mq5` extends the bounded read-only design by
+selecting **20 separate one-day windows** with archived official BLS release
+dates in 2024, 2025 and 2026. Dates cover winter, March before/after the US
+DST change, April, October and November. Exceptionally rescheduled 2025 BLS
+dates are preserved as published, rather than assuming usual calendar days.
+
+The independent `analytics.mt5_calendar_crossyear_probe` requires all twenty
+MT5 events to have exact matching BLS release dates/types, checks the original
+2024–2026 BLS HTML snapshots from archived GitHub Actions evidence using
+pinned SHA-256 hashes, and reports the observed offsets without assuming a
+fixed or DST-adjusted server timezone. A missing, duplicated or mistimed
+event fails the gate; no apparent gap is treated as ``no news``.
+
+Even successful cross-year anchors would not prove point-in-time historic
+calendar availability, every EUR/USD release, or the broker's entire timezone
+transition policy. Full monthly collection remains a separate controlled stage.
+
 The Windows runner has no guaranteed interactive desktop. The launch and data
 availability are empirical questions: the workflow is only successful when
 it actually produces a complete, validated CSV, not simply when MT5 installs.
