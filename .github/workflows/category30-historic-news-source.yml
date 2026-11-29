@@ -1,0 +1,66 @@
+name: Category 30 - historical news source probe (research only)
+
+on:
+  push:
+    branches:
+      - research/category30-attested-parity-2026-11-25
+    paths:
+      - .github/workflows/category30-historic-news-source.yml
+      - analytics/historical_news_source_probe.py
+      - tests/test_category30_historic_news_source_probe.py
+      - docs/CATEGORY_30_STAGE4_NEWS_SOURCE.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: category30-historic-news-source-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source_probe:
+    name: Attested historic signal news query plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Stage 4 and Stage 2 evidence regression tests
+        run: |
+          python -m unittest discover -s tests -p test_category30_historic_news_source_probe.py -v
+          python -m unittest discover -s tests -p test_category30_evidence_gate.py -v
+
+      - name: Download frozen Stage 1 signal source artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: category30-m15-signals-*-45645175399
+          merge-multiple: true
+          path: ${{ runner.temp }}/category30-signals
+          github-token: ${{ github.token }}
+          run-id: 45645175399
+          repository: ${{ github.repository }}
+
+      - name: Generate bounded historical research query plan without FMP requests
+        run: |
+          # Research-only inventory: provider_status=NOT_PROBED,
+          # historical_news_completeness_attested=false and P/L disabled.
+          python -u -m analytics.historical_news_source_probe \
+            --signals-dir "$RUNNER_TEMP/category30-signals" \
+            --output "$RUNNER_TEMP/category30-news-source/stage4-news-source-report.json"
+
+      - name: Preserve source evidence plan and blockers
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: category30-stage4-news-source-${{ github.run_id }}
+          path: ${{ runner.temp }}/category30-news-source/stage4-news-source-report.json
+          if-no-files-found: warn
+          retention-days: 90

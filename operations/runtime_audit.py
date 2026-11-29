@@ -21,9 +21,13 @@ SUPPORTED_PYTHONS = ((3, 11), (3, 12), (3, 13), (3, 14))
 RUNTIME_REQUIREMENTS = frozenset(("requests>=2.31,<3", "tzdata>=2025.2,<2028"))
 CHECKOUT_ACTION = "11d5960a326750d5838078e36cf38b85af677262"
 SETUP_PYTHON_ACTION = "a26af69be951a213d495a4c3e4e4022e16d87065"
+DOWNLOAD_ARTIFACT_ACTION = "d3f86a106a0bac45b974a628896c90dbdf5c8093"
+UPLOAD_ARTIFACT_ACTION = "ea165f8d65b6e75b540449e92b4886f43607fa02"
 _ALLOWED_ACTIONS = frozenset((
     "actions/checkout@" + CHECKOUT_ACTION,
     "actions/setup-python@" + SETUP_PYTHON_ACTION,
+    "actions/download-artifact@" + DOWNLOAD_ARTIFACT_ACTION,
+    "actions/upload-artifact@" + UPLOAD_ARTIFACT_ACTION,
 ))
 _APPROVED_PRACTICE_SECRET_STEP = """      - name: Verify authenticated Practice account by GET only
         env:
@@ -107,7 +111,9 @@ def audit_workflows(root=REPO_ROOT):
             or re.search(r"(?m)^\s*pull_request_target\s*:", text)
             or "write-all" in text or not _approved_workflow_secrets(path, text)):
             return {"status": "BLOCKED", "reason": "CI_WORKFLOW_PERMISSION_POLICY"}
-        actions = re.findall(r"(?m)^\s*-\s*uses:\s*(\S+)", text)
+        # Research workflows name their steps before an indented `uses:`.
+        # Validate both YAML step styles against immutable SHA allowlist.
+        actions = re.findall(r"(?m)^[ \t]*(?:-[ \t]*)?uses:[ \t]*(\S+)", text)
         if (not actions or any(action not in _ALLOWED_ACTIONS for action in actions)
             or "actions/checkout@" + CHECKOUT_ACTION not in actions
             or "actions/setup-python@" + SETUP_PYTHON_ACTION not in actions):
