@@ -91,7 +91,21 @@ class CrossYearUtcTest(unittest.TestCase):
         self.assertEqual(3, len(report["bls_snapshot_sha256_by_year"]))
         self.assertEqual(7200, report["observed_server_minus_utc_seconds_by_day"]["2024-03-12"])
         self.assertEqual(10800, report["observed_server_minus_utc_seconds_by_day"]["2025-03-12"])
+        self.assertFalse(report["observed_offsets_uniform"])
+        self.assertEqual(7200, report["observed_offset_mode_seconds_not_a_timezone_rule"])
+        self.assertIn("2025-03-12", report["days_differing_from_sample_mode"])
+        self.assertIn("MULTIPLE_HISTORICAL_MT5_BLS_OFFSETS_REQUIRE_INVESTIGATION", report["blocking_reasons"])
         self.assertFalse(report["historical_server_timezone_rule_2023_2026_verified"])
+        self.assertFalse(report["net_pnl_backtest_permitted"])
+
+    def test_uniform_offsets_are_reported_without_unblocking_backtest(self):
+        for row in self.records:
+            if row[1].startswith("2025."):
+                stamp = datetime.strptime(row[5], "%Y.%m.%d %H:%M:%S") - timedelta(hours=1)
+                row[5] = stamp.strftime("%Y.%m.%d %H:%M:%S")
+        report = self._run()
+        self.assertTrue(report["observed_offsets_uniform"])
+        self.assertEqual([], report["days_differing_from_sample_mode"])
         self.assertFalse(report["net_pnl_backtest_permitted"])
 
     def test_wrong_source_or_missing_year_fails(self):

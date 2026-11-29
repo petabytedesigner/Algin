@@ -140,6 +140,31 @@ wrong date or unmarked partial export fails closed. Whether separate launches
 overcome the observed API behavior is determined **only** by an actual green
 GitHub Actions run, not inferred from these safeguards.
 
+### Verified four-batch result — 29 November 2026
+
+[GitHub Actions run 46301355256](https://github.com/petabytedesigner/Algin/actions/runs/46301355256)
+finished **all three jobs successfully**. Four independent five-window MT5
+exports each carried its exact completion marker. The independent Ubuntu
+stage merged exactly **20/20** records and correlated each with the pinned
+2024, 2025 and 2026 official BLS publication schedule. The verified UTC
+report is preserved as the `category30-mt5-utc-anchors-46301355256` artifact.
+
+**Observed offsets:** 19 anchors had `server time − official UTC = +7200 s`.
+One exceptional **20 November 2025** NFP release (BLS *Employment Situation
+for September 2025*, officially 08:30 EST / 13:30 UTC) was **+3600 s**:
+the MT5 event was stamped `2025.11.20 14:30:00` in server clock. This is
+measured from the raw MT5 event against the BLS snapshot; the cause is **not
+yet established**. Neither a universal UTC+2 assumption nor a blind calendar
+conversion is defensible. The analysis now explicitly reports mixed offsets
+and includes a corresponding blocking reason, without treating every DST
+offset change as an inherent error.
+
+The 20 sampled releases **do not establish full historical completeness**,
+timestamp semantics for other events, or point-in-time publication histories.
+The live news filter and historical P/L backtest must **remain disabled** until
+the timezone anomaly, collection completeness and as-known-then semantics are
+addressed in separate acceptance gates.
+
 The Windows runner has no guaranteed interactive desktop. The launch and data
 availability are empirical questions: the workflow is only successful when
 it actually produces a complete, validated CSV, not simply when MT5 installs.

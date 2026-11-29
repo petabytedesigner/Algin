@@ -6,6 +6,7 @@ The result NEVER attests all calendar events or enables a trading backtest.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import csv
 from datetime import datetime
 from hashlib import sha256
@@ -133,6 +134,18 @@ def analyze_crossyear(raw: bytes, marker: bytes, bls_by_year: dict[int, list[dic
             "official_bls_title": matches[0]["title"],
             "server_minus_utc_seconds": delta,
         })
+    offset_counts = Counter(event["server_minus_utc_seconds"] for event in verified)
+    # A plurality is a *description* of the sample, not a broker timezone rule.
+    sample_mode = sorted(offset_counts, key=lambda offset: (-offset_counts[offset], offset))[0]
+    offsets_uniform = len(offset_counts) == 1
+    blocking_reasons = [
+        "BROKER_TIMEZONE_VS_RETRIEVAL_OFFSET_SEMANTICS_UNRESOLVED",
+        "MT5_BLS_ANCHORS_DO_NOT_ATTEST_ALL_EVENTS",
+        "AS_KNOWN_THEN_SCHEDULE_NOT_ATTESTED",
+        "BROKER_EXECUTION_COSTS_NOT_ATTESTED",
+    ]
+    if not offsets_uniform:
+        blocking_reasons.append("MULTIPLE_HISTORICAL_MT5_BLS_OFFSETS_REQUIRE_INVESTIGATION")
     return {
         "schema": "CATEGORY30_MT5_CROSSYEAR_UTC_RESEARCH_V1",
         "research_only": True,
@@ -144,16 +157,17 @@ def analyze_crossyear(raw: bytes, marker: bytes, bls_by_year: dict[int, list[dic
         "observed_server_minus_utc_seconds_by_day": {
             event["day"]: event["server_minus_utc_seconds"] for event in verified
         },
+        "observed_offsets_uniform": offsets_uniform,
+        "observed_offset_mode_seconds_not_a_timezone_rule": sample_mode,
+        "days_differing_from_sample_mode": [
+            event["day"] for event in verified
+            if event["server_minus_utc_seconds"] != sample_mode
+        ],
         "historical_server_timezone_rule_2023_2026_verified": False,
         "historical_eur_usd_news_completeness_attested": False,
         "historical_as_known_then_verified": False,
         "net_pnl_backtest_permitted": False,
-        "blocking_reasons": [
-            "BROKER_TIMEZONE_VS_RETRIEVAL_OFFSET_SEMANTICS_UNRESOLVED",
-            "MT5_BLS_ANCHORS_DO_NOT_ATTEST_ALL_EVENTS",
-            "AS_KNOWN_THEN_SCHEDULE_NOT_ATTESTED",
-            "BROKER_EXECUTION_COSTS_NOT_ATTESTED",
-        ],
+        "blocking_reasons": blocking_reasons,
     }
 
 
