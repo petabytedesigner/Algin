@@ -82,6 +82,23 @@ rule: conflicting or unexpected offsets must remain visible. This probe does
 not establish exact DST transition instants or certify 2024–2026. A full
 calendar download is deferred until this evidence is reviewed.
 
+### Observed 2023 result — 29 November 2026
+
+The actual [GitHub Actions run 46298892073](https://github.com/petabytedesigner/Algin/actions/runs/46298892073)
+successfully compiled the bounded MQL5 exporter and matched **all eight**
+historic MT5 anchors to independently archived BLS release instants. The
+measured `MT5 server time − official UTC` difference was **+7200 seconds** on
+March 10, 14 and 15; April 7; October 6 and 12; and November 3 and 14, 2023.
+
+This is an important empirical finding, but it does **not** establish whether
+MetaQuotes-Demo uses a permanently fixed UTC+2 calendar, or retrospectively
+expresses calendar events using the server offset at retrieval time. Either
+mechanism is consistent with this single November 2026 observation. In
+particular, do **not** assume UTC+3 for summer calendar events, and do **not**
+use this sample to normalize all 2023–2026 economic releases. The next gates
+must cover cross-year anchors, source-time semantics and source completeness
+before any backtest news filtering is permitted.
+
 The Windows runner has no guaranteed interactive desktop. The launch and data
 availability are empirical questions: the workflow is only successful when
 it actually produces a complete, validated CSV, not simply when MT5 installs.
