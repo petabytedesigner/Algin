@@ -60,6 +60,55 @@ class DependencyAndWorkflowAuditTests(unittest.TestCase):
         self.assertEqual(result["authenticated_probe"],
                          "EXPLICIT_MANUAL_MAIN_ONLY")
 
+    def test_named_step_artifact_actions_must_use_exact_verified_shas(self):
+        # A named YAML step contains an indented `uses:` rather than `- uses:`.
+        download = (
+            "actions/download-artifact@"
+            "d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        )
+        for invalid in (
+            "actions/download-artifact@v4",
+            "actions/download-artifact@" + "0" * 40,
+            "untrusted/example@" + "b" * 40,
+        ):
+            with self.subTest(invalid=invalid), TemporaryDirectory() as tmp:
+                folder = self.copy_workflows(tmp)
+                src = folder / "category30-attested-signal-parity.yml"
+                original = src.read_text(encoding="utf-8")
+                self.assertIn("uses: " + download, original)
+                src.write_text(
+                    original.replace("uses: " + download,
+                                     "uses: " + invalid, 1),
+                    encoding="utf-8",
+                )
+                self.assertEqual(runtime_audit.audit_workflows(tmp)["status"],
+                                 "BLOCKED")
+
+    def test_named_step_upload_must_not_use_mutable_tag(self):
+        with TemporaryDirectory() as tmp:
+            folder = self.copy_workflows(tmp)
+            src = folder / "category30-official-calendar-pilot.yml"
+            original = src.read_text(encoding="utf-8")
+            verified = (
+                "uses: actions/upload-artifact@"
+                "ea165f8d65b6e75b540449e92b4886f43607fa02"
+            )
+            self.assertIn(verified, original)
+            src.write_text(
+                original.replace(verified,
+                                 "uses: actions/upload-artifact@v4", 1),
+                encoding="utf-8",
+            )
+            self.assertEqual(runtime_audit.audit_workflows(tmp)["status"],
+                             "BLOCKED")
+
+    def test_historic_news_research_workflow_never_probes_fmp_or_uses_secret(self):
+        text = (runtime_audit.REPO_ROOT / ".github" / "workflows" /
+                "category30-historic-news-source.yml").read_text(encoding="utf-8")
+        self.assertNotIn("secrets.FMP", text)
+        self.assertNotIn("--probe-fmp", text)
+        self.assertNotIn("probe_fmp:", text)
+
     def copy_workflows(self, target):
         path = Path(target)
         shutil.copytree(
