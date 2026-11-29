@@ -198,6 +198,26 @@ replacement code would still require verifying the alternate event's title,
 measurement, exact time and identity; no automatic alias has been introduced.
 The official BLS calendar confirms publication at 08:30 EST (13:30 UTC).
 
+The subsequent [seven-candidate metadata audit in GitHub Actions
+46314512162](https://github.com/petabytedesigner/Algin/actions/runs/46314512162)
+verified the raw **event IDs, event names, MT5 time modes and server-clock
+stamps** against the 26-code source inventory and pinned official BLS date.
+Six MT5 events were stamped **15:30 server time**: `CPI y/y`, `Core CPI y/y`,
+`CPI n.s.a.`, `Core CPI`, **`CPI`** (code `consumer-price-index`), and
+`Core CPI n.s.a.`. Their clock is 7200 seconds ahead of the BLS 13:30 UTC
+release instant. A seventh, **`Cleveland Fed Median CPI m/m`**, was stamped
+**18:00 server time** and must **not** be conflated with the BLS 08:30 CPI
+publication. The independent validator records each actual timestamp, even
+when it differs by a non-whole-hour amount from the official BLS release;
+this difference is **not** automatically a broker timezone offset.
+
+**Still unverified:** the generic source code `consumer-price-index` is named
+`CPI` and co-timed with the other six BLS CPI variants, but that alone does
+not certify its quantitative equivalence to the historical
+`consumer-price-index-mm` series. No replacement-code mapping is allowed
+without independent metric/measurement validation. The research report
+explicitly records `dec18_cpi_mm_alternative_identity_certified = false`.
+
 Official BLS release headers also explicitly attest the 08:30 ET publication
 times for the exceptional [20 November employment report](https://www.bls.gov/news.release/archives/empsit_11202025.htm)
 and [25 November producer price report](https://www.bls.gov/news.release/archives/ppi_11252025.htm).
@@ -208,8 +228,8 @@ remains unknown. A relationship with unusually rescheduled US releases is a
 
 **Acceptance consequence:** no universal MT5 server-to-UTC offset should be
 applied to the 2023–2026 calendar; no missing expected code may silently mean
-``no high-impact news``. Next research must verify the historical identity and
-timestamps of alternative event codes, independently characterize the clock
+``no high-impact news``. Next research must verify metric identity for any
+proposed alternative code, independently characterize historical clock
 semantics, and establish source completeness before normalizing the full
 USD/EUR calendar.
 
