@@ -125,6 +125,13 @@ The bounded follow-up spaces out all twenty requests, retains sanitized
 per-day diagnostics and an explicitly **UNVERIFIED-PARTIAL** CSV if anything
 is missing, and still refuses a completion marker or UTC attestation.
 
+In this follow-up, indices 0–9 each returned multiple USD calendar values,
+whereas indices 10–19 all returned zero with API error 0, including 2026
+release dates. A separate bounded random-access probe requests a 2026 and a
+2025 date *before* the main sequence to distinguish a chronological history
+cutoff from exhaustion after earlier requests. This diagnostic cannot grant
+historical coverage on its own.
+
 The Windows runner has no guaranteed interactive desktop. The launch and data
 availability are empirical questions: the workflow is only successful when
 it actually produces a complete, validated CSV, not simply when MT5 installs.

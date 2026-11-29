@@ -67,6 +67,20 @@ void OnStart()
       "consumer-price-index-mm"
    };
 
+   // Non-promoting random-access checks: distinguish a chronological source
+   // cutoff from a request-count effect. These DO NOT satisfy any anchor.
+   int firstChecks[2] = {19, 10};
+   for(int check = 0; check < 2; check++)
+   {
+      int index = firstChecks[check];
+      MqlCalendarValue inspected[];
+      ResetLastError();
+      int seen = CalendarValueHistory(inspected, dates[index], dates[index] + 86400, NULL, "USD");
+      PrintFormat("MT5_CROSSYEAR_RANDOM_ACCESS index=%d day=%s count=%d error=%d",
+                  index, TimeToString(dates[index], TIME_DATE), seen, GetLastError());
+      Sleep(1000);
+   }
+
    int output = FileOpen(OUTPUT_CSV, FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_COMMON, 0, CP_UTF8);
    if(output == INVALID_HANDLE)
    {
