@@ -9,6 +9,7 @@ import argparse
 import csv
 from datetime import datetime
 from hashlib import sha256
+from io import StringIO
 import json
 from pathlib import Path
 import sys
@@ -22,6 +23,8 @@ from analytics.mt5_calendar_utc_probe import (
 
 
 MARKER = b"ALGIN_MT5_CROSSYEAR_COMPLETE_V1\n"
+BATCH_MARKER = b"ALGIN_MT5_CROSSYEAR_BATCH_COMPLETE_V1\n"
+BATCH_SIZE = 5
 NFP = "nonfarm-payrolls"
 CPI = "consumer-price-index-mm"
 ANCHORS = (
@@ -39,6 +42,44 @@ ANCHORS = (
 )
 PREFIX = {NFP: "Employment Situation for ", CPI: "Consumer Price Index for "}
 YEARS = (2024, 2025, 2026)
+
+
+def merge_batches(batches: dict[int, tuple[bytes, bytes]]) -> bytes:
+    """Combine only four independently completed, ordered MT5 source batches.
+
+    This reconstructs CSV for correlation; the returned data is still MT5
+    *server clock*, never UTC, and an internal completion marker only attests
+    that the four source batch markers and schemas passed validation.
+    """
+    expected_batches = set(range(len(ANCHORS) // BATCH_SIZE))
+    if set(batches) != expected_batches:
+        raise Mt5UtcCalibrationError("MT5_CROSSYEAR_BATCH_SET_INCOMPLETE")
+    out = StringIO(newline="")
+    writer = csv.writer(out, lineterminator="\r\n")
+    writer.writerow(HEADER)
+    for batch in sorted(expected_batches):
+        raw, marker = batches[batch]
+        if marker != BATCH_MARKER:
+            raise Mt5UtcCalibrationError("MT5_CROSSYEAR_BATCH_MARKER_MISSING:" + str(batch))
+        if not isinstance(raw, bytes) or not 0 < len(raw) <= 40_000:
+            raise Mt5UtcCalibrationError("MT5_CROSSYEAR_BATCH_SIZE_INVALID:" + str(batch))
+        try:
+            reader = csv.DictReader(raw.decode("utf-8-sig").splitlines(), strict=True)
+            if reader.fieldnames != list(HEADER):
+                raise Mt5UtcCalibrationError("MT5_CROSSYEAR_BATCH_SCHEMA_INVALID:" + str(batch))
+            rows = list(reader)
+        except (UnicodeDecodeError, csv.Error) as exc:
+            raise Mt5UtcCalibrationError("MT5_CROSSYEAR_BATCH_CSV_INVALID:" + str(batch)) from exc
+        if len(rows) != BATCH_SIZE:
+            raise Mt5UtcCalibrationError("MT5_CROSSYEAR_BATCH_COUNT_INVALID:" + str(batch))
+        for local_index, row in enumerate(rows):
+            day, code = ANCHORS[batch * BATCH_SIZE + local_index]
+            if None in row or any(value is None for value in row.values()):
+                raise Mt5UtcCalibrationError("MT5_CROSSYEAR_BATCH_MALFORMED_ROW:" + str(batch))
+            if row["window_server_date"] != day.replace("-", ".") or row["event_code"] != code:
+                raise Mt5UtcCalibrationError("MT5_CROSSYEAR_BATCH_ANCHOR_MISMATCH:" + str(batch))
+            writer.writerow([row[field] for field in HEADER])
+    return out.getvalue().encode("utf-8")
 
 
 def analyze_crossyear(raw: bytes, marker: bytes, bls_by_year: dict[int, list[dict]],
@@ -118,22 +159,32 @@ def analyze_crossyear(raw: bytes, marker: bytes, bls_by_year: dict[int, list[dic
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--csv", required=True, type=Path)
-    parser.add_argument("--marker", required=True, type=Path)
+    parser.add_argument("--batch-dir", required=True, type=Path)
+    parser.add_argument("--merged-csv", required=True, type=Path)
     parser.add_argument("--bls-dir", required=True, type=Path)
     parser.add_argument("--sha256-2024", required=True)
     parser.add_argument("--sha256-2025", required=True)
     parser.add_argument("--sha256-2026", required=True)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args(argv)
+    batches = {}
+    batch_hashes = {}
+    for batch in range(len(ANCHORS) // BATCH_SIZE):
+        raw = (args.batch_dir / f"algin_mt5_crossyear_batch_{batch}.csv").read_bytes()
+        marker = (args.batch_dir / f"algin_mt5_crossyear_batch_{batch}.complete").read_bytes()
+        batches[batch] = (raw, marker)
+        batch_hashes[str(batch)] = sha256(raw).hexdigest()
+    merged = merge_batches(batches)
     parsed = {}
     hashes = {}
     for year in YEARS:
         raw = (args.bls_dir / f"bls-{year}.html").read_bytes()
         hashes[year] = verify_bls_snapshot(raw, getattr(args, f"sha256_{year}"))
         parsed[year], _ = parse_bls_year(raw, year)
-    report = analyze_crossyear(args.csv.read_bytes(), args.marker.read_bytes(), parsed,
+    report = analyze_crossyear(merged, MARKER, parsed,
                                source_hashes=hashes)
+    report["mt5_verified_source_batch_sha256"] = batch_hashes
+    _write_new(args.merged_csv, merged)
     _write_new(args.output, (json.dumps(report, sort_keys=True, indent=2) + "\n").encode())
     print("MT5_CROSSYEAR_UTC_RESEARCH_ONLY " + json.dumps({
         "anchors": report["anchor_count"],

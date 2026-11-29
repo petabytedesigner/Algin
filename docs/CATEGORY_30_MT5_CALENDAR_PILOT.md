@@ -120,17 +120,25 @@ transition policy. Full monthly collection remains a separate controlled stage.
 
 The first 2024–2026 trial stopped at the official 4 April 2025 Employment
 Situation date: MT5 returned **zero USD calendar entries** with no API error
-after ten earlier one-day queries. This is **not** proof of a no-news day.
-The bounded follow-up spaces out all twenty requests, retains sanitized
-per-day diagnostics and an explicitly **UNVERIFIED-PARTIAL** CSV if anything
-is missing, and still refuses a completion marker or UTC attestation.
+after ten earlier distinct one-day queries. Spacing these twenty requests
+out did not solve it: subsequent uncached dates also returned zero/error 0.
+This was **not** evidence of no news or an absent historical feed. The
+[random-access diagnostic run 46300904493](https://github.com/petabytedesigner/Algin/actions/runs/46300904493)
+queried **10 November 2026** and **4 April 2025 first**, obtaining respectively
+**18** and **26** USD calendar values (`error=0`); cached windows remained
+accessible even when later uncached queries returned zero. This suggests an
+*empirical per-script/session distinct-window request exhaustion*, not a
+documented API quota or a proven server mechanism.
 
-In this follow-up, indices 0–9 each returned multiple USD calendar values,
-whereas indices 10–19 all returned zero with API error 0, including 2026
-release dates. A separate bounded random-access probe requests a 2026 and a
-2025 date *before* the main sequence to distinguish a chronological history
-cutoff from exhaustion after earlier requests. This diagnostic cannot grant
-historical coverage on its own.
+The follow-up partitions the 20 anchored days into **four separate MT5 script
+launches with five one-day windows each**. Each has a distinct compiled MQL5
+name, own CSV and exact-byte completion sentinel; partial data never receive
+a sentinel. Python independently requires all four markers, strict schemas,
+exact five-day ordering and identity, then runs the unchanged 20-release BLS
+correlation on a merged *research-only* copy. A missing batch, duplicate,
+wrong date or unmarked partial export fails closed. Whether separate launches
+overcome the observed API behavior is determined **only** by an actual green
+GitHub Actions run, not inferred from these safeguards.
 
 The Windows runner has no guaranteed interactive desktop. The launch and data
 availability are empirical questions: the workflow is only successful when

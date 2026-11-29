@@ -319,96 +319,102 @@ jobs:
             if (Test-Path -LiteralPath $config) { Remove-Item -LiteralPath $config -Force }
           }
 
-      - name: Compile separate 2024-2026 cross-year read-only probe
+      - name: Export four independent five-day read-only MT5 calendar batches
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $installPath = Join-Path $env:RUNNER_TEMP 'algin-mt5'
           $editor = Join-Path $installPath 'metaeditor64.exe'
-          $script = Join-Path $installPath 'MQL5\Scripts\AlginCalendarCrossYearProbe.mq5'
-          $evidence = Join-Path $env:RUNNER_TEMP 'algin-mt5-preflight-evidence'
-          Copy-Item -LiteralPath 'research/mt5_calendar/AlginCalendarCrossYearProbe.mq5' -Destination $script
-          $compile = Start-Process -FilePath $editor -ArgumentList @("/compile:`"$script`"", '/log') -PassThru
-          if (!$compile.WaitForExit(90000)) {
-            Stop-Process -Id $compile.Id -Force
-            throw 'MT5_CROSSYEAR_COMPILER_TIMEOUT'
-          }
-          $log = [IO.Path]::ChangeExtension($script, '.log')
-          $ex5 = [IO.Path]::ChangeExtension($script, '.ex5')
-          if (Test-Path -LiteralPath $log) {
-            Copy-Item -LiteralPath $log -Destination (Join-Path $evidence 'mt5-crossyear-compile.log')
-          }
-          $compiled = (Test-Path -LiteralPath $log) -and
-            [bool](Select-String -LiteralPath $log -Pattern 'Result:\s*0 errors,\s*0 warnings' -Quiet) -and
-            (Test-Path -LiteralPath $ex5) -and ((Get-Item -LiteralPath $ex5).Length -gt 0)
-          if (!$compiled) { throw 'MT5_CROSSYEAR_COMPILATION_FAILED' }
-          Write-Host 'MT5_CROSSYEAR_SCRIPT_COMPILED; READ_ONLY'
-
-      - name: Export twenty 2024-2026 historical BLS anchor days on MT5 Demo
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $installPath = Join-Path $env:RUNNER_TEMP 'algin-mt5'
           $terminal = Join-Path $installPath 'terminal64.exe'
-          $config = Join-Path $env:RUNNER_TEMP 'algin-mt5-crossyear-connection.ini'
+          $template = Get-Content -LiteralPath 'research/mt5_calendar/AlginCalendarCrossYearProbe.mq5' -Raw
           $source = Get-Content -LiteralPath 'research/mt5_calendar/demo_connection.ini' -Raw
-          if (!$source.Contains('Script=AlginCalendarPilot')) { throw 'MT5_CROSSYEAR_STARTUP_CONFIG_MISSING' }
-          $source.Replace('Script=AlginCalendarPilot', 'Script=AlginCalendarCrossYearProbe') |
-            Set-Content -LiteralPath $config -Encoding ascii
+          if (!$template.Contains('#define BATCH_START 0') -or
+              !$template.Contains('#define BATCH_END 5') -or
+              !$source.Contains('Script=AlginCalendarPilot') -or
+              !$source.Contains('AllowLiveTrading=0')) {
+            throw 'MT5_CROSSYEAR_BATCH_TEMPLATE_INVALID'
+          }
           $common = Join-Path $env:APPDATA 'MetaQuotes\Terminal\Common\Files'
-          $csv = Join-Path $common 'algin_mt5_crossyear_2024_2026.csv'
-          $marker = Join-Path $common 'algin_mt5_crossyear_2024_2026.complete'
           $evidence = Join-Path $env:RUNNER_TEMP 'algin-mt5-preflight-evidence'
-          $expected = [Text.Encoding]::UTF8.GetBytes("ALGIN_MT5_CROSSYEAR_COMPLETE_V1`n")
-          if ((Test-Path -LiteralPath $csv) -or (Test-Path -LiteralPath $marker)) {
-            throw 'MT5_CROSSYEAR_STALE_OUTPUT_REFUSED'
-          }
-          $process = $null
-          try {
-            $process = Start-Process -FilePath $terminal -ArgumentList @('/portable', "/config:`"$config`"") -PassThru
-            $deadline = [DateTime]::UtcNow.AddSeconds(420)
-            $complete = $false
-            while ([DateTime]::UtcNow -lt $deadline) {
-              if ((Test-Path -LiteralPath $csv) -and (Test-Path -LiteralPath $marker)) {
-                try {
-                  if ((Get-Item -LiteralPath $csv).Length -gt 0 -and
-                      [Convert]::ToHexString([IO.File]::ReadAllBytes($marker)) -ceq
-                      [Convert]::ToHexString($expected)) {
-                    $complete = $true
-                    break
+          $expected = [Text.Encoding]::UTF8.GetBytes("ALGIN_MT5_CROSSYEAR_BATCH_COMPLETE_V1`n")
+          for ($batch = 0; $batch -lt 4; $batch++) {
+            $start = $batch * 5
+            $end = $start + 5
+            $scriptName = "AlginCalendarCrossYearBatch$batch"
+            $script = Join-Path $installPath "MQL5\Scripts\$scriptName.mq5"
+            $sourceCode = $template.Replace('#define BATCH_START 0', "#define BATCH_START $start").Replace('#define BATCH_END 5', "#define BATCH_END $end")
+            Set-Content -LiteralPath $script -Value $sourceCode -Encoding utf8 -NoNewline
+            $compile = Start-Process -FilePath $editor -ArgumentList @("/compile:`"$script`"", '/log') -PassThru
+            if (!$compile.WaitForExit(90000)) {
+              Stop-Process -Id $compile.Id -Force
+              throw "MT5_CROSSYEAR_BATCH_COMPILER_TIMEOUT:$batch"
+            }
+            $log = [IO.Path]::ChangeExtension($script, '.log')
+            $ex5 = [IO.Path]::ChangeExtension($script, '.ex5')
+            if (Test-Path -LiteralPath $log) {
+              Copy-Item -LiteralPath $log -Destination (Join-Path $evidence "mt5-crossyear-batch$batch-compile.log")
+            }
+            if (!(Test-Path -LiteralPath $log) -or
+                !(Select-String -LiteralPath $log -Pattern 'Result:\s*0 errors,\s*0 warnings' -Quiet) -or
+                !(Test-Path -LiteralPath $ex5) -or (Get-Item -LiteralPath $ex5).Length -le 0) {
+              throw "MT5_CROSSYEAR_BATCH_COMPILATION_FAILED:$batch"
+            }
+            $csv = Join-Path $common "algin_mt5_crossyear_batch_$batch.csv"
+            $marker = Join-Path $common "algin_mt5_crossyear_batch_$batch.complete"
+            if ((Test-Path -LiteralPath $csv) -or (Test-Path -LiteralPath $marker)) {
+              throw "MT5_CROSSYEAR_BATCH_STALE_OUTPUT_REFUSED:$batch"
+            }
+            $config = Join-Path $env:RUNNER_TEMP "algin-mt5-crossyear-batch$batch.ini"
+            $source.Replace('Script=AlginCalendarPilot', "Script=$scriptName") |
+              Set-Content -LiteralPath $config -Encoding ascii
+            $process = $null
+            try {
+              # Each batch uses its own compiled script and terminal process.
+              $process = Start-Process -FilePath $terminal -ArgumentList @('/portable', "/config:`"$config`"") -PassThru
+              $deadline = [DateTime]::UtcNow.AddSeconds(180)
+              $complete = $false
+              while ([DateTime]::UtcNow -lt $deadline) {
+                if ((Test-Path -LiteralPath $csv) -and (Test-Path -LiteralPath $marker)) {
+                  try {
+                    if ((Get-Item -LiteralPath $csv).Length -gt 0 -and
+                        [Convert]::ToHexString([IO.File]::ReadAllBytes($marker)) -ceq
+                        [Convert]::ToHexString($expected)) {
+                      $complete = $true
+                      break
+                    }
                   }
+                  catch [IO.IOException] { }
                 }
-                catch [IO.IOException] { }
+                if ($process.HasExited) { break }
+                Start-Sleep -Seconds 5
+                $process.Refresh()
               }
-              if ($process.HasExited) { break }
-              Start-Sleep -Seconds 5
-              $process.Refresh()
-            }
-            if (!$complete) {
-              Set-Content -LiteralPath (Join-Path $evidence 'crossyear-export-status.txt') -Value 'BLOCKED: CROSSYEAR_EXPORT_NOT_COMPLETE'
-              throw 'MT5_CROSSYEAR_EXPORT_NOT_COMPLETED'
-            }
-            Copy-Item -LiteralPath $csv -Destination (Join-Path $evidence 'algin_mt5_crossyear_2024_2026.csv')
-            Copy-Item -LiteralPath $marker -Destination (Join-Path $evidence 'algin_mt5_crossyear_2024_2026.complete')
-            Set-Content -LiteralPath (Join-Path $evidence 'crossyear-export-status.txt') -Value 'COMPLETE: RAW_SERVER_CLOCK_ONLY'
-            Write-Host 'MT5_CROSSYEAR_TWENTY_WINDOWS_EXPORTED; UTC_NOT_ATTESTED'
-          }
-          finally {
-            if ($process -and !$process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
-            if ((Test-Path -LiteralPath $csv) -and !(Test-Path -LiteralPath $marker)) {
-              Copy-Item -LiteralPath $csv -Destination (Join-Path $evidence 'crossyear-UNVERIFIED-PARTIAL.csv')
-            }
-            $journalDir = Join-Path $installPath 'MQL5\Logs'
-            if (Test-Path -LiteralPath $journalDir) {
-              $messages = @(Get-ChildItem -LiteralPath $journalDir -Filter '*.log' -File |
-                Sort-Object LastWriteTime -Descending | Select-Object -First 2 |
-                Select-String -Pattern 'MT5_CROSSYEAR_' | ForEach-Object { $_.Line })
-              if ($messages.Count -gt 0) {
-                Set-Content -LiteralPath (Join-Path $evidence 'crossyear-diagnostics.txt') -Value $messages
+              if (!$complete) {
+                Set-Content -LiteralPath (Join-Path $evidence "crossyear-batch$batch-status.txt") -Value 'BLOCKED: BATCH_INCOMPLETE'
+                throw "MT5_CROSSYEAR_BATCH_NOT_COMPLETED:$batch"
               }
+              Copy-Item -LiteralPath $csv -Destination (Join-Path $evidence "algin_mt5_crossyear_batch_$batch.csv")
+              Copy-Item -LiteralPath $marker -Destination (Join-Path $evidence "algin_mt5_crossyear_batch_$batch.complete")
+              Write-Host "MT5_CROSSYEAR_BATCH_COMPLETE batch=$batch windows=5; RAW_SERVER_CLOCK_ONLY"
             }
-            if (Test-Path -LiteralPath $config) { Remove-Item -LiteralPath $config -Force }
+            finally {
+              if ($process -and !$process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+              if ((Test-Path -LiteralPath $csv) -and !(Test-Path -LiteralPath $marker)) {
+                Copy-Item -LiteralPath $csv -Destination (Join-Path $evidence "crossyear-batch$batch-UNVERIFIED-PARTIAL.csv")
+              }
+              $journalDir = Join-Path $installPath 'MQL5\Logs'
+              if (Test-Path -LiteralPath $journalDir) {
+                $messages = @(Get-ChildItem -LiteralPath $journalDir -Filter '*.log' -File |
+                  Sort-Object LastWriteTime -Descending | Select-Object -First 2 |
+                  Select-String -Pattern 'MT5_CROSSYEAR_' | ForEach-Object { $_.Line })
+                if ($messages.Count -gt 0) {
+                  Set-Content -LiteralPath (Join-Path $evidence "crossyear-batch$batch-diagnostics.txt") -Value $messages
+                }
+              }
+              if (Test-Path -LiteralPath $config) { Remove-Item -LiteralPath $config -Force }
+            }
           }
+          Set-Content -LiteralPath (Join-Path $evidence 'crossyear-export-status.txt') -Value 'FOUR_INDEPENDENT_BATCHES_COMPLETE; UTC_NOT_YET_ATTESTED'
 
       - name: Retain compiler and bounded calendar research evidence
         if: always()
@@ -469,8 +475,8 @@ jobs:
       - name: Correlate 2024-2026 historical server time against official BLS UTC
         run: |
           python -u -m analytics.mt5_calendar_crossyear_probe \
-            --csv "$RUNNER_TEMP/category30-mt5-evidence/algin_mt5_crossyear_2024_2026.csv" \
-            --marker "$RUNNER_TEMP/category30-mt5-evidence/algin_mt5_crossyear_2024_2026.complete" \
+            --batch-dir "$RUNNER_TEMP/category30-mt5-evidence" \
+            --merged-csv "$RUNNER_TEMP/category30-mt5-utc/2024-2026-verified-batch-merge.csv" \
             --bls-dir "$RUNNER_TEMP/category30-verified-bls/snapshots" \
             --sha256-2024 '12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869' \
             --sha256-2025 '06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1' \

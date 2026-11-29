@@ -3,8 +3,8 @@
 #property description "Read-only MetaQuotes-Demo historical cross-year anchor probe"
 
 #define ANCHOR_COUNT 20
-#define OUTPUT_CSV "algin_mt5_crossyear_2024_2026.csv"
-#define COMPLETE_MARKER "algin_mt5_crossyear_2024_2026.complete"
+#define BATCH_START 0
+#define BATCH_END 5
 
 bool ConnectedToExpectedDemo()
 {
@@ -21,7 +21,17 @@ string CsvQuoted(string value)
 
 void OnStart()
 {
-   if(FileIsExist(OUTPUT_CSV, FILE_COMMON) || FileIsExist(COMPLETE_MARKER, FILE_COMMON))
+   // Each independently launched script requests five days at most. The
+   // MetaQuotes calendar can return empty results after many calls in one run.
+   if(BATCH_START < 0 || BATCH_START % 5 != 0 ||
+      BATCH_END != BATCH_START + 5 || BATCH_END > ANCHOR_COUNT)
+   {
+      Print("MT5_CROSSYEAR_INVALID_BOUNDED_BATCH");
+      return;
+   }
+   string outputCsv = StringFormat("algin_mt5_crossyear_batch_%d.csv", BATCH_START/5);
+   string markerFile = StringFormat("algin_mt5_crossyear_batch_%d.complete", BATCH_START/5);
+   if(FileIsExist(outputCsv, FILE_COMMON) || FileIsExist(markerFile, FILE_COMMON))
    {
       Print("MT5_CROSSYEAR_OUTPUT_ALREADY_EXISTS");
       return;
@@ -67,21 +77,7 @@ void OnStart()
       "consumer-price-index-mm"
    };
 
-   // Non-promoting random-access checks: distinguish a chronological source
-   // cutoff from a request-count effect. These DO NOT satisfy any anchor.
-   int firstChecks[2] = {19, 10};
-   for(int check = 0; check < 2; check++)
-   {
-      int index = firstChecks[check];
-      MqlCalendarValue inspected[];
-      ResetLastError();
-      int seen = CalendarValueHistory(inspected, dates[index], dates[index] + 86400, NULL, "USD");
-      PrintFormat("MT5_CROSSYEAR_RANDOM_ACCESS index=%d day=%s count=%d error=%d",
-                  index, TimeToString(dates[index], TIME_DATE), seen, GetLastError());
-      Sleep(1000);
-   }
-
-   int output = FileOpen(OUTPUT_CSV, FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_COMMON, 0, CP_UTF8);
+   int output = FileOpen(outputCsv, FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_COMMON, 0, CP_UTF8);
    if(output == INVALID_HANDLE)
    {
       Print("MT5_CROSSYEAR_OUTPUT_UNAVAILABLE");
@@ -89,10 +85,9 @@ void OnStart()
    }
    bool ok = FileWriteString(output,
       "schema_version,window_server_date,source_currency,value_id,event_id,server_time,time_mode_code,event_code,event_name\r\n") > 0;
-   for(int window = 0; window < ANCHOR_COUNT; window++)
+   for(int window = BATCH_START; window < BATCH_END; window++)
    {
-      // Bound the request rate and retain all missing-day diagnostics.
-      if(window > 0) Sleep(1000);
+      if(window > BATCH_START) Sleep(1000);
       MqlCalendarValue values[];
       ResetLastError();
       int count = CalendarValueHistory(values, dates[window], dates[window] + 86400, NULL, "USD");
@@ -152,24 +147,25 @@ void OnStart()
       return;
    }
 
-   int marker = FileOpen(COMPLETE_MARKER, FILE_WRITE|FILE_BIN|FILE_COMMON);
+   int marker = FileOpen(markerFile, FILE_WRITE|FILE_BIN|FILE_COMMON);
    if(marker == INVALID_HANDLE)
    {
-      FileDelete(OUTPUT_CSV, FILE_COMMON);
+      FileDelete(outputCsv, FILE_COMMON);
       Print("MT5_CROSSYEAR_MARKER_UNAVAILABLE");
       return;
    }
    uchar bytes[];
-   int length = StringToCharArray("ALGIN_MT5_CROSSYEAR_COMPLETE_V1\n", bytes, 0, -1, CP_UTF8);
+   int length = StringToCharArray("ALGIN_MT5_CROSSYEAR_BATCH_COMPLETE_V1\n", bytes, 0, -1, CP_UTF8);
    bool written = length > 1 && FileWriteArray(marker, bytes, 0, length-1) == length-1;
    FileFlush(marker);
    FileClose(marker);
    if(!written)
    {
-      FileDelete(COMPLETE_MARKER, FILE_COMMON);
-      FileDelete(OUTPUT_CSV, FILE_COMMON);
+      FileDelete(markerFile, FILE_COMMON);
+      FileDelete(outputCsv, FILE_COMMON);
       Print("MT5_CROSSYEAR_MARKER_WRITE_FAILED");
       return;
    }
-   PrintFormat("MT5_CROSSYEAR_COMPLETE windows=%d SERVER_TIME_ONLY", ANCHOR_COUNT);
+   PrintFormat("MT5_CROSSYEAR_BATCH_COMPLETE batch=%d windows=%d SERVER_TIME_ONLY",
+               BATCH_START/5, BATCH_END-BATCH_START);
 }

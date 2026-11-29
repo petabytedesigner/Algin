@@ -5,7 +5,10 @@ from io import StringIO
 import unittest
 
 from analytics.historical_official_bls_probe import source_url
-from analytics.mt5_calendar_crossyear_probe import ANCHORS, HEADER, MARKER, PREFIX, YEARS, analyze_crossyear
+from analytics.mt5_calendar_crossyear_probe import (
+    ANCHORS, BATCH_MARKER, BATCH_SIZE, HEADER, MARKER, PREFIX, YEARS,
+    analyze_crossyear, merge_batches,
+)
 from analytics.mt5_calendar_utc_probe import Mt5UtcCalibrationError
 
 
@@ -42,6 +45,45 @@ class CrossYearUtcTest(unittest.TestCase):
     def _run(self, *, marker=MARKER, official=None):
         return analyze_crossyear(self._csv(), marker, self.official if official is None else official,
                                  source_hashes={year: "a" * 64 for year in YEARS})
+
+    def _batches(self):
+        batches = {}
+        for batch in range(4):
+            out = StringIO(newline="")
+            writer = csv.writer(out, lineterminator="\r\n")
+            writer.writerow(HEADER)
+            writer.writerows(self.records[batch * BATCH_SIZE:(batch + 1) * BATCH_SIZE])
+            batches[batch] = (out.getvalue().encode(), BATCH_MARKER)
+        return batches
+
+    def test_four_complete_batches_merge_to_full_official_gate(self):
+        merged = merge_batches(self._batches())
+        self.assertEqual(self._csv(), merged)
+        report = analyze_crossyear(merged, MARKER, self.official,
+                                   source_hashes={year: "a" * 64 for year in YEARS})
+        self.assertEqual(20, report["anchor_count"])
+
+    def test_incomplete_or_unmarked_batch_fails_closed(self):
+        batches = self._batches()
+        batches.pop(3)
+        with self.assertRaisesRegex(Mt5UtcCalibrationError, "BATCH_SET_INCOMPLETE"):
+            merge_batches(batches)
+        batches = self._batches()
+        batches[1] = (batches[1][0], b"partial")
+        with self.assertRaisesRegex(Mt5UtcCalibrationError, "BATCH_MARKER_MISSING"):
+            merge_batches(batches)
+
+    def test_missing_or_misordered_batch_row_fails_closed(self):
+        batches = self._batches()
+        raw, marker = batches[2]
+        batches[2] = (raw.replace(b"2025.04.04", b"2025.04.05"), marker)
+        with self.assertRaisesRegex(Mt5UtcCalibrationError, "BATCH_ANCHOR_MISMATCH"):
+            merge_batches(batches)
+        batches = self._batches()
+        raw, marker = batches[2]
+        batches[2] = (raw.splitlines(keepends=True)[0] + b"".join(raw.splitlines(keepends=True)[1:4]), marker)
+        with self.assertRaisesRegex(Mt5UtcCalibrationError, "BATCH_COUNT_INVALID"):
+            merge_batches(batches)
 
     def test_20_anchors_spanning_all_three_years(self):
         report = self._run()
