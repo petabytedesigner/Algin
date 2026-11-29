@@ -100,12 +100,21 @@ jobs:
           }
           $ex5 = [IO.Path]::ChangeExtension($script, '.ex5')
           $log = [IO.Path]::ChangeExtension($script, '.log')
+          Write-Host "MT5_METAEDITOR_EXIT_CODE=$($compile.ExitCode)"
+          Set-Content -Path (Join-Path $evidenceDir 'metaeditor-exit-code.txt') -Value $compile.ExitCode
           if (Test-Path -LiteralPath $log) {
             Copy-Item -LiteralPath $log -Destination (Join-Path $evidenceDir 'mt5-compile.log')
           }
-          if ($compile.ExitCode -ne 0 -or !(Test-Path -LiteralPath $ex5)) {
+          $compilerSaysClean = (Test-Path -LiteralPath $log) -and
+            [bool](Select-String -LiteralPath $log -Pattern 'Result:\s*0 errors,\s*0 warnings' -Quiet)
+          $compiledBinaryValid = (Test-Path -LiteralPath $ex5) -and
+            ((Get-Item -LiteralPath $ex5).Length -gt 0)
+          if (!$compilerSaysClean -or !$compiledBinaryValid) {
             if (Test-Path -LiteralPath $log) { Get-Content -Path $log -Tail 50 }
             throw 'MT5_SCRIPT_COMPILATION_FAILED'
+          }
+          if ($compile.ExitCode -ne 0) {
+            Write-Warning 'MetaEditor process exited nonzero, but EX5 and compiler 0-error/0-warning report are independently verified'
           }
           Write-Host 'MT5_SCRIPT_COMPILED; HISTORICAL_CALENDAR_NOT_FETCHED; UTC_NOT_ATTESTED'
 
