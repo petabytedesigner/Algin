@@ -1,0 +1,131 @@
+// ALGIN Category 30: one-off read-only investigation of the November 2025
+// calendar server-clock discrepancy. Never interpret raw timestamps as UTC.
+#property description "ALGIN read-only five-date BLS November 2025 audit"
+
+#define ANCHOR_COUNT 5
+
+bool ExpectedDemo()
+{
+   return TerminalInfoInteger(TERMINAL_CONNECTED) &&
+          AccountInfoInteger(ACCOUNT_LOGIN) == 5059642948 &&
+          AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_DEMO;
+}
+
+string CsvQuoted(string value)
+{
+   StringReplace(value, "\"", "\"\"");
+   return "\"" + value + "\"";
+}
+
+void OnStart()
+{
+   const string csvName = "algin_mt5_nov2025_anchors.csv";
+   const string markerName = "algin_mt5_nov2025_anchors.complete";
+   if(FileIsExist(csvName, FILE_COMMON) || FileIsExist(markerName, FILE_COMMON))
+   {
+      Print("MT5_NOV2025_STALE_OUTPUT_REFUSED");
+      return;
+   }
+   for(int n = 0; n < 60 && !IsStopped(); n++)
+   {
+      if(ExpectedDemo()) break;
+      Sleep(1500);
+   }
+   if(!ExpectedDemo())
+   {
+      Print("MT5_NOV2025_EXPECTED_DEMO_UNAVAILABLE");
+      return;
+   }
+
+   // Exact dates confirmed against the BLS 2025 archived release calendar.
+   // This bounded sample contrasts pre-shutdown, rescheduled and later news.
+   datetime days[ANCHOR_COUNT] = {
+      D'2025.10.24 00:00:00', D'2025.11.20 00:00:00',
+      D'2025.11.25 00:00:00', D'2025.12.16 00:00:00',
+      D'2025.12.18 00:00:00'
+   };
+   string codes[ANCHOR_COUNT] = {
+      "consumer-price-index-mm", "nonfarm-payrolls",
+      "producer-price-index-mm", "nonfarm-payrolls",
+      "consumer-price-index-mm"
+   };
+
+   int csv = FileOpen(csvName, FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_COMMON, 0, CP_UTF8);
+   if(csv == INVALID_HANDLE)
+   {
+      Print("MT5_NOV2025_CSV_UNAVAILABLE");
+      return;
+   }
+   bool complete = FileWriteString(csv,
+      "schema_version,window_server_date,source_currency,value_id,event_id,server_time,time_mode_code,event_code,event_name\r\n") > 0;
+   for(int day = 0; day < ANCHOR_COUNT; day++)
+   {
+      if(day > 0) Sleep(1000);
+      MqlCalendarValue values[];
+      ResetLastError();
+      int count = CalendarValueHistory(values, days[day], days[day] + 86400, NULL, "USD");
+      if(count <= 0)
+      {
+         PrintFormat("MT5_NOV2025_DAY_UNAVAILABLE index=%d values=%d error=%d",
+                     day, count, GetLastError());
+         complete = false;
+         continue;
+      }
+      int matches = 0;
+      bool dayOk = true;
+      for(int i = 0; i < ArraySize(values); i++)
+      {
+         MqlCalendarEvent event;
+         ResetLastError();
+         if(!CalendarEventById(values[i].event_id, event))
+         {
+            PrintFormat("MT5_NOV2025_METADATA_UNAVAILABLE index=%d error=%d", day, GetLastError());
+            dayOk = false;
+            break;
+         }
+         if(event.event_code != codes[day]) continue;
+         matches++;
+         if((int)event.time_mode != 0)
+         {
+            PrintFormat("MT5_NOV2025_ANCHOR_NOT_TIMED index=%d", day);
+            dayOk = false;
+            break;
+         }
+         string line = "1," + CsvQuoted(TimeToString(days[day], TIME_DATE)) +
+                       ",USD," + (string)values[i].id + "," + (string)values[i].event_id + "," +
+                       CsvQuoted(TimeToString(values[i].time, TIME_DATE|TIME_SECONDS)) + "," +
+                       (string)((int)event.time_mode) + "," + CsvQuoted(event.event_code) + "," +
+                       CsvQuoted(event.name) + "\r\n";
+         if(FileWriteString(csv, line) <= 0) dayOk = false;
+      }
+      PrintFormat("MT5_NOV2025_DAY index=%d values=%d anchor_matches=%d", day, count, matches);
+      if(matches != 1 || !dayOk) complete = false;
+   }
+   FileFlush(csv);
+   FileClose(csv);
+   if(!complete)
+   {
+      Print("MT5_NOV2025_INCOMPLETE_PARTIAL_UNVERIFIED");
+      return;
+   }
+   int marker = FileOpen(markerName, FILE_WRITE|FILE_BIN|FILE_COMMON);
+   if(marker == INVALID_HANDLE)
+   {
+      FileDelete(csvName, FILE_COMMON);
+      Print("MT5_NOV2025_MARKER_UNAVAILABLE");
+      return;
+   }
+   uchar bytes[];
+   int count = StringToCharArray("ALGIN_MT5_NOV2025_COMPLETE_V1\n", bytes, 0, -1, CP_UTF8);
+   bool written = count > 1 && FileWriteArray(marker, bytes, 0, count-1) == count-1;
+   FileFlush(marker);
+   FileClose(marker);
+   if(!written)
+   {
+      FileDelete(markerName, FILE_COMMON);
+      FileDelete(csvName, FILE_COMMON);
+      Print("MT5_NOV2025_MARKER_WRITE_FAILED");
+      return;
+   }
+   Print("MT5_NOV2025_FIVE_ANCHORS_COMPLETE_SERVER_CLOCK_ONLY");
+}

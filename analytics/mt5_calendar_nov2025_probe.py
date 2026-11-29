@@ -1,0 +1,121 @@
+"""Read-only Nov 2025 MT5 server-clock anomaly audit against pinned official BLS.
+
+No inferred timezone policy, historical news completeness, or trade execution.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+from analytics.historical_official_bls_probe import parse_bls_year, source_url
+from analytics.mt5_calendar_dst_probe import HEADER
+from analytics.mt5_calendar_raw_probe import _positive_id, _server_clock
+from analytics.mt5_calendar_utc_probe import (
+    Mt5UtcCalibrationError, _utc_instant, _write_new, verify_bls_snapshot,
+)
+
+
+MARKER = b"ALGIN_MT5_NOV2025_COMPLETE_V1\n"
+ANCHORS = (
+    ("2025-10-24", "consumer-price-index-mm", "Consumer Price Index for "),
+    ("2025-11-20", "nonfarm-payrolls", "Employment Situation for "),
+    ("2025-11-25", "producer-price-index-mm", "Producer Price Index for "),
+    ("2025-12-16", "nonfarm-payrolls", "Employment Situation for "),
+    ("2025-12-18", "consumer-price-index-mm", "Consumer Price Index for "),
+)
+
+
+def analyze_nov2025(raw: bytes, marker: bytes, bls_events: list[dict], *, bls_sha: str):
+    if marker != MARKER:
+        raise Mt5UtcCalibrationError("MT5_NOV2025_COMPLETION_MISSING")
+    if not isinstance(raw, bytes) or not 0 < len(raw) <= 40_000:
+        raise Mt5UtcCalibrationError("MT5_NOV2025_CSV_SIZE_INVALID")
+    try:
+        reader = csv.DictReader(raw.decode("utf-8-sig").splitlines(), strict=True)
+        if reader.fieldnames != list(HEADER):
+            raise Mt5UtcCalibrationError("MT5_NOV2025_SCHEMA_INVALID")
+        rows = list(reader)
+    except (UnicodeDecodeError, csv.Error) as exc:
+        raise Mt5UtcCalibrationError("MT5_NOV2025_CSV_INVALID") from exc
+    if len(rows) != len(ANCHORS):
+        raise Mt5UtcCalibrationError("MT5_NOV2025_ANCHOR_COUNT_INVALID")
+    seen_ids = set()
+    matched = []
+    for row, (day, code, prefix) in zip(rows, ANCHORS):
+        if None in row or any(value is None for value in row.values()):
+            raise Mt5UtcCalibrationError("MT5_NOV2025_MALFORMED_ROW")
+        server = _server_clock(row["server_time"])
+        if (row["schema_version"] != "1" or row["source_currency"] != "USD" or
+                row["time_mode_code"] != "0" or row["event_code"] != code or
+                row["window_server_date"] != day.replace("-", ".") or
+                server.strftime("%Y-%m-%d") != day):
+            raise Mt5UtcCalibrationError("MT5_NOV2025_ROW_IDENTITY_INVALID:" + day)
+        ident = _positive_id(row["value_id"])
+        _positive_id(row["event_id"])
+        if ident in seen_ids:
+            raise Mt5UtcCalibrationError("MT5_NOV2025_DUPLICATE_VALUE")
+        seen_ids.add(ident)
+        official = [e for e in bls_events
+                    if e.get("source") == source_url(2025) and
+                    e.get("title", "").startswith(prefix) and
+                    _utc_instant(e["time_utc"]).strftime("%Y-%m-%d") == day]
+        if len(official) != 1:
+            raise Mt5UtcCalibrationError("MT5_NOV2025_BLS_ANCHOR_NOT_UNIQUE:" + day)
+        utc = _utc_instant(official[0]["time_utc"])
+        offset = int((server - utc.replace(tzinfo=None)).total_seconds())
+        if abs(offset) > 14 * 3600 or offset % 3600:
+            raise Mt5UtcCalibrationError("MT5_NOV2025_OFFSET_INVALID:" + day)
+        matched.append({
+            "day": day, "event_code": code,
+            "mt5_server_time": row["server_time"],
+            "official_bls_title": official[0]["title"],
+            "official_bls_utc": utc.isoformat().replace("+00:00", "Z"),
+            "server_minus_utc_seconds": offset,
+            "mt5_value_id": row["value_id"],
+        })
+    return {
+        "schema": "CATEGORY30_MT5_NOV2025_ANOMALY_RESEARCH_V1",
+        "research_only": True,
+        "mt5_raw_sha256": sha256(raw).hexdigest(),
+        "pinned_official_bls_2025_sha256": bls_sha,
+        "anchor_count": len(matched),
+        "anchors": matched,
+        "unique_observed_offsets_seconds": sorted({r["server_minus_utc_seconds"] for r in matched}),
+        "historical_broker_timezone_policy_verified": False,
+        "historical_news_completeness_verified": False,
+        "historical_as_known_then_verified": False,
+        "news_replay_or_pnl_backtest_permitted": False,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--csv", required=True, type=Path)
+    parser.add_argument("--marker", required=True, type=Path)
+    parser.add_argument("--bls-input", required=True, type=Path)
+    parser.add_argument("--bls-sha256", required=True)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args(argv)
+    official_raw = args.bls_input.read_bytes()
+    digest = verify_bls_snapshot(official_raw, args.bls_sha256)
+    parsed, _ = parse_bls_year(official_raw, 2025)
+    report = analyze_nov2025(args.csv.read_bytes(), args.marker.read_bytes(), parsed,
+                             bls_sha=digest)
+    _write_new(args.output, (json.dumps(report, sort_keys=True, indent=2) + "\n").encode())
+    print("MT5_NOV2025_ANOMALY_RESEARCH_ONLY " + json.dumps({
+        "anchor_count": report["anchor_count"],
+        "unique_offsets_seconds": report["unique_observed_offsets_seconds"],
+        "backtest_permitted": False,
+    }, sort_keys=True), flush=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (Mt5UtcCalibrationError, ValueError, OSError) as exc:
+        print("MT5_NOV2025_PROBE_FAILED: " + str(exc), file=sys.stderr, flush=True)
+        raise SystemExit(1) from None
