@@ -186,10 +186,17 @@ query-status evidence and the pinned official-source comparison artifact.
 On 18 December MT5 returned **26 USD event values**, but none matched the
 specified CPI m/m code. The MQL5 exporter explicitly reported
 `CODE_ABSENT_FROM_NONEMPTY_DAY`, with **no invented event ID or timestamp**.
-This does **not** establish that there was no CPI publication or that MT5 has
-no other CPI code on that date; the full event-code inventory needs a separate
-check. The independent official BLS calendar confirms the publication at
-08:30 EST (13:30 UTC), while the MT5 expected code was not found.
+This does **not** establish that there was no CPI publication. The subsequent
+[successful full-code inventory run 46304933717](https://github.com/petabytedesigner/Algin/actions/runs/46304933717)
+preserved all **26 source event codes** for that day in the independently
+verified JSON report. They include `consumer-price-index`,
+`consumer-price-index-yy`, `consumer-price-index-nsa` and related Core CPI
+variants, while **`consumer-price-index-mm` remains absent**. This is a
+concrete event-code compatibility issue in the sampled historical feed, not
+proof that the CPI news event itself was missing. Matching by an assumed
+replacement code would still require verifying the alternate event's title,
+measurement, exact time and identity; no automatic alias has been introduced.
+The official BLS calendar confirms publication at 08:30 EST (13:30 UTC).
 
 Official BLS release headers also explicitly attest the 08:30 ET publication
 times for the exceptional [20 November employment report](https://www.bls.gov/news.release/archives/empsit_11202025.htm)
@@ -201,9 +208,10 @@ remains unknown. A relationship with unusually rescheduled US releases is a
 
 **Acceptance consequence:** no universal MT5 server-to-UTC offset should be
 applied to the 2023–2026 calendar; no missing expected code may silently mean
-``no high-impact news``. Next research must inspect the 18 December source
-event-code inventory and independently characterize the historical clock
-semantics before collecting/normalizing the full USD/EUR calendar.
+``no high-impact news``. Next research must verify the historical identity and
+timestamps of alternative event codes, independently characterize the clock
+semantics, and establish source completeness before normalizing the full
+USD/EUR calendar.
 
 The Windows runner has no guaranteed interactive desktop. The launch and data
 availability are empirical questions: the workflow is only successful when
