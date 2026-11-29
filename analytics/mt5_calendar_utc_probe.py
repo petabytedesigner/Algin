@@ -16,7 +16,7 @@ from pathlib import Path
 import sys
 
 from analytics.historical_official_bls_probe import (
-    SourceEvidenceError, download_year, parse_bls_year, source_url,
+    SourceEvidenceError, parse_bls_year, source_url,
 )
 from analytics.mt5_calendar_raw_probe import (
     HEADER, Mt5CalendarEvidenceError, _server_clock, analyze,
@@ -37,6 +37,18 @@ END = "2023.02.01 00:00:00"
 
 class Mt5UtcCalibrationError(ValueError):
     """Insufficient independent evidence for a candidate UTC mapping."""
+
+
+def verify_bls_snapshot(raw: bytes, expected_sha256: str) -> str:
+    """Reject an altered official source snapshot before deriving UTC anchors."""
+    if not isinstance(expected_sha256, str) or len(expected_sha256) != 64 or any(
+        c not in "0123456789abcdef" for c in expected_sha256
+    ):
+        raise Mt5UtcCalibrationError("BLS_PINNED_SHA256_INVALID")
+    actual = sha256(raw).hexdigest()
+    if actual != expected_sha256:
+        raise Mt5UtcCalibrationError("BLS_PINNED_SHA256_MISMATCH")
+    return actual
 
 
 def _utc_instant(value: str) -> datetime:
@@ -147,12 +159,15 @@ def main(argv=None):
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--candidate-csv", required=True, type=Path)
     parser.add_argument("--bls-snapshot", required=True, type=Path)
+    parser.add_argument("--bls-input", required=True, type=Path)
+    parser.add_argument("--expected-bls-sha256", required=True)
     args = parser.parse_args(argv)
-    raw_bls = download_year(2023)
+    raw_bls = args.bls_input.read_bytes()
+    digest = verify_bls_snapshot(raw_bls, args.expected_bls_sha256)
     bls_events, _ = parse_bls_year(raw_bls, 2023)
     report, candidate = calibrate(
         args.csv.read_bytes(), args.marker.read_bytes(), bls_events,
-        bls_snapshot_sha256=sha256(raw_bls).hexdigest(),
+        bls_snapshot_sha256=digest,
     )
     _write_new(args.bls_snapshot, raw_bls)
     _write_new(args.candidate_csv, candidate)

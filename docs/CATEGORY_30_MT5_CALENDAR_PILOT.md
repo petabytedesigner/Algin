@@ -42,16 +42,26 @@
    The completion marker uses exact UTF-8 bytes in binary mode, and the runner
    waits for the full marker rather than merely for a file to appear. Raw files
    remain in diagnostic artifacts even if schema validation fails.
-5. A **separate UTC cross-check job** automatically requests the official BLS
-   2023 historical release calendar by HTTPS, reusing the existing validated
+5. A **separate UTC cross-check job** automatically downloads the **original
+   BLS 2023 HTML snapshot** previously retrieved in the successful ALGIN
+   official-calendar [Actions run 45976376065](https://github.com/petabytedesigner/Algin/actions/runs/45976376065).
+   A new direct BLS HTTP request returned 403 in a hosted runner, so the
+   code reuses the original official evidence instead of misreporting no news.
+   The archive is downloaded read-only via GitHub Actions and checked against
+   its independently recorded SHA-256
+   `2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa`.
+   This reuses the existing validated
    BLS parser and its `America/New_York` historical DST conversion. It matches
    four exact MT5 USD event codes (NFP, CPI m/m, PPI m/m, ECI q/q) against
    independently published BLS dates/times from January 2023. All four offsets
    must agree or UTC calibration fails closed. The BLS raw HTML snapshot and
    its SHA-256, matched anchors, candidate UTC CSV and report are retained as
    independent artifacts. No paid timezone API or MT5 write operation is used.
+   The upstream archived artifact has a finite retention window; its contents
+   must be preserved with provenance for longer-term research.
 
-This answers the *historical* UTC question by an actual source request, not by
+This answers the *historical* UTC question by an authenticated GitHub artifact
+request for a previously downloaded official source, not by
 reading the current clock. A single month with matching official BLS anchors
 is not enough to certify the entire broker's 2023–2026 timezone/DST policy.
 Only precisely timed rows receive candidate UTC values; untimed/estimated

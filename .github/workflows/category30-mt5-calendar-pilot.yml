@@ -26,6 +26,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: category30-mt5-preflight-${{ github.ref }}
@@ -247,11 +248,21 @@ jobs:
         with:
           name: category30-mt5-preflight-${{ github.run_id }}
           path: ${{ runner.temp }}/category30-mt5-evidence
-      - name: Request official BLS 2023 schedule and cross-check historical UTC anchors
+      - name: Request pinned official BLS source snapshot from prior verified Actions run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-official-bls-45976376065
+          run-id: 45976376065
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/category30-verified-bls
+      - name: Cross-check MT5 historical UTC against four official BLS anchors
         run: |
           python -u -m analytics.mt5_calendar_utc_probe \
             --csv "$RUNNER_TEMP/category30-mt5-evidence/algin_mt5_calendar_raw.csv" \
             --marker "$RUNNER_TEMP/category30-mt5-evidence/algin_mt5_calendar.complete" \
+            --bls-input "$RUNNER_TEMP/category30-verified-bls/snapshots/bls-2023.html" \
+            --expected-bls-sha256 '2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa' \
             --bls-snapshot "$RUNNER_TEMP/category30-mt5-utc/bls-2023.html" \
             --candidate-csv "$RUNNER_TEMP/category30-mt5-utc/january-2023-utc-candidates.csv" \
             --output "$RUNNER_TEMP/category30-mt5-utc/utc-anchor-report.json"

@@ -9,7 +9,7 @@ import unittest
 from analytics.historical_official_bls_probe import source_url
 from analytics.mt5_calendar_raw_probe import MARKER, HEADER
 from analytics.mt5_calendar_utc_probe import (
-    ANCHORS, Mt5UtcCalibrationError, _write_new, calibrate,
+    ANCHORS, Mt5UtcCalibrationError, _write_new, calibrate, verify_bls_snapshot,
 )
 
 
@@ -84,6 +84,12 @@ class Mt5UtcProbeTest(unittest.TestCase):
             self._calibrate(marker=b"partial")
         with self.assertRaisesRegex(Mt5UtcCalibrationError, "HASH_INVALID"):
             self._calibrate(digest="INVALID")
+
+    def test_pinned_source_bytes_must_match_before_parse(self):
+        self.assertEqual("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                         verify_bls_snapshot(b"abc", "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"))
+        with self.assertRaisesRegex(Mt5UtcCalibrationError, "SHA256_MISMATCH"):
+            verify_bls_snapshot(b"altered", "a" * 64)
 
     def test_output_must_not_overwrite_existing_evidence(self):
         with tempfile.TemporaryDirectory() as directory:
