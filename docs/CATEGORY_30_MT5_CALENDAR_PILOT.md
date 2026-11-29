@@ -42,6 +42,21 @@
    The completion marker uses exact UTF-8 bytes in binary mode, and the runner
    waits for the full marker rather than merely for a file to appear. Raw files
    remain in diagnostic artifacts even if schema validation fails.
+5. A **separate UTC cross-check job** automatically requests the official BLS
+   2023 historical release calendar by HTTPS, reusing the existing validated
+   BLS parser and its `America/New_York` historical DST conversion. It matches
+   four exact MT5 USD event codes (NFP, CPI m/m, PPI m/m, ECI q/q) against
+   independently published BLS dates/times from January 2023. All four offsets
+   must agree or UTC calibration fails closed. The BLS raw HTML snapshot and
+   its SHA-256, matched anchors, candidate UTC CSV and report are retained as
+   independent artifacts. No paid timezone API or MT5 write operation is used.
+
+This answers the *historical* UTC question by an actual source request, not by
+reading the current clock. A single month with matching official BLS anchors
+is not enough to certify the entire broker's 2023–2026 timezone/DST policy.
+Only precisely timed rows receive candidate UTC values; untimed/estimated
+rows receive empty UTC. The research CSV is **not** connected to the production
+news filter or to backtest returns.
 
 The Windows runner has no guaranteed interactive desktop. The launch and data
 availability are empirical questions: the workflow is only successful when
@@ -99,6 +114,7 @@ remain `historical_server_to_utc_offsets_verified=false`,
 ## Primary documentation
 
 - `https://www.mql5.com/en/docs/calendar/calendarvaluehistory`
+- `https://www.bls.gov/schedule/2023/home.htm`
 - `https://www.mql5.com/en/docs/constants/structures/mqlcalendar`
 - `https://www.metatrader5.com/en/terminal/help/start_advanced/installation`
 - `https://www.metatrader5.com/en/metaeditor/help/beginning/integration_ide`
