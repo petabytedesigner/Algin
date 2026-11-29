@@ -57,7 +57,7 @@ void OnStart()
       return;
    }
    bool complete = FileWriteString(csv,
-      "schema_version,window_server_date,source_currency,value_id,event_id,server_time,time_mode_code,event_code,event_name\r\n") > 0;
+      "schema_version,window_server_date,source_currency,value_id,event_id,server_time,time_mode_code,event_code,event_name,anchor_status\r\n") > 0;
    for(int day = 0; day < ANCHOR_COUNT; day++)
    {
       if(day > 0) Sleep(1000);
@@ -83,6 +83,12 @@ void OnStart()
             dayOk = false;
             break;
          }
+         if(day == 4 && (StringFind(event.event_code, "consumer-price") >= 0 ||
+                         StringFind(event.event_code, "cpi") >= 0))
+         {
+            PrintFormat("MT5_NOV2025_DEC18_RELATED_CODE code=%s time=%s",
+                        event.event_code, TimeToString(values[i].time, TIME_DATE|TIME_SECONDS));
+         }
          if(event.event_code != codes[day]) continue;
          matches++;
          if((int)event.time_mode != 0)
@@ -95,11 +101,20 @@ void OnStart()
                        ",USD," + (string)values[i].id + "," + (string)values[i].event_id + "," +
                        CsvQuoted(TimeToString(values[i].time, TIME_DATE|TIME_SECONDS)) + "," +
                        (string)((int)event.time_mode) + "," + CsvQuoted(event.event_code) + "," +
-                       CsvQuoted(event.name) + "\r\n";
+                       CsvQuoted(event.name) + ",FOUND\r\n";
          if(FileWriteString(csv, line) <= 0) dayOk = false;
       }
+      if(matches == 0 && dayOk)
+      {
+         // This is negative evidence about the *requested code* in a
+         // nonempty, fully inspected day, NOT a fabricated zero-news event.
+         string absent = "1," + CsvQuoted(TimeToString(days[day], TIME_DATE)) +
+                         ",USD,,,,," + CsvQuoted(codes[day]) + ",,CODE_ABSENT\r\n";
+         if(FileWriteString(csv, absent) <= 0) dayOk = false;
+         PrintFormat("MT5_NOV2025_EXPECTED_CODE_ABSENT index=%d code=%s", day, codes[day]);
+      }
       PrintFormat("MT5_NOV2025_DAY index=%d values=%d anchor_matches=%d", day, count, matches);
-      if(matches != 1 || !dayOk) complete = false;
+      if(matches > 1 || !dayOk) complete = false;
    }
    FileFlush(csv);
    FileClose(csv);
@@ -127,5 +142,5 @@ void OnStart()
       Print("MT5_NOV2025_MARKER_WRITE_FAILED");
       return;
    }
-   Print("MT5_NOV2025_FIVE_ANCHORS_COMPLETE_SERVER_CLOCK_ONLY");
+   Print("MT5_NOV2025_FIVE_DAY_QUERIES_COMPLETE_CODE_ABSENCE_MAY_EXIST_SERVER_CLOCK_ONLY");
 }

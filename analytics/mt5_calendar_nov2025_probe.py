@@ -20,6 +20,7 @@ from analytics.mt5_calendar_utc_probe import (
 
 
 MARKER = b"ALGIN_MT5_NOV2025_COMPLETE_V1\n"
+NOV_HEADER = (*HEADER, "anchor_status")
 ANCHORS = (
     ("2025-10-24", "consumer-price-index-mm", "Consumer Price Index for "),
     ("2025-11-20", "nonfarm-payrolls", "Employment Situation for "),
@@ -36,7 +37,7 @@ def analyze_nov2025(raw: bytes, marker: bytes, bls_events: list[dict], *, bls_sh
         raise Mt5UtcCalibrationError("MT5_NOV2025_CSV_SIZE_INVALID")
     try:
         reader = csv.DictReader(raw.decode("utf-8-sig").splitlines(), strict=True)
-        if reader.fieldnames != list(HEADER):
+        if reader.fieldnames != list(NOV_HEADER):
             raise Mt5UtcCalibrationError("MT5_NOV2025_SCHEMA_INVALID")
         rows = list(reader)
     except (UnicodeDecodeError, csv.Error) as exc:
@@ -45,20 +46,14 @@ def analyze_nov2025(raw: bytes, marker: bytes, bls_events: list[dict], *, bls_sh
         raise Mt5UtcCalibrationError("MT5_NOV2025_ANCHOR_COUNT_INVALID")
     seen_ids = set()
     matched = []
+    absent_days = []
     for row, (day, code, prefix) in zip(rows, ANCHORS):
         if None in row or any(value is None for value in row.values()):
             raise Mt5UtcCalibrationError("MT5_NOV2025_MALFORMED_ROW")
-        server = _server_clock(row["server_time"])
         if (row["schema_version"] != "1" or row["source_currency"] != "USD" or
-                row["time_mode_code"] != "0" or row["event_code"] != code or
-                row["window_server_date"] != day.replace("-", ".") or
-                server.strftime("%Y-%m-%d") != day):
+                row["event_code"] != code or
+                row["window_server_date"] != day.replace("-", ".")):
             raise Mt5UtcCalibrationError("MT5_NOV2025_ROW_IDENTITY_INVALID:" + day)
-        ident = _positive_id(row["value_id"])
-        _positive_id(row["event_id"])
-        if ident in seen_ids:
-            raise Mt5UtcCalibrationError("MT5_NOV2025_DUPLICATE_VALUE")
-        seen_ids.add(ident)
         official = [e for e in bls_events
                     if e.get("source") == source_url(2025) and
                     e.get("title", "").startswith(prefix) and
@@ -66,11 +61,36 @@ def analyze_nov2025(raw: bytes, marker: bytes, bls_events: list[dict], *, bls_sh
         if len(official) != 1:
             raise Mt5UtcCalibrationError("MT5_NOV2025_BLS_ANCHOR_NOT_UNIQUE:" + day)
         utc = _utc_instant(official[0]["time_utc"])
+        if row["anchor_status"] == "CODE_ABSENT":
+            if any(row[field] != "" for field in (
+                "value_id", "event_id", "server_time", "time_mode_code", "event_name",
+            )):
+                raise Mt5UtcCalibrationError("MT5_NOV2025_ABSENT_ROW_HAS_FABRICATED_VALUES:" + day)
+            absent_days.append(day)
+            matched.append({
+                "day": day, "event_code": code,
+                "mt5_source_status": "CODE_ABSENT_FROM_NONEMPTY_DAY",
+                "official_bls_title": official[0]["title"],
+                "official_bls_utc": utc.isoformat().replace("+00:00", "Z"),
+                "mt5_server_time": None, "server_minus_utc_seconds": None,
+            })
+            continue
+        if row["anchor_status"] != "FOUND" or row["time_mode_code"] != "0":
+            raise Mt5UtcCalibrationError("MT5_NOV2025_SOURCE_STATUS_INVALID:" + day)
+        server = _server_clock(row["server_time"])
+        if server.strftime("%Y-%m-%d") != day:
+            raise Mt5UtcCalibrationError("MT5_NOV2025_ROW_IDENTITY_INVALID:" + day)
+        ident = _positive_id(row["value_id"])
+        _positive_id(row["event_id"])
+        if ident in seen_ids:
+            raise Mt5UtcCalibrationError("MT5_NOV2025_DUPLICATE_VALUE")
+        seen_ids.add(ident)
         offset = int((server - utc.replace(tzinfo=None)).total_seconds())
         if abs(offset) > 14 * 3600 or offset % 3600:
             raise Mt5UtcCalibrationError("MT5_NOV2025_OFFSET_INVALID:" + day)
         matched.append({
             "day": day, "event_code": code,
+            "mt5_source_status": "FOUND",
             "mt5_server_time": row["server_time"],
             "official_bls_title": official[0]["title"],
             "official_bls_utc": utc.isoformat().replace("+00:00", "Z"),
@@ -83,8 +103,13 @@ def analyze_nov2025(raw: bytes, marker: bytes, bls_events: list[dict], *, bls_sh
         "mt5_raw_sha256": sha256(raw).hexdigest(),
         "pinned_official_bls_2025_sha256": bls_sha,
         "anchor_count": len(matched),
+        "available_anchor_count": len(matched) - len(absent_days),
+        "expected_code_absent_days": absent_days,
         "anchors": matched,
-        "unique_observed_offsets_seconds": sorted({r["server_minus_utc_seconds"] for r in matched}),
+        "unique_observed_offsets_seconds": sorted({
+            r["server_minus_utc_seconds"] for r in matched
+            if r["server_minus_utc_seconds"] is not None
+        }),
         "historical_broker_timezone_policy_verified": False,
         "historical_news_completeness_verified": False,
         "historical_as_known_then_verified": False,
@@ -108,6 +133,8 @@ def main(argv=None):
     _write_new(args.output, (json.dumps(report, sort_keys=True, indent=2) + "\n").encode())
     print("MT5_NOV2025_ANOMALY_RESEARCH_ONLY " + json.dumps({
         "anchor_count": report["anchor_count"],
+        "available_anchors": report["available_anchor_count"],
+        "code_absent_days": report["expected_code_absent_days"],
         "unique_offsets_seconds": report["unique_observed_offsets_seconds"],
         "backtest_permitted": False,
     }, sort_keys=True), flush=True)
