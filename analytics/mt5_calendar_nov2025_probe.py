@@ -20,7 +20,7 @@ from analytics.mt5_calendar_utc_probe import (
 
 
 MARKER = b"ALGIN_MT5_NOV2025_COMPLETE_V1\n"
-NOV_HEADER = (*HEADER, "anchor_status")
+NOV_HEADER = (*HEADER, "anchor_status", "source_day_event_codes")
 ANCHORS = (
     ("2025-10-24", "consumer-price-index-mm", "Consumer Price Index for "),
     ("2025-11-20", "nonfarm-payrolls", "Employment Situation for "),
@@ -66,16 +66,30 @@ def analyze_nov2025(raw: bytes, marker: bytes, bls_events: list[dict], *, bls_sh
                 "value_id", "event_id", "server_time", "time_mode_code", "event_name",
             )):
                 raise Mt5UtcCalibrationError("MT5_NOV2025_ABSENT_ROW_HAS_FABRICATED_VALUES:" + day)
+            inventory = row["source_day_event_codes"]
+            if not 0 < len(inventory) <= 6000 or any(c in inventory for c in "\r\n,"):
+                raise Mt5UtcCalibrationError("MT5_NOV2025_DAY_CODE_INVENTORY_INVALID:" + day)
+            codes = inventory.split(";")
+            if not 0 < len(codes) <= 500 or any(not code or len(code) > 120 for code in codes):
+                raise Mt5UtcCalibrationError("MT5_NOV2025_DAY_CODE_INVENTORY_INVALID:" + day)
+            if code in codes:
+                raise Mt5UtcCalibrationError("MT5_NOV2025_ABSENT_ROW_CONTRADICTED:" + day)
             absent_days.append(day)
             matched.append({
                 "day": day, "event_code": code,
                 "mt5_source_status": "CODE_ABSENT_FROM_NONEMPTY_DAY",
+                "source_day_event_count": len(codes),
+                "source_day_event_codes": codes,
+                "heuristic_cpi_related_codes": [
+                    item for item in codes if "cpi" in item.lower() or "consumer" in item.lower()
+                ],
                 "official_bls_title": official[0]["title"],
                 "official_bls_utc": utc.isoformat().replace("+00:00", "Z"),
                 "mt5_server_time": None, "server_minus_utc_seconds": None,
             })
             continue
-        if row["anchor_status"] != "FOUND" or row["time_mode_code"] != "0":
+        if (row["anchor_status"] != "FOUND" or row["time_mode_code"] != "0" or
+                row["source_day_event_codes"] != ""):
             raise Mt5UtcCalibrationError("MT5_NOV2025_SOURCE_STATUS_INVALID:" + day)
         server = _server_clock(row["server_time"])
         if server.strftime("%Y-%m-%d") != day:

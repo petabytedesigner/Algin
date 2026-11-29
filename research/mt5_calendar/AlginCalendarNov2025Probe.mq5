@@ -57,7 +57,7 @@ void OnStart()
       return;
    }
    bool complete = FileWriteString(csv,
-      "schema_version,window_server_date,source_currency,value_id,event_id,server_time,time_mode_code,event_code,event_name,anchor_status\r\n") > 0;
+      "schema_version,window_server_date,source_currency,value_id,event_id,server_time,time_mode_code,event_code,event_name,anchor_status,source_day_event_codes\r\n") > 0;
    for(int day = 0; day < ANCHOR_COUNT; day++)
    {
       if(day > 0) Sleep(1000);
@@ -73,6 +73,7 @@ void OnStart()
       }
       int matches = 0;
       bool dayOk = true;
+      string dayCodes = "";
       for(int i = 0; i < ArraySize(values); i++)
       {
          MqlCalendarEvent event;
@@ -83,11 +84,16 @@ void OnStart()
             dayOk = false;
             break;
          }
-         if(day == 4 && (StringFind(event.event_code, "consumer-price") >= 0 ||
-                         StringFind(event.event_code, "cpi") >= 0))
+         if(day == 4)
          {
-            PrintFormat("MT5_NOV2025_DEC18_RELATED_CODE code=%s time=%s",
-                        event.event_code, TimeToString(values[i].time, TIME_DATE|TIME_SECONDS));
+            if(StringFind(event.event_code, ";") >= 0 || StringLen(dayCodes) > 5500)
+            {
+               Print("MT5_NOV2025_EVENT_CODE_INVENTORY_INVALID");
+               dayOk = false;
+               break;
+            }
+            if(StringLen(dayCodes) > 0) dayCodes += ";";
+            dayCodes += event.event_code;
          }
          if(event.event_code != codes[day]) continue;
          matches++;
@@ -101,7 +107,7 @@ void OnStart()
                        ",USD," + (string)values[i].id + "," + (string)values[i].event_id + "," +
                        CsvQuoted(TimeToString(values[i].time, TIME_DATE|TIME_SECONDS)) + "," +
                        (string)((int)event.time_mode) + "," + CsvQuoted(event.event_code) + "," +
-                       CsvQuoted(event.name) + ",FOUND\r\n";
+                       CsvQuoted(event.name) + ",FOUND,\r\n";
          if(FileWriteString(csv, line) <= 0) dayOk = false;
       }
       if(matches == 0 && dayOk)
@@ -109,7 +115,8 @@ void OnStart()
          // This is negative evidence about the *requested code* in a
          // nonempty, fully inspected day, NOT a fabricated zero-news event.
          string absent = "1," + CsvQuoted(TimeToString(days[day], TIME_DATE)) +
-                         ",USD,,,,," + CsvQuoted(codes[day]) + ",,CODE_ABSENT\r\n";
+                         ",USD,,,,," + CsvQuoted(codes[day]) + ",,CODE_ABSENT," +
+                         CsvQuoted(dayCodes) + "\r\n";
          if(FileWriteString(csv, absent) <= 0) dayOk = false;
          PrintFormat("MT5_NOV2025_EXPECTED_CODE_ABSENT index=%d code=%s", day, codes[day]);
       }

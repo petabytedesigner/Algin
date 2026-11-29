@@ -18,7 +18,7 @@ class November2025ProbeTest(unittest.TestCase):
             offset = 3600 if day == "2025-11-20" else 7200
             server = (utc + timedelta(seconds=offset)).strftime("%Y.%m.%d %H:%M:%S")
             self.rows.append(["1", day.replace("-", "."), "USD", str(n), str(1000+n),
-                              server, "0", code, "MT5 name", "FOUND"])
+                              server, "0", code, "MT5 name", "FOUND", ""])
             self.official.append({"source": source_url(2025), "title": prefix + "test",
                                   "time_utc": utc.isoformat().replace("+00:00", "Z")})
 
@@ -44,16 +44,25 @@ class November2025ProbeTest(unittest.TestCase):
     def test_missing_exact_code_is_recorded_without_inventing_time(self):
         day, code, _ = ANCHORS[4]
         self.rows[4] = ["1", day.replace("-", "."), "USD", "", "", "", "",
-                        code, "", "CODE_ABSENT"]
+                        code, "", "CODE_ABSENT", "ppi-mm;cpi-yy;unemployment-rate"]
         report = self._validate()
         self.assertEqual(4, report["available_anchor_count"])
         self.assertEqual([day], report["expected_code_absent_days"])
         self.assertIsNone(report["anchors"][-1]["server_minus_utc_seconds"])
+        self.assertEqual(3, report["anchors"][-1]["source_day_event_count"])
+        self.assertEqual(["cpi-yy"], report["anchors"][-1]["heuristic_cpi_related_codes"])
         self.assertFalse(report["news_replay_or_pnl_backtest_permitted"])
 
     def test_missing_code_with_any_fabricated_time_is_rejected(self):
         self.rows[4][9] = "CODE_ABSENT"
         with self.assertRaisesRegex(Mt5UtcCalibrationError, "FABRICATED_VALUES"):
+            self._validate()
+
+    def test_mislabelled_absence_is_rejected_against_inventory(self):
+        day, code, _ = ANCHORS[4]
+        self.rows[4] = ["1", day.replace("-", "."), "USD", "", "", "", "",
+                        code, "", "CODE_ABSENT", "ppi-mm;consumer-price-index-mm"]
+        with self.assertRaisesRegex(Mt5UtcCalibrationError, "CONTRADICTED"):
             self._validate()
 
     def test_missing_marker_or_row_fails_closed(self):
