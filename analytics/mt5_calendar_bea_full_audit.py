@@ -92,6 +92,7 @@ def collect(source_dir: Path, output_dir: Path, *, getter=None):
     snapshots = {}
     releases = {}
     reused = 0
+    without_official_clock = 0
     for url, entry in sorted(entries.items(), key=lambda pair: (
             pair[1]["publication_date"], pair[1]["product"], pair[0])):
         filename = _release_filename(url)
@@ -105,18 +106,25 @@ def collect(source_dir: Path, output_dir: Path, *, getter=None):
         try:
             parsed = parse_release(raw, entry)
         except BeaEvidenceError as exc:
-            # Keep the exact original official URL in the error. Do not
-            # silently substitute the 08:30 default or label this day safe.
-            raise BeaEvidenceError(
-                f"{exc}: {entry['product']} {entry['publication_date']} {url}") from None
-        if not FROZEN_START <= _utc_instant(parsed["time_utc"]).date() < FROZEN_END:
+            if str(exc) != "BEA_RELEASE_EMBARGO_TIME_UNVERIFIED":
+                raise BeaEvidenceError(
+                    f"{exc}: {entry['product']} {entry['publication_date']} {url}") from None
+            # The original publication's identity/date were already checked
+            # by parse_release. Preserve its original HTML, but NO guessed
+            # 08:30 clock. A BEA "Data Update" may not publish an embargo.
+            parsed = None
+            without_official_clock += 1
+        if parsed is not None and not FROZEN_START <= _utc_instant(
+                parsed["time_utc"]).date() < FROZEN_END:
             raise BeaEvidenceError("BEA_RELEASE_UTC_OUTSIDE_FROZEN_SCOPE")
         snapshots[filename] = raw
         releases[url] = {
             "product": entry["product"],
             "published_date": entry["publication_date"].isoformat(),
             "official_title": entry["title"],
-            "official_utc": parsed["time_utc"],
+            "official_utc": parsed["time_utc"] if parsed else None,
+            "official_time_status": ("EXACT_EMBARGO_PUBLICATION_UTC" if parsed
+                                     else "OFFICIAL_RELEASE_TIME_NOT_ATTESTED"),
             "raw_sha256": sha256(raw).hexdigest(),
             "source": url,
         }
@@ -132,6 +140,7 @@ def collect(source_dir: Path, output_dir: Path, *, getter=None):
         "release_counts_by_product": dict(sorted(Counter(
             x["product"] for x in releases.values()).items())),
         "reused_prior_verified_article_count": reused,
+        "official_releases_without_attested_time": without_official_clock,
         "releases": releases,
         "all_usd_eur_news_complete": False,
         "point_in_time_schedule_verified": False,
@@ -163,17 +172,28 @@ def official_from_snapshots(root: Path, old_pilot_dir: Path):
     for url, entry in entries.items():
         record = manifest["releases"][url]
         raw = (root / "snapshots" / _release_filename(url)).read_bytes()
-        parsed = parse_release(raw, entry)
+        try:
+            parsed = parse_release(raw, entry)
+        except BeaEvidenceError as exc:
+            if str(exc) != "BEA_RELEASE_EMBARGO_TIME_UNVERIFIED":
+                raise
+            parsed = None
         if (record.get("source") != url
             or record.get("product") != entry["product"]
             or record.get("published_date") != entry["publication_date"].isoformat()
             or record.get("official_title") != entry["title"]
-            or record.get("official_utc") != parsed["time_utc"]
+            or record.get("official_utc") != (parsed["time_utc"] if parsed else None)
+            or record.get("official_time_status") != (
+                "EXACT_EMBARGO_PUBLICATION_UTC" if parsed
+                else "OFFICIAL_RELEASE_TIME_NOT_ATTESTED")
             or record.get("raw_sha256") != sha256(raw).hexdigest()):
             raise BeaEvidenceError("BEA_FULL_OFFICIAL_ARTICLE_SHA_OR_IDENTITY_INVALID")
         counts[entry["product"]] += 1
     if dict(counts) != manifest.get("release_counts_by_product"):
         raise BeaEvidenceError("BEA_FULL_PRODUCT_COUNTS_INVALID")
+    if sum(x["official_utc"] is None for x in manifest["releases"].values()) != (
+            manifest.get("official_releases_without_attested_time")):
+        raise BeaEvidenceError("BEA_FULL_UNTIMED_RELEASE_COUNT_INVALID")
     return manifest
 
 
@@ -189,8 +209,14 @@ def audit(raw, raw_manifest, official_manifest, *, raw_sha):
         product = release["product"]
         if product not in CODE_BY_PRODUCT or release.get("source") != url:
             raise BeaEvidenceError("BEA_FULL_AUDIT_PRODUCT_INVALID")
-        utc = _utc_instant(release["official_utc"])
-        day = utc.date().isoformat()
+        if release.get("official_time_status") not in (
+                "EXACT_EMBARGO_PUBLICATION_UTC", "OFFICIAL_RELEASE_TIME_NOT_ATTESTED"):
+            raise BeaEvidenceError("BEA_FULL_AUDIT_CLOCK_STATUS_INVALID")
+        has_time = release["official_time_status"] == "EXACT_EMBARGO_PUBLICATION_UTC"
+        if has_time != (release.get("official_utc") is not None):
+            raise BeaEvidenceError("BEA_FULL_AUDIT_CLOCK_PROVENANCE_INVALID")
+        utc = _utc_instant(release["official_utc"]) if has_time else None
+        day = utc.date().isoformat() if utc else release["published_date"]
         identity = (product, day)
         if identity in seen_product_day:
             raise BeaEvidenceError("BEA_OFFICIAL_MULTIPLE_SAME_PRODUCT_DAY")
@@ -209,7 +235,9 @@ def audit(raw, raw_manifest, official_manifest, *, raw_sha):
             "mt5_server_time": None,
             "server_minus_official_utc_seconds": None,
         }
-        if not candidates:
+        if not has_time:
+            item["status"] = "BEA_OFFICIAL_RELEASE_CLOCK_UNVERIFIED"
+        elif not candidates:
             item["status"] = "BEA_MT5_PRIMARY_CODE_ABSENT"
         elif len(candidates) > 1:
             item["status"] = "BEA_MT5_PRIMARY_CODE_AMBIGUOUS"
@@ -242,6 +270,8 @@ def audit(raw, raw_manifest, official_manifest, *, raw_sha):
         "official_release_count_by_product": official_manifest["release_counts_by_product"],
         "status_counts": dict(sorted(counts.items())),
         "observed_offset_seconds_counts": {str(x): offsets[x] for x in sorted(offsets)},
+        "official_releases_without_attested_time": sum(
+            x["status"] == "BEA_OFFICIAL_RELEASE_CLOCK_UNVERIFIED" for x in observations),
         "observations": sorted(observations, key=lambda e: (e["day"], e["product"])),
         "missing_mt5_primary_code_not_safe_news_free_day": True,
         "blanket_two_hour_correction_approved": False,

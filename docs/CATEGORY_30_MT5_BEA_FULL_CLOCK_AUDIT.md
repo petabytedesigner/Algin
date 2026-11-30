@@ -20,6 +20,10 @@ news calendar or realistic backtest. News filtering remains disabled.
    the article's explicit official **EMBARGOED UNTIL RELEASE AT** publication
    time (EST/EDT). Use `America/New_York` historical DST before comparing to
    MT5's original, unmodified server clock.
+5. Some original index entries are **nonstandard data updates**, not a regular
+   embargo-timed GDP/PCE release. If a valid original article has no exact
+   embargo timestamp, preserve the source HTML and its date, mark its clock
+   `OFFICIAL_RELEASE_TIME_NOT_ATTESTED`, and do not invent 08:30 UTC/local.
 
 ## Critical event identity choices
 
@@ -44,7 +48,11 @@ independently verified:
 | PCE | 45 | 44 | 1 |
 
 Missing GDP date candidates: 5 December 2023, 25 January 2024 and
-28 February 2024. Missing PCE date candidate: 23 December 2025.
+28 February 2024. Missing PCE date candidate: 23 December 2025. The latter
+BEA article is a **Personal Income and Outlays Data Update** (September 2025)
+and has no timestamp matching the explicitly required embargo format. It is
+**not** assigned a default release hour. The full archive workflow preserves
+it as an unknown-clock source rather than discarding it.
 Missing source codes **must not** be interpreted as absence of news.
 
 ## Separate EUR/Eurostat identification constraint
@@ -52,9 +60,13 @@ Missing source codes **must not** be interpreted as absence of news.
 MT5 `source_currency=EUR` includes country-specific national CPI/HICP data.
 The national HICP event IDs `250…` (France), `276…` (Germany), `380…`
 (Italy), `724…` (Spain) must not be equated with euro-area HICP.
-The distinct `999030…` event IDs are the starting point for euro-area CPI
-verification; Eurostat officially uses the `Europe/Luxembourg` calendar time
-zone (CET/CEST) and release schedules typically at 11:00 local time.
+The separate `999030…` event IDs belong to MT5 country ID `999`, which the
+official MQL5 `CalendarCountries` documentation calls **European Union**;
+this ID **must not be silently equated** with the euro-area HICP statistical
+aggregate. The exact headline/event family and release phase require an
+independent identity match against original Eurostat pages. Eurostat uses
+the `Europe/Luxembourg` calendar timezone (CET/CEST), with statistical
+news releases generally scheduled for 11:00 local time.
 Independent Eurostat date/identity matching remains to be implemented.
 
 The GitHub Actions original-source archive and its report will be noted

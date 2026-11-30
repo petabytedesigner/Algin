@@ -38,8 +38,11 @@ def _raw(rows):
 def release(day, product, *, utc="12:30:00"):
     url = f"https://www.bea.gov/news/{day[:4]}/{product.lower()}-{day}"
     return url, dict(source=url, product=product, published_date=day,
-                     official_title=f"{product} original BEA release", 
-                     official_utc=day+"T"+utc+"Z", raw_sha256="a"*64)
+                     official_title=f"{product} original BEA release",
+                     official_utc=(day+"T"+utc+"Z" if utc else None),
+                     official_time_status=("EXACT_EMBARGO_PUBLICATION_UTC" if utc
+                                           else "OFFICIAL_RELEASE_TIME_NOT_ATTESTED"),
+                     raw_sha256="a"*64)
 
 
 def run(rows, items=None):
@@ -70,6 +73,17 @@ class BeaFullClockAuditTests(unittest.TestCase):
             "BEA_ACTUAL_PUBLICATION_CLOCK_MATCH": 1, "BEA_MT5_PRIMARY_CODE_ABSENT": 1,
         })
         self.assertTrue(report["missing_mt5_primary_code_not_safe_news_free_day"])
+
+    def test_official_data_update_without_embargo_is_kept_unknown(self):
+        unknown = release("2025-12-23", "PCE", utc=None)
+        report = run([row("2023-01-26", "unrelated", 55)], [unknown])
+        self.assertEqual(report["official_release_count"], 1)
+        self.assertEqual(report["official_releases_without_attested_time"], 1)
+        self.assertEqual(report["status_counts"],
+                         {"BEA_OFFICIAL_RELEASE_CLOCK_UNVERIFIED": 1})
+        self.assertEqual(report["observed_offset_seconds_counts"], {})
+        self.assertIsNone(report["observations"][0]["official_utc"])
+        self.assertFalse(report["news_filter_backtest_permitted"])
 
     def test_nonexact_duplicate_and_wrong_minute_fail_closed(self):
         report = run([
