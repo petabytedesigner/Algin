@@ -102,7 +102,13 @@ def collect(source_dir: Path, output_dir: Path, *, getter=None):
             reused += 1
         else:
             raw = fetch(url)
-        parsed = parse_release(raw, entry)
+        try:
+            parsed = parse_release(raw, entry)
+        except BeaEvidenceError as exc:
+            # Keep the exact original official URL in the error. Do not
+            # silently substitute the 08:30 default or label this day safe.
+            raise BeaEvidenceError(
+                f"{exc}: {entry['product']} {entry['publication_date']} {url}") from None
         if not FROZEN_START <= _utc_instant(parsed["time_utc"]).date() < FROZEN_END:
             raise BeaEvidenceError("BEA_RELEASE_UTC_OUTSIDE_FROZEN_SCOPE")
         snapshots[filename] = raw
