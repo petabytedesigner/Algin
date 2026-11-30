@@ -15,10 +15,10 @@ Status: **quarterly raw-source acquisition pilot; not a historical news gate and
   independently compiled/started quarter; the observed MT5 no-error zero-data
   behavior after multiple queries is **not** interpreted as absence of news.
 
-## Isolated first gate
+## Isolated first gate (successful)
 
-The new workflow `category30-mt5-quarterly-collection.yml` starts with **only
-2023 Q1** (`2023-01-01` to `2023-04-01` in MT5 trade-server time). It runs:
+The first version of `category30-mt5-quarterly-collection.yml` ran **only
+2023 Q1** (`2023-01-01` to `2023-04-01` in MT5 trade-server time). It ran:
 
 1. Strict offline regression tests on Ubuntu.
 2. An isolated Windows installation of signed MetaQuotes MT5 and compilation of
@@ -38,12 +38,34 @@ The new workflow `category30-mt5-quarterly-collection.yml` starts with **only
 6. A second Ubuntu runner downloads the original exported bytes and repeats
    the complete validation independently. All outputs are GitHub artifacts.
 
-The first gate does **not** assert that the calendar is historically complete
-across all 46 months. A green 2023 Q1 gate permits a separately reviewed
-expansion to the remaining 15 quarter slices. Each slice needs a distinct
-completed marker and exact source digest. The final full-period aggregator
-must reject any missing, duplicate or inconsistent month and preserve the
-16 raw source digests before reporting complete **raw server-clock retrieval**.
+**Observed result:** all three jobs succeeded in [GitHub Actions run
+46423666470](https://github.com/petabytedesigner/Algin/actions/runs/46423666470).
+The source has **1,759** records: January 300 USD/284 EUR, February 271
+USD/245 EUR, March 346 USD/313 EUR. Its pinned raw CSV SHA-256 is
+`3a0b4823ab412897efa28695204b578d9e02da149279c27d5459293587c5a055`.
+The 2023 Q1 result is **not** evidence about the remaining 43 months.
+
+## Expanded 16-quarter acquisition
+
+Only after the successful 2023 Q1 run, the separate follow-up commit expands
+the workflow to 16 **isolated** quarterly Windows jobs (at most three in
+parallel). Each job makes at most six month/currency requests; the last job,
+2026 Q4, queries only October (two requests). Every job independently
+compiles its own checked year/quarter values and publishes a distinct raw
+artifact. No partial or failed quarter permits the aggregate gate to run.
+
+The final independent Ubuntu job downloads all original raw artifacts and
+requires **exactly** the expected 16 quarter directories. It revalidates
+the original raw bytes and monthly query-status counts, compares each source
+manifest with a fresh calculation, rejects duplicate source value identities
+across quarters and asserts all **46 months / 92 month-currency windows**.
+It then emits a deterministic combined raw server-clock CSV and a manifest
+with SHA-256 for the 16 sources and combined export.
+
+Even a fully successful aggregate proves only complete, bounded **query
+coverage** from today's MT5 archive. It does not prove that every historic
+economic event or its point-in-time schedule is accurate. UTC calibration,
+news-event mapping and backtest gates remain separate stages.
 
 ## Important limits
 
@@ -64,13 +86,14 @@ must reject any missing, duplicate or inconsistent month and preserve the
 - GitHub Actions artifacts have finite retention. A separate verified archive
   of all 16 raw quarter slices is required before their expiry.
 
-## Acceptance for the first run
+## Acceptance for the complete raw acquisition
 
-- The 17 focused offline and exporter-contract tests pass.
+- The focused offline, exporter-contract and full-aggregation tests pass.
 - Windows compiles a clean `.ex5` with official signed binaries; the expected
   Demo account is connected and trading is disabled.
-- Six of six monthly currency queries succeed and all raw event rows match
-  the query status ledger.
-- All three jobs complete successfully. Artifact SHA-256 values are recorded.
+- All 92 monthly currency queries succeed across 16 independent jobs and all
+  original event rows match the corresponding query-status ledger.
+- The final cross-quarter aggregator succeeds, without missing, duplicated
+  or overlapping windows; all source and combined SHA-256 values are recorded.
 - No live orders, no fabricated empty calendar, no UTC assumptions and no
   profitability report are emitted.

@@ -7,6 +7,7 @@ on:
       - .github/workflows/category30-mt5-quarterly-collection.yml
       - research/mt5_calendar/AlginCalendarQuarterly.mq5
       - analytics/mt5_calendar_quarterly.py
+      - analytics/mt5_calendar_full_coverage.py
       - tests/test_category30_mt5_quarterly.py
       - docs/CATEGORY_30_MT5_QUARTERLY_COLLECTION.md
   workflow_dispatch:
@@ -31,18 +32,49 @@ jobs:
       - run: python -m unittest discover -s tests -p test_category30_mt5_quarterly.py -v
 
   mt5_quarter_raw:
-    # First gate: one fixed quarter, 3 months x 2 currencies = 6 bounded
-    # calendar requests. Expand the matrix only after an actual verified run.
+    # The original 2023 Q1 pilot passed all three jobs in run 46423666470.
+    # Every quarter is isolated on its own signed MT5 Windows runner, making
+    # at most six monthly/currency queries per terminal launch.
     if: github.ref == 'refs/heads/research/category30-mt5-quarterly-collection-2026-11-30'
     runs-on: windows-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 3
       matrix:
         include:
           - year: 2023
             quarter: 1
+          - year: 2023
+            quarter: 2
+          - year: 2023
+            quarter: 3
+          - year: 2023
+            quarter: 4
+          - year: 2024
+            quarter: 1
+          - year: 2024
+            quarter: 2
+          - year: 2024
+            quarter: 3
+          - year: 2024
+            quarter: 4
+          - year: 2025
+            quarter: 1
+          - year: 2025
+            quarter: 2
+          - year: 2025
+            quarter: 3
+          - year: 2025
+            quarter: 4
+          - year: 2026
+            quarter: 1
+          - year: 2026
+            quarter: 2
+          - year: 2026
+            quarter: 3
+          - year: 2026
+            quarter: 4
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Install signed official MetaQuotes terminal and compile read-only quarterly script
@@ -207,33 +239,32 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
-  independent_quarter_gate:
+  independent_full_raw_coverage_gate:
     needs: mt5_quarter_raw
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    strategy:
-      matrix:
-        include:
-          - year: 2023
-            quarter: 1
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: category30-mt5-quarter-${{ matrix.year }}-q${{ matrix.quarter }}-${{ github.run_id }}
-          path: ${{ runner.temp }}/mt5-quarter-independent
+          pattern: category30-mt5-quarter-*-${{ github.run_id }}
+          path: ${{ runner.temp }}/mt5-quarters-original
+          merge-multiple: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
-      - name: Validate the original raw bytes again on an independent runner
-        env:
-          MT5_YEAR: ${{ matrix.year }}
-          MT5_QUARTER: ${{ matrix.quarter }}
+      - name: Independently verify all 16 original sources, 46 months and 92 currency windows
         run: |
           python -m unittest discover -s tests -p test_category30_mt5_quarterly.py -q
-          python -m analytics.mt5_calendar_quarterly \
-            --raw "$RUNNER_TEMP/mt5-quarter-independent/algin_mt5_quarter_raw.csv" \
-            --windows "$RUNNER_TEMP/mt5-quarter-independent/algin_mt5_quarter_windows.csv" \
-            --marker "$RUNNER_TEMP/mt5-quarter-independent/algin_mt5_quarter.complete" \
-            --year "$MT5_YEAR" --quarter "$MT5_QUARTER" \
-            --output "$RUNNER_TEMP/mt5-quarter-independent/independent-report.json"
+          python -m analytics.mt5_calendar_full_coverage \
+            --artifacts-root "$RUNNER_TEMP/mt5-quarters-original" \
+            --run-id "${{ github.run_id }}" \
+            --output-dir "$RUNNER_TEMP/mt5-full-coverage"
+      - name: Preserve aggregated, source-linked raw evidence for subsequent UTC work
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: category30-mt5-full-raw-2023-2026-${{ github.run_id }}
+          path: ${{ runner.temp }}/mt5-full-coverage
+          if-no-files-found: warn
+          retention-days: 90

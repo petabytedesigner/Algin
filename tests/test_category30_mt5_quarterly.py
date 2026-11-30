@@ -2,9 +2,12 @@
 import csv
 from datetime import datetime
 from io import StringIO
+import json
 from pathlib import Path
+import tempfile
 import unittest
 
+from analytics.mt5_calendar_full_coverage import QUARTERS, combine, load_artifacts
 from analytics.mt5_calendar_quarterly import (
     MARKER, RAW_HEADER, WINDOWS_HEADER, QuarterEvidenceError, analyze,
 )
@@ -31,7 +34,7 @@ def _quarter(year=2023, quarter=1):
                                 range_end_server=end, returned_count="1", error_code="0"))
             raw.append(dict(schema_version="1", year=str(year), quarter=str(quarter),
                             month=str(month), source_currency=currency,
-                            value_id=str(month * 10 + index + 1),
+                            value_id=str(year * 1000 + month * 10 + index + 1),
                             event_id=str(index + 1), server_time=start,
                             importance_code="3", time_mode_code="0",
                             event_code="test-release", event_name="Synthetic sample"))
@@ -41,6 +44,16 @@ def _quarter(year=2023, quarter=1):
 def _analyze(windows, raw, marker=MARKER, year=2023, quarter=1):
     return analyze(_csv(RAW_HEADER, raw), _csv(WINDOWS_HEADER, windows), marker,
                    year=year, quarter=quarter)
+
+
+def _all_shards():
+    shards = {}
+    for year, quarter in QUARTERS:
+        windows, raw = _quarter(year, quarter)
+        rb, wb = _csv(RAW_HEADER, raw), _csv(WINDOWS_HEADER, windows)
+        report = analyze(rb, wb, MARKER, year=year, quarter=quarter)
+        shards[(year, quarter)] = (rb, wb, MARKER, report)
+    return shards
 
 
 class QuarterEvidenceTests(unittest.TestCase):
@@ -150,6 +163,58 @@ class QuarterEvidenceTests(unittest.TestCase):
         windows, raw = _quarter()
         with self.assertRaisesRegex(QuarterEvidenceError, "COUNTS_MISMATCH"):
             _analyze(windows, raw[:-1])
+
+    def test_full_coverage_requires_exactly_46_months_and_16_sources(self):
+        manifest, merged = combine(_all_shards())
+        self.assertEqual(manifest["month_count"], 46)
+        self.assertEqual(manifest["month_currency_window_count"], 92)
+        self.assertEqual(manifest["quarter_count"], 16)
+        self.assertEqual(manifest["total_events"], 92)
+        self.assertTrue(merged.startswith(",".join(RAW_HEADER).encode()))
+        self.assertFalse(manifest["utc_normalization_verified"])
+        self.assertFalse(manifest["backtest_permitted"])
+
+    def test_full_coverage_rejects_missing_quarter(self):
+        shards = _all_shards()
+        del shards[(2025, 2)]
+        with self.assertRaisesRegex(QuarterEvidenceError, "COVERAGE_INCOMPLETE"):
+            combine(shards)
+
+    def test_full_coverage_rejects_mismatched_report(self):
+        shards = _all_shards()
+        raw, windows, marker, report = shards[(2024, 1)]
+        altered = dict(report, total_events=999)
+        shards[(2024, 1)] = (raw, windows, marker, altered)
+        with self.assertRaisesRegex(QuarterEvidenceError, "SOURCE_REPORT_MISMATCH"):
+            combine(shards)
+
+    def test_full_coverage_rejects_cross_quarter_duplicate_value(self):
+        shards = _all_shards()
+        other_raw, _, _, _ = shards[(2023, 1)]
+        original = list(csv.DictReader(other_raw.decode().splitlines()))[0]["value_id"]
+        windows, raw = _quarter(2024, 1)
+        raw[0]["value_id"] = original
+        rb, wb = _csv(RAW_HEADER, raw), _csv(WINDOWS_HEADER, windows)
+        shards[(2024, 1)] = (rb, wb, MARKER,
+                             analyze(rb, wb, MARKER, year=2024, quarter=1))
+        with self.assertRaisesRegex(QuarterEvidenceError, "DUPLICATE_EVENT_VALUE"):
+            combine(shards)
+
+    def test_full_loader_requires_every_exact_artifact_directory(self):
+        with tempfile.TemporaryDirectory() as location:
+            root = Path(location)
+            for (year, quarter), (raw, windows, marker, report) in _all_shards().items():
+                item = root / f"category30-mt5-quarter-{year}-q{quarter}-777"
+                item.mkdir()
+                (item / "algin_mt5_quarter_raw.csv").write_bytes(raw)
+                (item / "algin_mt5_quarter_windows.csv").write_bytes(windows)
+                (item / "algin_mt5_quarter.complete").write_bytes(marker)
+                (item / "quarterly-report.json").write_text(json.dumps(report))
+            loaded = load_artifacts(root, run_id="777")
+            self.assertEqual(len(loaded), 16)
+            self.assertEqual(combine(loaded)[0]["month_count"], 46)
+            with self.assertRaisesRegex(QuarterEvidenceError, "ARTIFACT_SET_INCOMPLETE"):
+                load_artifacts(root, run_id="778")
 
 
 if __name__ == "__main__":
