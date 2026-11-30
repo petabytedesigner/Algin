@@ -1,0 +1,80 @@
+name: Category 30 - independent full-history MT5 UTC anchor audit
+
+on:
+  push:
+    branches: [research/category30-mt5-utc-normalization-2026-11-30]
+    paths:
+      - .github/workflows/category30-mt5-full-utc-audit.yml
+      - analytics/mt5_calendar_utc_audit.py
+      - tests/test_category30_mt5_utc_full_audit.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: category30-mt5-full-utc-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline_utc_contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: Full UTC audit and prior MT5 source regression tests
+        run: python -m unittest discover -s tests -p 'test_category30_mt5*.py' -v
+
+  independent_official_clock_audit:
+    needs: offline_utc_contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+
+      - name: Restore immutable verified MT5 raw USD/EUR source
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-mt5-full-raw-2023-2026-46424117276
+          run-id: 46424117276
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mt5-full-raw
+
+      - name: Restore independently verified official BLS release schedule snapshots
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-official-bls-45976376065
+          run-id: 45976376065
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-bls
+
+      - name: Correlate all pinned BLS NFP/CPI/PPI publications without inferring MT5 timezone
+        run: |
+          python -m analytics.mt5_calendar_utc_audit \
+            --raw "$RUNNER_TEMP/mt5-full-raw/mt5_2023_2026_raw_server_clock.csv" \
+            --manifest "$RUNNER_TEMP/mt5-full-raw/mt5_2023_2026_raw_manifest.json" \
+            --source-sha256 'a9b48206cad34e049822dcb7ebdb36b390d8332eb1f2a90c8c9defc90968e8e9' \
+            --bls-dir "$RUNNER_TEMP/official-bls/snapshots" \
+            --bls-sha256-2023 '2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa' \
+            --bls-sha256-2024 '12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869' \
+            --bls-sha256-2025 '06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1' \
+            --bls-sha256-2026 'eb3610c58bbc1dedd252addf99f5d218c524be6330bc46daf6de72760640d19e' \
+            --output "$RUNNER_TEMP/mt5-utc-audit/mt5-full-bls-clock-report.json"
+
+      - name: Preserve all exact official anchor matches and clock conflicts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: category30-mt5-full-bls-utc-anchor-audit-${{ github.run_id }}
+          path: ${{ runner.temp }}/mt5-utc-audit
+          if-no-files-found: warn
+          retention-days: 90
