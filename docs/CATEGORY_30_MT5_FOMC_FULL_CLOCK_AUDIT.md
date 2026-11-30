@@ -34,10 +34,21 @@ not a complete USD/EUR calendar and is not a backtest authorization.
 - SHA-256 mismatches, truncated Fed years and malformed official documents
   terminate the audit; use of `NEWS_FILTER` remains disabled and unchanged.
 
-## Local preview — 30 November 2026
+## Independently verified — 30 November 2026
 
-The pinned source bytes, independently downloaded from the original
-successful Actions artifacts, gave:
+GitHub Actions run **`46427629737`** completed **2/2 jobs successfully**.
+The first job passed **76** offline MT5-focused tests; the second job
+independently restored both frozen source artifacts, rechecked the original
+SHA-256 hashes and reproduced the same report as the local preview.
+
+- Workflow: https://github.com/petabytedesigner/Algin/actions/runs/46427629737
+- Report artifact: https://github.com/petabytedesigner/Algin/actions/runs/46427629737/artifacts/15381622998
+- Exact GitHub report artifact digest:
+  `sha256:f464219e602e395a6cf1c8ce32318e4d9d7271961816e40a7bfa4ea5dea48b1e`
+- Report archive expiry: **30 December 2026**; original full source
+  evidence remains preserved under its separate previous retention policy.
+
+The pinned source bytes gave:
 
 | Observation | Count | Offset (MT5 server − official UTC) |
 | --- | ---: | ---: |
@@ -59,6 +70,3 @@ audit's 2025/2026 exceptions, and does not justify a universal `-2h` rule.
 - Preserve the 2,129 untimed/non-exact raw calendar records as unknown.
 - Do not run historical economic news filtering or real-net-P/L backtests
   until the relevant Category 30 acceptance gates pass.
-
-GitHub Actions confirmation (workflow run and evidence digest) to be added
-only after the independent workflow actually succeeds.
