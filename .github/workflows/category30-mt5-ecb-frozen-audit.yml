@@ -1,0 +1,78 @@
+name: Category 30 - immutable original ECB source replay and MT5 clock audit
+
+on:
+  push:
+    branches: [research/category30-mt5-ecb-policy-clock-2026-11-30]
+    paths:
+      - .github/workflows/category30-mt5-ecb-frozen-audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: category30-mt5-ecb-frozen-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline_contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: Fail-closed ECB and previous MT5 audit regression
+        run: python -m unittest discover -s tests -p 'test_category30_mt5*.py' -v
+
+  offline_source_pinned_replay:
+    needs: offline_contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+
+      - name: Restore exact original full MT5 raw data from its successful run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-mt5-full-raw-2023-2026-46424117276
+          run-id: 46424117276
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mt5-full-raw
+
+      - name: Restore previously archived ECB official pages, without ECB network calls
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-original-ecb-policy-sources-46441928203
+          run-id: 46441928203
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ecb-official
+
+      - name: Pin the exact original ECB archive manifest independently
+        run: |
+          echo '3adfc1539e9d9c1ece253fdbd85efee39a612db1a7522781019b1a50698d1aa7  '"$RUNNER_TEMP"'/ecb-official/manifest.json' | sha256sum --check
+
+      - name: Reparse all 31 official pages and compare MT5 server clocks offline
+        run: |
+          python -m analytics.mt5_calendar_ecb_policy_audit \
+            --official-dir "$RUNNER_TEMP/ecb-official" \
+            --raw "$RUNNER_TEMP/mt5-full-raw/mt5_2023_2026_raw_server_clock.csv" \
+            --mt5-manifest "$RUNNER_TEMP/mt5-full-raw/mt5_2023_2026_raw_manifest.json" \
+            --source-sha256 'a9b48206cad34e049822dcb7ebdb36b390d8332eb1f2a90c8c9defc90968e8e9' \
+            --output "$RUNNER_TEMP/independent-ecb-report/mt5-ecb-official-frozen-replay.json"
+
+      - name: Preserve only compact derived report, not duplicate archived HTML
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: category30-independent-ecb-frozen-replay-${{ github.run_id }}
+          path: ${{ runner.temp }}/independent-ecb-report
+          if-no-files-found: error
+          retention-days: 30

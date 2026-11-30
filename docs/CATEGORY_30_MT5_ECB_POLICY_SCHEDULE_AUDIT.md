@@ -38,7 +38,30 @@ The report may be audited offline against those exact bytes later.
 5. Never apply a universal `-2h` MT5 conversion. BLS earlier proved mixed
    offsets within some dates and among some CPI event families.
 
-The GitHub Actions evidence must be checked before describing ECB release
-correlation as independently verified. Event-family UTC calibration, full
-economic-calendar coverage and historical as-known-then semantics remain
-**unverified**; Category 30 P0-03 stays **OPEN**.
+## First successful primary-source archive — 30 November 2026
+
+- Original collection and comparison workflow:
+  https://github.com/petabytedesigner/Algin/actions/runs/46441928203
+- All **2/2 jobs passed**, including **84** offline regression tests.
+- Archive: https://github.com/petabytedesigner/Algin/actions/runs/46441928203/artifacts/15388944505
+- GitHub original archive ZIP SHA-256:
+  `ff86d4893f8537eab9ceeb4128d5326bd6acbec4ba39ecef441b531ac9c747f0`.
+- Internal original manifest SHA-256:
+  `3adfc1539e9d9c1ece253fdbd85efee39a612db1a7522781019b1a50698d1aa7`.
+- ECB 2022 timing notice SHA-256:
+  `5629fcc792d97fe701d47395be96482356207204a56a8ff36ab5703491eb82d2`.
+- Report observed **93/93** schedule-relative +7,200-second differences
+  (31 official dates × three MT5 rate-decision codes). No missing, duplicate,
+  non-exact or irregular values among these codes.
+- Official archive expires **30 December 2026**. No extra copies of the
+  26,518-event MT5 historical source are produced.
+
+A second **independent offline replay** is explicitly pinned to the above
+original ECB manifest SHA-256, verifies every individual HTML SHA and
+compares the same unchanged MT5 source without fetching ECB again. Its final
+workflow result should be recorded only after it completes successfully.
+
+This establishes strong evidence of **historical scheduled-clock
+consistency**, not the exact real-world publication timestamp. Event-family
+UTC calibration, full economic-calendar coverage and historical as-known-then
+semantics remain **unverified**; Category 30 P0-03 stays **OPEN**.
