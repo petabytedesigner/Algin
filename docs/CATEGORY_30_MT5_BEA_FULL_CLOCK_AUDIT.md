@@ -99,9 +99,20 @@ Each entry retains the exact official article SHA, official embargo UTC,
 original MT5 value identity and unchanged MT5 server time. The 23 December
 2025 Data Update is explicitly unknown-clock; it is not assigned any hour.
 
-A separate **offline replay workflow** pins the exact complete BEA manifest
-SHA-256 and re-verifies all 90 original articles and the same original
-MT5 source. Its independent GitHub result will be recorded only after success.
+A separate **offline replay workflow** pinned the exact complete BEA manifest
+SHA-256, re-verified all 90 original articles and the same original MT5
+source, and completed with **2/2 successful jobs, 91 offline tests**:
+
+- Independent replay:
+  https://github.com/petabytedesigner/Algin/actions/runs/46462683110
+- Compact derived report artifact:
+  https://github.com/petabytedesigner/Algin/actions/runs/46462683110/artifacts/15399566612
+- GitHub compact report ZIP digest:
+  `sha256:4b93ac9396407e3b4a2eb43061a7a04bbb9577defdf52db601878b40791b285f`.
+- The independently generated report bytes were **exactly identical** to
+  the first run's derived JSON (SHA-256
+  `fcfc4ed679aabc7a4e72e74927cb75a4d06c003a974db538b043a2b628820420`).
+- Compact report artifact expiry: **30 December 2026**.
 
 The observed non-+2h cases conclusively prohibit a blanket MT5 `-2h`
 normalization. Full USD/EUR calendar completeness and historical
