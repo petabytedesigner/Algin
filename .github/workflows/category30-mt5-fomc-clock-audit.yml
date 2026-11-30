@@ -1,0 +1,76 @@
+name: Category 30 - full-history Fed FOMC and MT5 clock correlation
+
+on:
+  push:
+    branches: [research/category30-mt5-fomc-clock-anchors-2026-11-30]
+    paths:
+      - .github/workflows/category30-mt5-fomc-clock-audit.yml
+      - analytics/mt5_calendar_fomc_clock_audit.py
+      - tests/test_category30_mt5_fomc_clock_audit.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: category30-mt5-fomc-clock-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline_contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: FOMC and full-history MT5 UTC audit regressions
+        run: python -m unittest discover -s tests -p 'test_category30_mt5*.py' -v
+
+  official_fomc_clock_audit:
+    needs: offline_contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+
+      - name: Restore original full MT5 raw calendar from the frozen successful run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-mt5-full-raw-2023-2026-46424117276
+          run-id: 46424117276
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mt5-full-raw
+
+      - name: Restore original official Fed FOMC press release archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-official-fomc-45976376065
+          run-id: 45976376065
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-fomc
+
+      - name: Verify archived Fed source SHA hashes and original MT5 server clocks
+        run: |
+          python -m analytics.mt5_calendar_fomc_clock_audit \
+            --raw "$RUNNER_TEMP/mt5-full-raw/mt5_2023_2026_raw_server_clock.csv" \
+            --manifest "$RUNNER_TEMP/mt5-full-raw/mt5_2023_2026_raw_manifest.json" \
+            --source-sha256 'a9b48206cad34e049822dcb7ebdb36b390d8332eb1f2a90c8c9defc90968e8e9' \
+            --fomc-dir "$RUNNER_TEMP/official-fomc" \
+            --output "$RUNNER_TEMP/mt5-fomc-clock/official-fomc-mt5-clock-report.json"
+
+      - name: Preserve limited research evidence (no copies of source HTML or raw CSV)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: category30-mt5-official-fomc-clock-${{ github.run_id }}
+          path: ${{ runner.temp }}/mt5-fomc-clock
+          if-no-files-found: warn
+          retention-days: 30
