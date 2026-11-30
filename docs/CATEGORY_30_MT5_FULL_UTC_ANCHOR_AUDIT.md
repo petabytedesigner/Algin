@@ -43,7 +43,20 @@ or realistic net P/L backtesting.
 - Produce only an offline JSON evidence artifact. No write access to OANDA,
   no MT5 account credentials, no live news or replay modifications.
 
-## Local preliminary observation, awaiting independent Actions confirmation
+## Independently verified result — 30 November 2026
+
+- GitHub Actions: https://github.com/petabytedesigner/Algin/actions/runs/46426402170
+- **2/2 jobs successful**: 68 focused offline regression checks, followed by
+  a separate Ubuntu runner restoring the exact original MT5 calendar and
+  four BLS snapshots from their previously verified Actions artifacts.
+- Exact source code commit: `a4a19b61204f4f19f6ddf3aeb1dc715aacbede05`.
+- Original full BLS/MT5 clock-audit JSON evidence artifact:
+  https://github.com/petabytedesigner/Algin/actions/runs/46426402170/artifacts/15380582967
+- Artifact digest reported by GitHub:
+  `sha256:33b7ce89aa958e8600fa10cdfbef9a4064b3889251166bf65251773cba3eb903`.
+- Artifact retention expiry reported by GitHub: **28 February 2027**.
+
+The independent runner reproduced the preliminary observation exactly.
 
 From Jan 2023 through Oct 2026, the previously archived BLS schedule
 contains 135 matching NFP/CPI/PPI release-date candidates. The source
