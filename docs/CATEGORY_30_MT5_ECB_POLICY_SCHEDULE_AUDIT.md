@@ -56,10 +56,21 @@ The report may be audited offline against those exact bytes later.
 - Official archive expires **30 December 2026**. No extra copies of the
   26,518-event MT5 historical source are produced.
 
-A second **independent offline replay** is explicitly pinned to the above
-original ECB manifest SHA-256, verifies every individual HTML SHA and
-compares the same unchanged MT5 source without fetching ECB again. Its final
-workflow result should be recorded only after it completes successfully.
+A second **independent offline replay** pinned the above original ECB
+manifest SHA-256, verified every individual HTML SHA and compared the same
+unchanged MT5 source **without fetching ECB again**. It also completed
+**2/2 GitHub Actions jobs successfully**, including 84 focused tests:
+
+- Independent reproducibility run:
+  https://github.com/petabytedesigner/Algin/actions/runs/46442279371
+- Compact derived report:
+  https://github.com/petabytedesigner/Algin/actions/runs/46442279371/artifacts/15390076333
+- Verified report ZIP SHA-256:
+  `25da93dd6defa3be3b03e599026a8b79b7d7615752a7b67b510252bbb506913a`.
+- Original-archive manifest SHA-256 verification passed; independent report
+  reproduced exactly **31 original ECB dates, 93/93 scheduled +7,200-second
+  comparisons** with zero unresolved rate-code observations.
+- Derived report expires **30 December 2026**.
 
 This establishes strong evidence of **historical scheduled-clock
 consistency**, not the exact real-world publication timestamp. Event-family
