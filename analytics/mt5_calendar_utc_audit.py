@@ -33,7 +33,9 @@ class UtcEvidenceError(ValueError):
     """Raw provenance or the official clock correlation is not acceptable."""
 
 
-def _source_rows(raw: bytes, manifest: dict, source_sha: str):
+def _source_rows(raw: bytes, manifest: dict, source_sha: str, *, currency="USD"):
+    if currency not in ("USD", "EUR"):
+        raise UtcEvidenceError("MT5_UTC_SOURCE_CURRENCY_UNAPPROVED")
     if (not isinstance(raw, bytes) or not 0 < len(raw) <= RAW_LIMIT
         or not isinstance(source_sha, str) or len(source_sha) != 64
         or sha256(raw).hexdigest() != source_sha):
@@ -62,12 +64,12 @@ def _source_rows(raw: bytes, manifest: dict, source_sha: str):
     for row in rows:
         if None in row or any(x is None for x in row.values()):
             raise UtcEvidenceError("MT5_UTC_SOURCE_ROW_MALFORMED")
-        if row["source_currency"] != "USD":
+        if row["source_currency"] != currency:
             continue
         if (row["schema_version"] != "1"
             or row["time_mode_code"] not in ("0", "1", "2", "3")
             or not row["value_id"].isascii() or not row["value_id"].isdecimal()):
-            raise UtcEvidenceError("MT5_UTC_USD_ROW_INVALID")
+            raise UtcEvidenceError(f"MT5_UTC_{currency}_ROW_INVALID")
         server = _clock(row["server_time"])
         key = (server.date().isoformat(), row["event_code"])
         ident = row["value_id"]
