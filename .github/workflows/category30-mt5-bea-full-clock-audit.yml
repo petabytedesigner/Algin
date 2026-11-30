@@ -1,0 +1,84 @@
+name: Category 30 - complete BEA GDP PCE primary release clock investigation
+
+on:
+  push:
+    branches: [research/category30-mt5-bea-full-clock-2026-11-30]
+    paths:
+      - .github/workflows/category30-mt5-bea-full-clock-audit.yml
+      - analytics/mt5_calendar_bea_full_audit.py
+      - tests/test_category30_mt5_bea_full_clock_audit.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: category30-mt5-bea-full-clock-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline_contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: All Category 30 MT5 UTC and BEA source-provenance regressions
+        run: python -m unittest discover -s tests -p 'test_category30_mt5*.py' -v
+
+  original_bea_gdp_pce_releases:
+    needs: offline_contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+
+      - name: Restore exact original 2023 through October 2026 MT5 raw source
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-mt5-full-raw-2023-2026-46424117276
+          run-id: 46424117276
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mt5-full-raw
+
+      - name: Restore original separately archived BEA index and 3 prior release pages
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-official-bea-45976376065
+          run-id: 45976376065
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-bea-pilot
+
+      - name: Verify 8 immutable BEA archive indexes and acquire every listed GDP PCE release
+        run: |
+          python -m analytics.mt5_calendar_bea_full_audit \
+            --collect \
+            --pilot-dir "$RUNNER_TEMP/official-bea-pilot" \
+            --official-dir "$RUNNER_TEMP/bea-full-archive"
+
+      - name: Verify all original BEA embargo times against exact MT5 primary codes
+        run: |
+          python -m analytics.mt5_calendar_bea_full_audit \
+            --pilot-dir "$RUNNER_TEMP/official-bea-pilot" \
+            --official-dir "$RUNNER_TEMP/bea-full-archive" \
+            --raw "$RUNNER_TEMP/mt5-full-raw/mt5_2023_2026_raw_server_clock.csv" \
+            --raw-manifest "$RUNNER_TEMP/mt5-full-raw/mt5_2023_2026_raw_manifest.json" \
+            --source-sha256 'a9b48206cad34e049822dcb7ebdb36b390d8332eb1f2a90c8c9defc90968e8e9' \
+            --output "$RUNNER_TEMP/bea-full-archive/mt5-bea-clock-report.json"
+
+      - name: Preserve original BEA HTML snapshots hashes and source-specific observations
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: category30-original-bea-gdp-pce-${{ github.run_id }}
+          path: ${{ runner.temp }}/bea-full-archive
+          if-no-files-found: error
+          retention-days: 30
