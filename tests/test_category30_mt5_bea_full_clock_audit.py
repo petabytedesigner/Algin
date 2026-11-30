@@ -85,6 +85,15 @@ class BeaFullClockAuditTests(unittest.TestCase):
         self.assertIsNone(report["observations"][0]["official_utc"])
         self.assertFalse(report["news_filter_backtest_permitted"])
 
+    def test_actual_pce_offsets_may_be_one_hour_or_zero_not_forced_to_two(self):
+        report = run([
+            row("2024-01-26", "pce-price-index-mm", 101, server="14:30:00"),
+            row("2026-07-30", "pce-price-index-mm", 102, server="12:30:00"),
+        ], [release("2024-01-26", "PCE", utc="13:30:00"),
+            release("2026-07-30", "PCE", utc="12:30:00")])
+        self.assertEqual(report["observed_offset_seconds_counts"], {"0": 1, "3600": 1})
+        self.assertFalse(report["blanket_two_hour_correction_approved"])
+
     def test_nonexact_duplicate_and_wrong_minute_fail_closed(self):
         report = run([
             row("2026-04-30", "gross-domestic-product-qq", 1, mode="3"),

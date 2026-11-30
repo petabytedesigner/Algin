@@ -1,0 +1,88 @@
+name: Category 30 - immutable full BEA source replay and MT5 original clocks
+
+on:
+  push:
+    branches: [research/category30-mt5-bea-full-clock-2026-11-30]
+    paths:
+      - .github/workflows/category30-mt5-bea-frozen-audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: category30-mt5-bea-frozen-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline_contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: Complete MT5 and primary BEA source regressions
+        run: python -m unittest discover -s tests -p 'test_category30_mt5*.py' -v
+
+  offline_original_release_replay:
+    needs: offline_contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+
+      - name: Restore exact original MT5 USD EUR data
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-mt5-full-raw-2023-2026-46424117276
+          run-id: 46424117276
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mt5-full-raw
+
+      - name: Restore original prior BEA pilot archive index and signed article samples
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-official-bea-45976376065
+          run-id: 45976376065
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/original-bea-index
+
+      - name: Restore complete 90-page original BEA GDP PCE official archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-original-bea-gdp-pce-46462187530
+          run-id: 46462187530
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/bea-complete-original
+
+      - name: Pin exact original BEA official release manifest digest
+        run: |
+          echo '00e21bcc543b1aa9d374147d4c95d03c81b6dfd0667ed499fc7df3a4a7b3f576  '"$RUNNER_TEMP"'/bea-complete-original/manifest.json' | sha256sum --check
+
+      - name: Verify all original HTML SHA hashes and replay exact clock comparison
+        run: |
+          python -m analytics.mt5_calendar_bea_full_audit \
+            --pilot-dir "$RUNNER_TEMP/original-bea-index" \
+            --official-dir "$RUNNER_TEMP/bea-complete-original" \
+            --raw "$RUNNER_TEMP/mt5-full-raw/mt5_2023_2026_raw_server_clock.csv" \
+            --raw-manifest "$RUNNER_TEMP/mt5-full-raw/mt5_2023_2026_raw_manifest.json" \
+            --source-sha256 'a9b48206cad34e049822dcb7ebdb36b390d8332eb1f2a90c8c9defc90968e8e9' \
+            --output "$RUNNER_TEMP/independent-bea-clock/mt5-bea-actual-clock-replay.json"
+
+      - name: Preserve only compact audit report without re-archiving HTML
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: category30-bea-frozen-replay-${{ github.run_id }}
+          path: ${{ runner.temp }}/independent-bea-clock
+          if-no-files-found: error
+          retention-days: 30

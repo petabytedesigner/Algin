@@ -69,5 +69,40 @@ the `Europe/Luxembourg` calendar timezone (CET/CEST), with statistical
 news releases generally scheduled for 11:00 local time.
 Independent Eurostat date/identity matching remains to be implemented.
 
-The GitHub Actions original-source archive and its report will be noted
-only after they have completed successfully. P0-03 remains **OPEN**.
+## Successful original-source investigation — 30 November 2026
+
+- GitHub Actions run: https://github.com/petabytedesigner/Algin/actions/runs/46462187530
+- **2/2 jobs successful**, 90 focused offline regression tests.
+- 90 original BEA HTML release pages preserved (45 GDP, 45 PCE), including
+  3 already independently archived samples from the old pilot.
+- Complete original HTML archive artifact:
+  https://github.com/petabytedesigner/Algin/actions/runs/46462187530/artifacts/15397898914
+- GitHub ZIP SHA-256:
+  `17d86381c45dddffdcd0bbdce1db004059c499e099bfeb17d3c87792f150da8d`.
+- Exact original archive-manifest SHA-256:
+  `00e21bcc543b1aa9d374147d4c95d03c81b6dfd0667ed499fc7df3a4a7b3f576`.
+- Archive expiry **30 December 2026**.
+
+Source-pinned official release outcome:
+
+| BEA vs MT5 primary code | Count |
+| --- | ---: |
+| Observed MT5 server − official UTC = +7,200 s | 82 |
+| Observed MT5 server − official UTC = +3,600 s | 2 |
+| Observed MT5 server − official UTC = 0 s | 2 |
+| Official BEA release, missing MT5 primary code | 3 |
+| Official BEA article, original embargo clock unverified | 1 |
+
+The two +1h PCE anomalies were **26 January and 29 February 2024**.
+The zero-hour PCE anomalies were **30 July and 26 August 2026**.
+Each entry retains the exact official article SHA, official embargo UTC,
+original MT5 value identity and unchanged MT5 server time. The 23 December
+2025 Data Update is explicitly unknown-clock; it is not assigned any hour.
+
+A separate **offline replay workflow** pins the exact complete BEA manifest
+SHA-256 and re-verifies all 90 original articles and the same original
+MT5 source. Its independent GitHub result will be recorded only after success.
+
+The observed non-+2h cases conclusively prohibit a blanket MT5 `-2h`
+normalization. Full USD/EUR calendar completeness and historical
+point-in-time event availability are still unverified. P0-03 remains **OPEN**.
