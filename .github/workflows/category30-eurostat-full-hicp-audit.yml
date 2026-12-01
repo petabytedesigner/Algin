@@ -1,0 +1,105 @@
+name: Category 30 - archive 92 official Eurostat HICP releases and compare MT5 clocks
+
+on:
+  push:
+    branches: [research/category30-mt5-eurostat-full-2026-12-01]
+    paths:
+      - analytics/mt5_calendar_eurostat_full_audit.py
+      - tests/test_category30_mt5_eurostat_full_audit.py
+      - .github/workflows/category30-eurostat-full-hicp-audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: category30-eurostat-hicp-full-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline_contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: Full original MT5, BLS, ECB, BEA and Eurostat regression suite
+        run: python -m unittest discover -s tests -p 'test_category30_mt5*.py' -v
+
+  collect_and_verify_original_eurostat:
+    needs: offline_contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+
+      - name: Restore frozen original EUR USD MT5 calendar
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-mt5-full-raw-2023-2026-46424117276
+          run-id: 46424117276
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+
+      - name: Restore exact prior EU CPI 92-date original-source research inventory
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-eur-hicp-identity-46554123808
+          run-id: 46554123808
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/identity
+
+      - name: Restore four previously inspected original official Eurostat HTML pages
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-eurostat-original-html-pilot-46710381551
+          run-id: 46710381551
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/original-eurostat-pilot
+
+      - name: Prove source identity report matches unchanged original raw bytes
+        run: |
+          set -euo pipefail
+          echo 'a9b48206cad34e049822dcb7ebdb36b390d8332eb1f2a90c8c9defc90968e8e9  '"$RUNNER_TEMP"'/raw/mt5_2023_2026_raw_server_clock.csv' | sha256sum --check
+          echo '04656399cc82fb1712a6c256caed3e981956459e77d281045216b529eb77156b  '"$RUNNER_TEMP"'/identity/mt5-eur-hicp-identity.json' | sha256sum --check
+          python -m analytics.mt5_calendar_eurostat_identity_audit \
+            --raw "$RUNNER_TEMP/raw/mt5_2023_2026_raw_server_clock.csv" \
+            --raw-manifest "$RUNNER_TEMP/raw/mt5_2023_2026_raw_manifest.json" \
+            --output "$RUNNER_TEMP/independent-replay/mt5-eur-hicp-identity.json"
+          cmp "$RUNNER_TEMP/identity/mt5-eur-hicp-identity.json" "$RUNNER_TEMP/independent-replay/mt5-eur-hicp-identity.json"
+
+      - name: Archive original 92 Eurostat articles and check dates product phases
+        run: |
+          python -m analytics.mt5_calendar_eurostat_full_audit \
+            --collect \
+            --identity-report "$RUNNER_TEMP/identity/mt5-eur-hicp-identity.json" \
+            --pilot-dir "$RUNNER_TEMP/original-eurostat-pilot" \
+            --official-dir "$RUNNER_TEMP/official-eurostat-complete"
+
+      - name: SHA-verify every original article and compare scheduled release clock to MT5
+        run: |
+          python -m analytics.mt5_calendar_eurostat_full_audit \
+            --replay \
+            --identity-report "$RUNNER_TEMP/identity/mt5-eur-hicp-identity.json" \
+            --official-dir "$RUNNER_TEMP/official-eurostat-complete" \
+            --output "$RUNNER_TEMP/official-eurostat-complete/mt5-eurostat-hicp-full-audit.json"
+          sha256sum "$RUNNER_TEMP/official-eurostat-complete/manifest.json" \
+            "$RUNNER_TEMP/official-eurostat-complete/mt5-eurostat-hicp-full-audit.json"
+
+      - name: Preserve original Eurostat HTML, SHA manifest and derived research report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: category30-original-eurostat-hicp-${{ github.run_id }}
+          path: ${{ runner.temp }}/official-eurostat-complete/
+          if-no-files-found: warn
+          retention-days: 30
