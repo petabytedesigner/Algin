@@ -1,0 +1,35 @@
+name: Category 30 - inspect original Eurostat HICP article HTML
+
+on:
+  push:
+    branches: [research/category30-mt5-eurostat-full-2026-12-01]
+    paths:
+      - .github/workflows/category30-eurostat-original-html-probe.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eurostat_article_html:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Retrieve four independently located primary-source articles
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/eurostat-html"
+          for date in 06012023 18012023 02102026 16102026; do
+            curl --fail --location --retry 2 --connect-timeout 15 --max-time 75 \
+              --user-agent 'Algin-Historical-Release-Verification/1.0 (+public research)' \
+              --output "$RUNNER_TEMP/eurostat-html/$date.html" \
+              "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-$date-ap"
+            test -s "$RUNNER_TEMP/eurostat-html/$date.html"
+            sha256sum "$RUNNER_TEMP/eurostat-html/$date.html"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: category30-eurostat-original-html-pilot-${{ github.run_id }}
+          path: ${{ runner.temp }}/eurostat-html/
+          if-no-files-found: error
+          retention-days: 30
