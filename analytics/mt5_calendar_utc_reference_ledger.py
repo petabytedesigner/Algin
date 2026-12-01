@@ -129,7 +129,7 @@ def main():
     for name in ("raw", "raw-manifest", "reports-dir", "bls-dir", "output-dir"):
         p.add_argument("--" + name, type=Path, required=True)
     a = p.parse_args()
-    rows = gate.original_rows(a.raw.read_bytes(), json.loads(a.raw_manifest.read_text()))
+    rows = gate._original_rows(a.raw.read_bytes(), json.loads(a.raw_manifest.read_text()))
     reports = {family: gate._source_report(a.reports_dir, family) for family in gate.FAMILIES}
     direct, _ = gate._matched_proofs(rows, reports)
     gate._summarize(rows, direct)
