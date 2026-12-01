@@ -1,0 +1,113 @@
+name: Category 30 P0-03 - final frozen historical news evidence verdict
+
+on:
+  push:
+    branches: [research/category30-p003-final-verification-2026-12-01]
+    paths:
+      - .github/workflows/category30-p003-final-verification.yml
+      - analytics/mt5_calendar_p003_final_verdict.py
+      - tests/test_category30_mt5_p003_final_verdict.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: category30-p003-final-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  full_historical_calendar_regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: 114 historical MT5 official source and fail-closed regression tests
+        run: python -m unittest discover -s tests -p 'test_category30_mt5*.py' -v
+
+  final_decision_from_all_immutable_sources:
+    needs: full_historical_calendar_regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+
+      - name: Frozen original USD EUR MT5 full 2023-October 2026 raw archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-mt5-full-raw-2023-2026-46424117276
+          run-id: 46424117276
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/original-raw
+
+      - name: Original BLS independently pinned exact-clock audit
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-mt5-full-bls-utc-anchor-audit-46426402170
+          run-id: 46426402170
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-reports
+
+      - name: Original FOMC official-source clock audit
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-mt5-official-fomc-clock-46427629737
+          run-id: 46427629737
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-reports
+
+      - name: Independent immutable original ECB policy official-source replay
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-independent-ecb-frozen-replay-46442279371
+          run-id: 46442279371
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-reports
+
+      - name: Independent immutable original BEA GDP PCE release-clock replay
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-bea-frozen-replay-46462683110
+          run-id: 46462683110
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-reports
+
+      - name: Independent immutable 92-original-page Eurostat HICP replay
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-eurostat-immutable-offline-replay-46713624895
+          run-id: 46713624895
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-reports
+
+      - name: Fail closed on any altered original and emit the complete NO-GO evidence map
+        run: |
+          set -euo pipefail
+          echo 'a9b48206cad34e049822dcb7ebdb36b390d8332eb1f2a90c8c9defc90968e8e9  '"$RUNNER_TEMP"'/original-raw/mt5_2023_2026_raw_server_clock.csv' | sha256sum --check
+          python -m analytics.mt5_calendar_p003_final_verdict \
+            --raw "$RUNNER_TEMP/original-raw/mt5_2023_2026_raw_server_clock.csv" \
+            --raw-manifest "$RUNNER_TEMP/original-raw/mt5_2023_2026_raw_manifest.json" \
+            --reports-dir "$RUNNER_TEMP/official-reports" \
+            --output "$RUNNER_TEMP/p003-final-verdict/p003-verification-no-go.json"
+          sha256sum "$RUNNER_TEMP/p003-final-verdict/p003-verification-no-go.json"
+
+      - name: Retain final research verdict and all 2,129 unmatched high-impact identities
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: category30-p003-final-no-go-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/p003-final-verdict/
+          if-no-files-found: error
+          retention-days: 30
