@@ -1,0 +1,121 @@
+name: Category 30 - MT5 UTC reference ledger
+
+on:
+  push:
+    branches: [research/category30-mt5-utc-candidate-normalization-2026-12-01]
+    paths:
+      - .github/workflows/category30-mt5-utc-reference-ledger.yml
+      - analytics/mt5_calendar_utc_reference_ledger.py
+      - tests/test_category30_mt5_utc_reference_ledger.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: category30-utc-reference-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  full_historical_calendar_regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: Historical MT5 official source and fail-closed regression tests
+        run: python -m unittest discover -s tests -p 'test_category30_mt5*.py' -v
+
+  final_decision_from_all_immutable_sources:
+    needs: full_historical_calendar_regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+
+      - name: Frozen original USD EUR MT5 full 2023-October 2026 raw archive
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-mt5-full-raw-2023-2026-46424117276
+          run-id: 46424117276
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/original-raw
+
+      - name: Original BLS independently pinned exact-clock audit
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-mt5-full-bls-utc-anchor-audit-46426402170
+          run-id: 46426402170
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-reports
+
+      - name: Original FOMC official-source clock audit
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-mt5-official-fomc-clock-46427629737
+          run-id: 46427629737
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-reports
+
+      - name: Independent immutable original ECB policy official-source replay
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-independent-ecb-frozen-replay-46442279371
+          run-id: 46442279371
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-reports
+
+      - name: Independent immutable original BEA GDP PCE release-clock replay
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-bea-frozen-replay-46462683110
+          run-id: 46462683110
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-reports
+
+      - name: Independent immutable 92-original-page Eurostat HICP replay
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-eurostat-immutable-offline-replay-46713624895
+          run-id: 46713624895
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-reports
+
+
+      - name: Restore independently verified BLS schedule snapshots
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: category30-official-bls-45976376065
+          run-id: 45976376065
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/official-bls
+
+      - name: Build the source-bound UTC reference ledger without authorizing backtest
+        run: |
+          python -m analytics.mt5_calendar_utc_reference_ledger \
+            --raw "$RUNNER_TEMP/original-raw/mt5_2023_2026_raw_server_clock.csv" \
+            --raw-manifest "$RUNNER_TEMP/original-raw/mt5_2023_2026_raw_manifest.json" \
+            --reports-dir "$RUNNER_TEMP/official-reports" \
+            --bls-dir "$RUNNER_TEMP/official-bls/snapshots" \
+            --output-dir "$RUNNER_TEMP/utc-reference-ledger"
+
+      - name: Retain immutable research ledger and coverage summary
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: category30-mt5-utc-reference-ledger-${{ github.run_id }}
+          path: ${{ runner.temp }}/utc-reference-ledger/
+          if-no-files-found: error
+          retention-days: 30
