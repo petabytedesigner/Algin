@@ -15,10 +15,9 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import subprocess
 import time
-from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from analytics.mt5_calendar_eurostat_identity_audit import RAW_SHA256, SCHEMA
@@ -174,33 +173,33 @@ def download_article(url):
     if not (url.startswith("https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-")
             and url.endswith("-ap")):
         raise EurostatEvidenceError("EUROSTAT_DOWNLOAD_URL_UNAPPROVED")
-    req = Request(url, headers={
-        "Accept": "text/html", "User-Agent": "Algin-Historical-Release-Verification/1.0",
-    }, method="GET")
-    for attempt in range(3):
-        try:
-            with urlopen(req, timeout=30) as response:
-                final = urlsplit(response.geturl())
-                if (response.status != 200 or final.hostname != "ec.europa.eu"
-                    or not final.path.lower().endswith(urlsplit(url).path.lower().split("/")[-1])
-                    or response.headers.get_content_type() not in
-                        ("text/html", "application/xhtml+xml")):
-                    raise EurostatEvidenceError("EUROSTAT_HTTP_OR_REDIRECT_INVALID")
-                result = response.read(MAX_HTML + 1)
-                if not 0 < len(result) <= MAX_HTML:
-                    raise EurostatEvidenceError("EUROSTAT_DOWNLOAD_SIZE_INVALID")
-                return result
-        except HTTPError as exc:
-            if attempt < 2 and exc.code in (429, 500, 502, 503, 504):
-                time.sleep(2 * (attempt + 1))
-                continue
-            raise EurostatEvidenceError(f"EUROSTAT_HTTP_{exc.code}") from None
-        except (URLError, TimeoutError, OSError):
-            if attempt < 2:
-                time.sleep(2 * (attempt + 1))
-                continue
-            raise EurostatEvidenceError("EUROSTAT_NETWORK_UNAVAILABLE") from None
-    raise EurostatEvidenceError("EUROSTAT_DOWNLOAD_RETRIES_EXHAUSTED")
+    # The four primary pages were initially obtained successfully with curl
+    # in GitHub Actions. Keep the same transport, bounded automatic retry for
+    # 429/5xx responses, and a fixed inter-request pause to respect Eurostat.
+    cmd = ["curl", "--fail", "--location", "--silent", "--show-error",
+           "--retry", "2", "--retry-delay", "12",
+           "--connect-timeout", "15", "--max-time", "40",
+           "--max-redirs", "3", "--proto-redir", "=https",
+           "--max-filesize", str(MAX_HTML),
+           "--user-agent", "Algin-Historical-Release-Verification/1.0 (+public research)",
+           "--write-out", "%{stderr}HTTP_STATUS:%{http_code} FINAL_URL:%{url_effective}\n",
+           url]
+    try:
+        result = subprocess.run(cmd, capture_output=True, timeout=180, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        raise EurostatEvidenceError("EUROSTAT_DOWNLOAD_NETWORK_UNAVAILABLE") from None
+    lines = result.stderr.decode("utf-8", "replace")
+    stamp = re.search(r"HTTP_STATUS:(\d{3}) FINAL_URL:(\S+)", lines)
+    if result.returncode or stamp is None or stamp.group(1) != "200":
+        code = stamp.group(1) if stamp else "UNKNOWN"
+        raise EurostatEvidenceError(f"EUROSTAT_HTTP_{code}_CURL_EXIT_{result.returncode}")
+    final = urlsplit(stamp.group(2))
+    if (final.hostname != "ec.europa.eu"
+        or not final.path.lower().endswith(urlsplit(url).path.lower().split("/")[-1])):
+        raise EurostatEvidenceError("EUROSTAT_REDIRECT_INVALID")
+    if not 0 < len(result.stdout) <= MAX_HTML:
+        raise EurostatEvidenceError("EUROSTAT_DOWNLOAD_SIZE_INVALID")
+    return result.stdout
 
 
 def _write_once(path, data):
@@ -229,13 +228,25 @@ def collect(original_report_bytes, pilot_dir, official_dir, *, fetch=None):
     snapshots = {}
     for day, row in sorted(source.items()):
         key = _date_key(day)
-        if key in PILOT_ORIGINAL_SHA:
+        saved = official_dir / "original_pages" / f"{key}.html"
+        if saved.exists():
+            raw = saved.read_bytes()
+        elif key in PILOT_ORIGINAL_SHA:
             raw = (pilot_dir / f"{key}.html").read_bytes()
             if sha256(raw).hexdigest() != PILOT_ORIGINAL_SHA[key]:
                 raise EurostatEvidenceError("EUROSTAT_PILOT_ORIGINAL_SHA_MISMATCH")
         else:
-            raw = getter(candidate_url(day))
+            try:
+                raw = getter(candidate_url(day))
+            except EurostatEvidenceError as exc:
+                raise EurostatEvidenceError(f"{exc}: {day} {candidate_url(day)}") from None
+            if fetch is None:
+                time.sleep(4)  # polite pacing for public statistical server
         parsed = parse_article(raw, day)
+        _write_once(saved, raw)  # retain validated pages even if a later page fails
+        if fetch is None:
+            print(f"VERIFIED_EUROSTAT_PAGE {day} {parsed['phase']} "
+                  f"{parsed['reference_month']} SHA256={sha256(raw).hexdigest()}", flush=True)
         snapshots[f"{key}.html"] = raw
         releases[day] = {
             **parsed, "original_html_sha256": sha256(raw).hexdigest(),
