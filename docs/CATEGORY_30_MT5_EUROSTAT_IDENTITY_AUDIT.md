@@ -65,7 +65,18 @@ cannot prove a precise per-publication UTC clock. Treat historical
 rescheduling and timezone transitions as unresolved until primary-source
 evidence is collected and checked.
 
-## Audit gates and next work
+## Full primary-source audit now available
+
+The four-date pilot has been followed by a successful **92-original-article**
+Eurostat archive and scheduled-clock audit. Read
+[the complete HICP evidence and limitations](CATEGORY_30_MT5_EUROSTAT_FULL_HICP_AUDIT.md)
+before interpreting pilot-only flags in this document. The original pilot
+did not by itself authorize UTC calibration or news filtering; the full
+audit now attests all 46 flash/final reference-month pairs, with all 92
+MT5 server clocks **+2h versus the independently documented scheduled
+Eurostat publication UTC**. This is not proof of actual publication time.
+
+## Audit gates and remaining work
 
 The research-only Python module `analytics/mt5_calendar_eurostat_identity_audit.py`
 requires exact original source SHA, exact code/ID pairs, preservation of
@@ -75,18 +86,15 @@ The independently runnable GitHub workflow
 `category30-mt5-eurostat-identity-audit.yml` replays it from the original
 GitHub artifact with regression tests and saves only a compact report.
 
-To **close** this part of P0-03, we still need:
+Beyond the now-complete 92-page original Eurostat date/phase audit, P0-03 still needs:
 
-1. Discover and archive **every** original Eurostat flash and complete
-   HICP release for the frozen interval, with independently authenticated
-   dates, phase, reference month, URL and HTML/PDF SHA-256.
-2. Match them to original MT5 IDs and publication dates. Record missing,
-   duplicate, renamed and misclassified codes explicitly. Do not assume
-   the `999` series is the euro-area headline index without corroboration.
-3. Establish per-release historical publication clock from suitable
-   primary-source evidence, with `Europe/Luxembourg` DST, and preserve
-   unverified clocks as unknown. Avoid guessed offset propagation.
-4. Check whether an advance event schedule is genuinely available as of
+1. Independently establish whether any releases are absent from the
+   MT5-derived 92-date candidate inventory; preserve every unmatched case.
+2. Prove or explicitly separate the numerical identity of the `999` CPI
+   series from the euro-area HICP statistic on the matching articles.
+3. Keep the manually documented *scheduled* publication UTC distinct from
+   historically attested *actual* release instants. Avoid guessed offsets.
+4. Check whether an advance event schedule was genuinely available as of
    each simulated decision time. A retrospective calendar is not
    point-in-time evidence, even if its actual dates are correct.
 5. Continue other uncovered EUR and USD events in the comprehensive
