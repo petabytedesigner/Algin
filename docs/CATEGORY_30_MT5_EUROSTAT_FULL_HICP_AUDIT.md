@@ -26,6 +26,16 @@ per-article SHA hashes and exact article metadata live in the original
 manifest; preserve or renew the archive before the retention date if
 long-term source replay is required.
 
+**Second independent GitHub Actions replay:**
+[run `46713624895`](https://github.com/petabytedesigner/Algin/actions/runs/46713624895)
+completed **2/2 jobs successfully**, with **107** focused historical
+regression tests. The offline job downloaded the previous archived 92
+articles, SHA-pinned the source and full manifests, verified every original
+page, and regenerated the **exact byte-identical** derived JSON digest
+`6ce2e226fa9cc93e4c5ddb7706d012ac112a5d45e8657eef5d9f9f1a44e4df65`.
+Its compact artifact is
+[ID `15521708721`](https://github.com/petabytedesigner/Algin/actions/runs/46713624895/artifacts/15521708721).
+
 ## Source-specific result (published dates January 2023–October 2026)
 
 | Assertion | Observation |
