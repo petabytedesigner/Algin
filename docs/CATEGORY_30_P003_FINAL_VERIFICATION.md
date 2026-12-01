@@ -98,3 +98,14 @@ None is invented or relaxed by this news-evidence audit.
 The acceptance failure is a factual result of the evidence, **not** a
 GitHub Actions execution failure. Green tests mean the audit computed and
 enforced the NO-GO result correctly.
+
+## Final independent GitHub Actions attestation — 1 December 2026
+
+- [Complete final verification workflow `46718521845`](https://github.com/petabytedesigner/Algin/actions/runs/46718521845): **2/2 jobs succeeded**, including **114 tests**.
+- [Research-only final NO-GO artifact `15525446967`](https://github.com/petabytedesigner/Algin/actions/runs/46718521845/artifacts/15525446967): includes every specific unresolved high-impact event identity.
+- Final report SHA-256:
+  `472f93f3630baa17150a9dd54c17fafc4a6edc157ce9b8bf949b3c454df385f7`.
+- Independently generated local report and the GitHub Actions artifact were
+  **byte-identical** against that digest.
+- Artifact retention expires **31 December 2026**; source-artifact renewals
+  or long-term licensed archival must be planned separately if required.
