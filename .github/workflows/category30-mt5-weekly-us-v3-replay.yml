@@ -1,0 +1,87 @@
+name: Category 30 - weekly US frozen evidence replay V3
+on:
+  push:
+    branches: [research/category30-prebacktest-02-weekly-us-2026-12-02]
+    paths:
+      - .github/workflows/category30-mt5-weekly-us-v3-replay.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: category30-mt5-full-raw-2023-2026-46424117276
+          run-id: 46424117276
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: category30-mt5-utc-reference-ledger-46730259185
+          run-id: 46730259185
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/v1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: category30-mt5-release-family-v2-46956227941
+          run-id: 46956227941
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/v2
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dol-2023-46974684436
+          run-id: 46974684436
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sources/dol-2023
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dol-2024-46974684436
+          run-id: 46974684436
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sources/dol-2024
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dol-2025-46974684436
+          run-id: 46974684436
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sources/dol-2025
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dol-2026-46974684436
+          run-id: 46974684436
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sources/dol-2026
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: eia-46974684436
+          run-id: 46974684436
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sources/eia
+      - name: Install signed Ubuntu PDF extraction package
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          command -v pdftotext
+      - run: python -m analytics.mt5_calendar_weekly_us_v3 audit --raw "$RUNNER_TEMP/raw/mt5_2023_2026_raw_server_clock.csv" --v1 "$RUNNER_TEMP/v1/mt5-utc-reference-ledger.jsonl" --v2 "$RUNNER_TEMP/v2/mt5-utc-reference-ledger-v2.jsonl" --source "$RUNNER_TEMP/sources" --out "$RUNNER_TEMP/v3"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: category30-mt5-weekly-us-v3-replay-${{ github.run_id }}
+          path: ${{ runner.temp }}/v3
+          retention-days: 90
+          if-no-files-found: error
