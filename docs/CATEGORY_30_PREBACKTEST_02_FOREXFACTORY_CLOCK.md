@@ -1,3 +1,16 @@
 # Category 30 / pre-backtest 02 — Forex Factory clock comparison
 
 Research-only comparison, not a replacement for MT5, not a complete economic calendar audit. Start from pinned V3 (26,518 rows, 2,490 high-impact, 1,267 unresolved high-impact). Immutable source files: Ehsanrs2/Forex_Factory_Calendar revision 5cf3d34732b7995b3bc455139495257e64b2e1b4 (ISO offset; 2007–2025-04-07) and janickfarrell/forfac commit 6324d6b0400eb5cc960bb449910ad76e589e73bd (declared GMT; 2026). April 8–December 31 2025 gap remains explicit. Hash-check all three inputs. Existing references never overwritten. Exact currency/title or explicit reviewed aliases, unique date/identity, reject nonexact clocks and potential midnight placeholders, duplicates, known conflict, unexplained offset. Independently compare source-year clocks against prior direct and DOL anchors; minimum 5 matched, 90% agreement is an initial research screening policy, not a proof of accuracy. New references remain candidates; do not certify actual publication or point-in-time availability. No scraping, credentials, third-party execution, source CSV redistribution, or changes to main, price cutoff, strategy, risk, broker or live gates. Only aggregate diagnostics and a separate candidate patch are uploaded. CI results must be observed before claiming successful comparison. Further source coverage and ambiguous families must be addressed based on the report, without resetting prior work.
+
+## Executed evidence — 2026-12-03
+
+[Run 47113114994](https://github.com/petabytedesigner/Algin/actions/runs/47113114994) on commit 3819d75e4849bb5d1c1350235418e8c814ab96df completed SUCCESS; 6/6 focused offline tests passed and all three pinned input digests matched. Actual input rows: HF 83,427, GH 5,125, MT5 V3 26,518. GH SHA-256 da0025f08aff16cf6870144c809bd462ad3da5a118a6336b9eb3c232129aadee. [Candidate patch and aggregate report artifact 15723247464](https://github.com/petabytedesigner/Algin/actions/runs/47113114994/artifacts/15723247464), ZIP SHA-256 6c3c73ea9eaba0b2a50a1263c1cd77dc91db7a74865bb5a6e94d67dbdb9833cd, expires 2027-03-03.
+
+| Source/year | Matched anchor clocks | Agreement | Screen |
+| --- | ---: | ---: | --- |
+| HF 2023 | 15 | 7 | FAIL |
+| HF 2024 | 16 | 8 | FAIL |
+| HF 2025 | 3 | 3 | insufficient sample |
+| GH 2026 | 74 | 74 | PASS (research only) |
+
+96 new candidate references (89 offset +7200, 7 offset 0). Prior 1,223 high-impact references retained. Provisional combined count 1,319 with references/candidates, 1,171 unresolved, 2,490 total. V3 remains unmodified; patch is separate. Unresolved classifications: 677 NO_MATCH, 237 SOURCE_GAP, 98 SOURCE_YEAR_ANCHORS_INSUFFICIENT, 82 CLOCK_DISAGREEMENT, 50 DUPLICATE_MT5_IDENTITY_DAY, 25 NONEXACT_MT5, 1 AMBIGUOUS_SOURCE, 1 KNOWN_CONFLICT. The 85 disagreements against existing references are diagnostic, not overwritten. These data do not prove source completeness or exact release instants. The HF discrepancy cause remains unestablished; neither source is independent of the other at the provider level (both are third-party Forex Factory snapshots). No further provider requests or production changes authorized by this comparison. Category 02 acceptance is not closed.
