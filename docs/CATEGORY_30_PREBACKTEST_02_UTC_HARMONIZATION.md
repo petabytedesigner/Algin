@@ -1,0 +1,26 @@
+# Category 30 / pre-backtest 02 — offline UTC harmonization
+
+## Scope
+MT5 remains primary. User-supplied calendar HTML snapshots are read offline, never executed or fetched from the provider by this code. Keep source archives and derived row-level data private; only the code, synthetic tests and aggregate findings are committed. No changes to main, production, broker, strategy, risk, live news filter, price cutoff or execution permissions. The calendar window is 2023-01-01 through 2026-10-31 inclusive (calendar day coverage); the frozen price window remains separately defined and ends 2026-10-31T00:00:00Z exclusive. This is a retrospective research model, not a reconstruction of information available at decision time.
+
+## Reproducible local run
+Use Python 3.11+ with the IANA timezone database. In research/mt5_calendar_harmonization:
+```sh
+python -m unittest -v test_forexfactory_offline test_mt5_calendar_harmonize
+python mt5_calendar_harmonize.py --raw /private/mt5_2023_2026_raw_server_clock.csv --v3 /private/mt5-utc-reference-ledger-v3.jsonl --patch /private/ff_prior_patch.zip --ff /private/Websites.zip /private/www.forexfactory.com.zip --out /private/new_output
+```
+Raw MT5 artifact 15380516661 (run 46424117276); V3 artifact 15657767170 (run 46975436223); previous FF candidate patch artifact 15723247464 (run 47113114994). The names of the two FF ZIPs are checked alongside their hashes. Only whitelisted calendar HTML ZIP members are parsed; no session cookies, cache or scripts are executed. Hash gates are frozen to this dataset; matching functions can be reused with a separately verified input profile and currency/country family mappings.
+
+## Observed local evidence, 2026-12-04
+- Raw SHA256 a9b48206cad34e049822dcb7ebdb36b390d8332eb1f2a90c8c9defc90968e8e9; V3 ledger cbe6bd13c44acd82eb049d47eb59bd1f560ab8ae001e2ff1dcdfa8ddf882800c; prior patch ZIP 6c3c73ea9eaba0b2a50a1263c1cd77dc91db7a74865bb5a6e94d67dbdb9833cd.
+- FF ZIPs: Websites.zip 59673d7643fb5cea3726f78fa3d1bece74b36412c69b9131fee1455062eb5bab; www.forexfactory.com.zip 3684db85c872cd9d750f95fe6c5bb249211fa28d7c8d45f791ba6c3767fe30ed.
+- 46 pages / 1,400 local days / 19,093 unique FF events, 18,143 reported clocks, 950 masked. MT5 26,518 original records and 1,329 V3 references preserved field for field. 96 earlier FF candidates retained, all agree with the new snapshot.
+- 68 mapped families. 549/550 direct and embargo anchor comparisons agree; counts by year 146/147, 146/146, 132/132, 125/125. Two conflicts with earlier references (one direct/embargo, one schedule candidate) retained with both clocks and explicit conflict status.
+- 2,490 HIGH: 1,223 prior V3 references + 96 earlier FF candidates + 775 new exact-offset FF candidates + 95 near-offset FF candidates = 2,189 with a reference/candidate (87.91%); 301 without a selected UTC candidate. New references across all impact levels 2,040; total with reference/candidate 3,465. The lower-impact records are retained and classified but are outside the planned HIGH filter.
+- All 2,490 HIGH rows have modeled research windows: 2,092 reference-clock windows (+/-30 min), 371 modeled offset-uncertainty windows (includes 95 near-offset and 2 prior conflicts), 27 modeled full-day windows. For unresolved clocks the candidate remains null. Windows are a sensitivity model assuming offsets 0/1/2 hours, not a guarantee of the real release time; unique competing reported clocks are included when available. A 300-second near-offset tolerance is a research choice, not rounding or a certification. The original three known EIA date conflicts are flagged; known missing EIA releases remain inventory exceptions and are not fabricated or silently added.
+- Unresolved HIGH families: 154 Lagarde speech, 47 consumer-price expectations, 46 ISM services prices, 27 EU leaders summit, 10 EIA, 6 new home sales, 11 other. Duplicate identity/date, missing family, absent source event, outlier or masked timing are kept distinct.
+- Output normalized_mt5_research.jsonl SHA256 839beedfcdeb39a1b086de38352dc0101b054694710241229e3e30f19402b7f8. A second local execution was byte-identical for ledger and summary. 23/23 focused tests passed locally; separate full-data checks passed (all V3 fields unchanged, unique IDs, no authorization flags enabled, 96 previous candidates, 301 null HIGH clocks, all modeled windows valid, all new candidates unique and equal to FF reported clock).
+- CI runs synthetic tests only; private source archives are not uploaded to GitHub Actions. Do not describe this as an independent rerun of the real dataset.
+
+## Acceptance
+Technical normalization/classification package for retrospective research is produced. This does not grant production or historical filter permission, establish actual release clocks, establish point-in-time availability or complete calendar event inventory. P0-03 strict evidence remains NO-GO, and no backtest is authorized. Category 3 must explicitly implement a separate retrospective adapter and compare news-off, reported-clock and conservative/sensitivity scenarios, without mutating live gates. A no-news baseline may be specified separately. No changes to main until approved integration and wider CI. Current dataset-specific entrypoint is not a universal currency converter; reuse requires new input inventory and explicit family mappings.
