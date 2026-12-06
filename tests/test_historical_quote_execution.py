@@ -61,3 +61,22 @@ class QuoteExecutionTests(unittest.TestCase):
         rules=InstrumentRules("EUR_USD","CURRENCY",-4,5,0,D("1"),D("1000000"),D("0"),D("0.05"))
         result=self.run_case([self.q(1,"1.1000","1.1001"),self.q(2,"1.1020","1.1021")],management=ManagementPolicy(rules,"A",D("1"),True,True))
         self.assertEqual([e["event"] for e in result["trace"]],["ENTRY","TP"])
+
+    def test_realized_ledger_no_double_count(self):
+        from analytics.historical_realized_ledger import RealizedLedger
+        ledger=RealizedLedger(D("100"))
+        result=self.run_case([self.q(1,"1.1000","1.1001"),self.q(2,"1.1020","1.1021")])
+        ledger.consume("one",result)
+        self.assertEqual(ledger.balance,D("99.8"))
+        self.assertEqual(ledger.consecutive_losses,1)
+        with self.assertRaises(ValueError): ledger.consume("one",result)
+        with self.assertRaises(ValueError): ledger.consume("two",result)
+        self.assertEqual(ledger.balance,D("99.8"))
+
+    def test_unresolved_ledger_blocks(self):
+        from analytics.historical_realized_ledger import RealizedLedger
+        ledger=RealizedLedger(D("100"))
+        ledger.consume("one",self.run_case([self.q(1,"1.1000","1.1001")]))
+        self.assertTrue(ledger.blocked)
+        self.assertEqual(ledger.balance,D("100"))
+        with self.assertRaises(ValueError): ledger.consume("two",{})
