@@ -43,3 +43,21 @@ class QuoteExecutionTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.run_case([self.q(1,"1.1001","1.1000")])
         with self.assertRaises(ValueError): self.run_case([],policy=replace(self.policy,commission_usd_per_side=D("-1")))
         with self.assertRaises(ValueError): self.run_case([self.q(1,"1.1000","1.1001"),self.q(1,"1.1000","1.1001")])
+
+    def test_management_partial_and_be_once(self):
+        from analytics.historical_quote_execution import ManagementPolicy
+        from risk.trade_plan import InstrumentRules
+        rules=InstrumentRules("EUR_USD","CURRENCY",-4,5,0,D("1"),D("1000000"),D("0"),D("0.05"))
+        m=ManagementPolicy(rules,"A",D("1"),True,True)
+        result=self.run_case([self.q(1,"1.1000","1.1001"),self.q(2,"1.1015","1.1016"),self.q(3,"1.1016","1.1017"),self.q(4,"1.1002","1.1003")],management=m)
+        self.assertEqual([e["event"] for e in result["trace"]],["ENTRY","PARTIAL","BE","SL"])
+        self.assertEqual(D(result["gross_usd"]),D("0.55"))
+        self.assertEqual(D(result["commission_usd"]),D("3"))
+        self.assertEqual(D(result["modeled_net_usd"]),D("-2.45"))
+
+    def test_management_target_priority(self):
+        from analytics.historical_quote_execution import ManagementPolicy
+        from risk.trade_plan import InstrumentRules
+        rules=InstrumentRules("EUR_USD","CURRENCY",-4,5,0,D("1"),D("1000000"),D("0"),D("0.05"))
+        result=self.run_case([self.q(1,"1.1000","1.1001"),self.q(2,"1.1020","1.1021")],management=ManagementPolicy(rules,"A",D("1"),True,True))
+        self.assertEqual([e["event"] for e in result["trace"]],["ENTRY","TP"])
