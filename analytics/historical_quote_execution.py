@@ -44,7 +44,7 @@ class ExecutionPolicy:
 
 
 def replay(quotes, *, decision_time, direction, units, stop, target,
-           risk_budget_usd, policy, entry_gate, rollover_times, management=None):
+           risk_budget_usd, policy, entry_gate, rollover_times, management=None, on_mark=None):
     """One independently simulated position. Optional modeled management; no portfolio."""
     if direction not in ("LONG", "SHORT") or not isinstance(policy, ExecutionPolicy):
         raise ValueError("Invalid direction/policy")
@@ -136,6 +136,11 @@ def replay(quotes, *, decision_time, direction, units, stop, target,
                     stop = new_stop
                     record = replace(record,current_stop=stop,be_state="CONFIRMED")
                     trace.append(dict(event="BE",time=t.isoformat(),price=str(stop)))
+            if on_mark is not None:
+                debit = financing*sum(entry_time<r<=t for r in rollovers)
+                on_mark(dict(time=t, bid=bid, ask=ask, remaining_units=remaining,
+                    realized_gross=realized, unrealized=(executable-entry)*remaining*(1 if direction=="LONG" else -1),
+                    fees=fees, financing=debit))
             continue
         exit_price=(executable-adverse if direction=="LONG" else executable+adverse) if hit_stop else target
         if exit_price<=0:
@@ -145,7 +150,11 @@ def replay(quotes, *, decision_time, direction, units, stop, target,
         fees += commission
         net=gross-fees-debit
         trace.append(dict(event="SL" if hit_stop else "TP",time=t.isoformat(),price=str(exit_price)))
+        if on_mark is not None:
+            on_mark(dict(time=t,bid=bid,ask=ask,remaining_units=Decimal("0"),
+                realized_gross=gross,unrealized=Decimal("0"),fees=fees,financing=debit))
         return result("RESOLVED_MODELED_EXECUTION",gross_usd=str(gross),
                       commission_usd=str(fees),financing_usd=str(debit),
                       modeled_net_usd=str(net),spread_slippage_embedded=True)
     return result("UNRESOLVED_END" if entry is not None else "NO_ENTRY_NO_QUOTE")
+
