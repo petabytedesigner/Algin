@@ -1,0 +1,45 @@
+import unittest
+from datetime import datetime, timezone, timedelta
+from decimal import Decimal as D
+from dataclasses import replace
+from analytics.historical_quote_execution import Quote, ExecutionPolicy, replay
+
+class QuoteExecutionTests(unittest.TestCase):
+    def setUp(self):
+        self.t=datetime(2024,1,3,12,tzinfo=timezone.utc)
+        self.policy=ExecutionPolicy(D("2.5"),D("1"),timedelta(seconds=1),timedelta(seconds=10),D("1"),D("2"))
+    def q(self,s,bid,ask):
+        return Quote(self.t+timedelta(seconds=s),D(bid),D(ask))
+    def run_case(self,quotes,**kw):
+        args=dict(decision_time=self.t,direction="LONG",units=1000,stop="1.0990",target="1.1020",risk_budget_usd=10,policy=self.policy,entry_gate=lambda t: True,rollover_times=())
+        args.update(kw)
+        return replay(quotes,**args)
+    def test_long_target_costs_once(self):
+        r=self.run_case([self.q(0,"1.1000","1.1001"),self.q(1,"1.1000","1.1001"),self.q(3,"1.1021","1.1022")],rollover_times=[self.t+timedelta(seconds=2)])
+        self.assertEqual(r["status"],"RESOLVED_MODELED_EXECUTION")
+        self.assertEqual(D(r["gross_usd"]),D("1.8"))
+        self.assertEqual(D(r["modeled_net_usd"]),D("-2.2"))
+    def test_short_stop_gap(self):
+        r=self.run_case([self.q(1,"1.1000","1.1001"),self.q(2,"1.1019","1.1020")],direction="SHORT",stop="1.1010",target="1.0980")
+        self.assertEqual(r["trace"][-1]["event"],"SL")
+        self.assertEqual(D(r["gross_usd"]),D("-2.2"))
+    def test_entry_gate_at_fill_time(self):
+        seen=[]
+        r=self.run_case([self.q(1,"1.1000","1.1001")],entry_gate=lambda t: seen.append(t) or False)
+        self.assertEqual(seen,[self.t+timedelta(seconds=1)])
+        self.assertEqual(r["status"],"NO_ENTRY_GATE")
+    def test_spread_and_risk(self):
+        self.assertEqual(self.run_case([self.q(1,"1.1000","1.1003")])["status"],"NO_ENTRY_SPREAD")
+        self.assertEqual(self.run_case([self.q(1,"1.1000","1.1001")],risk_budget_usd=1)["status"],"NO_ENTRY_RISK_BUDGET")
+    def test_gap_and_stale(self):
+        self.assertEqual(self.run_case([self.q(20,"1.1000","1.1001")])["status"],"NO_ENTRY_STALE_QUOTE")
+        self.assertEqual(self.run_case([self.q(1,"1.1000","1.1001"),self.q(20,"1.1020","1.1021")])["status"],"UNRESOLVED_QUOTE_GAP")
+    def test_calendar_only_checked_at_entry(self):
+        seen=[]
+        r=self.run_case([self.q(1,"1.1000","1.1001"),self.q(2,"1.1020","1.1021")],entry_gate=lambda t: seen.append(t) or True)
+        self.assertEqual(len(seen),1)
+        self.assertEqual(r["trace"][-1]["event"],"TP")
+    def test_bad_input(self):
+        with self.assertRaises(ValueError): self.run_case([self.q(1,"1.1001","1.1000")])
+        with self.assertRaises(ValueError): self.run_case([],policy=replace(self.policy,commission_usd_per_side=D("-1")))
+        with self.assertRaises(ValueError): self.run_case([self.q(1,"1.1000","1.1001"),self.q(1,"1.1000","1.1001")])
