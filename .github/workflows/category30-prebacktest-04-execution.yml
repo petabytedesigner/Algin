@@ -17,3 +17,4 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -p 'test_historical_quote_execution.py' -v
       - run: python -m unittest discover -s tests -p 'test_historical_calendar*.py' -v
+      - run: python -m unittest discover -s tests -p 'test_historical_planned_execution.py' -v
