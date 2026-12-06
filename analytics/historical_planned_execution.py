@@ -27,8 +27,8 @@ def replay_planned(quotes, *, decision_time, signal, atr, account, instrument,
         raise ValueError("Negative latency")
     ready = decision + execution_policy.latency
     sessions = MarketSessions()
-    def reject(reason, **extra):
-        return dict(status=reason, research_only=True, broker_verified=False, **extra)
+    def reject(status, **extra):
+        return dict(status=status, research_only=True, broker_verified=False, **extra)
     iterator = iter(quotes)
     previous = None
     for q in iterator:
