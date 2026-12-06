@@ -15,7 +15,7 @@ from analytics.conservative_backtest import dec
 
 def replay_planned(quotes, *, decision_time, signal, atr, account, instrument,
                    exposure, losses, execution_policy, calendar, risk_policy,
-                   require_session, rollover_times, snapshot_time, structure_level=None, management=None):
+                   require_session, rollover_times, snapshot_time, structure_level=None, management=None, on_mark=None):
     if account.currency != "USD" or instrument.instrument != "EUR_USD" or instrument.units_precision != 0:
         raise ValueError("Research bridge supports EUR/USD USD accounts only")
     if type(require_session) is not bool or calendar is None or risk_policy is None:
@@ -73,7 +73,8 @@ def replay_planned(quotes, *, decision_time, signal, atr, account, instrument,
         result = replay(chain((q,),iterator),decision_time=decision,
             direction=plan.direction,units=units,stop=plan.stop_loss,target=plan.take_profit,
             risk_budget_usd=plan.risk_budget_home,policy=execution_policy,
-            entry_gate=lambda when: when == t,rollover_times=rollover_times,management=management)
+            entry_gate=lambda when: when == t,rollover_times=rollover_times,management=management,on_mark=on_mark)
         return dict(result,historical_news=news,modeled_plan_units=str(units),
                     risk_budget_usd=str(plan.risk_budget_home),session=sessions.active_session(t))
     return reject("NO_ENTRY_NO_QUOTE")
+
