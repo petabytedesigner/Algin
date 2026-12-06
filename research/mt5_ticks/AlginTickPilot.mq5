@@ -1,7 +1,7 @@
 #property strict
-#property script_show_inputs
 void OnStart()
 {
+   for(int i=0;i<60 && !TerminalInfoInteger(TERMINAL_CONNECTED);i++) Sleep(1000);
    if(AccountInfoInteger(ACCOUNT_TRADE_MODE)!=ACCOUNT_TRADE_MODE_DEMO || !TerminalInfoInteger(TERMINAL_CONNECTED))
    {
       Print("TICK_PILOT_NOT_CONNECTED_DEMO"); return;
