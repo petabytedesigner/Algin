@@ -80,3 +80,24 @@ class QuoteExecutionTests(unittest.TestCase):
         self.assertTrue(ledger.blocked)
         self.assertEqual(ledger.balance,D("100"))
         with self.assertRaises(ValueError): ledger.consume("two",{})
+
+
+class NavMarksTests(unittest.TestCase):
+    def test_mark_to_market_and_close(self):
+        from analytics.historical_nav import PositionMarks
+        from analytics.historical_quote_execution import Quote, ExecutionPolicy, replay
+        from datetime import datetime, timezone, timedelta
+        from decimal import Decimal as D
+        t=datetime(2024,1,3,12,tzinfo=timezone.utc)
+        marks=PositionMarks(D("1000"),D(".05"))
+        p=ExecutionPolicy(D("3"),D("0"),timedelta(0),timedelta(seconds=10),D("1"),D("0"))
+        result=replay([Quote(t,D("1.1000"),D("1.1001")),Quote(t+timedelta(seconds=1),D("1.1020"),D("1.1021"))],
+            decision_time=t,direction="LONG",units=D("1000"),stop=D("1.0990"),target=D("1.1020"),
+            risk_budget_usd=D("10"),policy=p,entry_gate=lambda t:True,rollover_times=(),on_mark=marks.record)
+        self.assertEqual(marks.marks[0]["nav"],D("998.9"))
+        self.assertEqual(marks.marks[0]["margin_used"],D("55.005"))
+        self.assertEqual(marks.marks[-1]["margin_used"],D("0"))
+        self.assertEqual(marks.marks[-1]["nav"],D("1000")+D(result["modeled_net_usd"]))
+        self.assertFalse(marks.marks[-1]["broker_verified"])
+        with self.assertRaises(ValueError):
+            marks.record(dict(time=t))
