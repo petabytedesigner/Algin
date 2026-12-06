@@ -8,14 +8,14 @@ from datetime import timedelta
 from decimal import Decimal
 from data.market_sessions import MarketSessions
 from risk.trade_plan import TradePlanner, PlanRejected, QuoteConversions
-from analytics.historical_quote_execution import replay
+from analytics.historical_quote_execution import replay, ManagementPolicy
 from analytics.historical_calendar import utc
 from analytics.conservative_backtest import dec
 
 
 def replay_planned(quotes, *, decision_time, signal, atr, account, instrument,
                    exposure, losses, execution_policy, calendar, risk_policy,
-                   require_session, rollover_times, snapshot_time, structure_level=None):
+                   require_session, rollover_times, snapshot_time, structure_level=None, management=None):
     if account.currency != "USD" or instrument.instrument != "EUR_USD" or instrument.units_precision != 0:
         raise ValueError("Research bridge supports EUR/USD USD accounts only")
     if type(require_session) is not bool or calendar is None or risk_policy is None:
@@ -60,7 +60,12 @@ def replay_planned(quotes, *, decision_time, signal, atr, account, instrument,
         commission = dec(execution_policy.commission_usd_per_side,"commission")
         if slip < 0 or commission < 0:
             raise ValueError("Negative execution costs")
-        available = plan.risk_budget_home-2*commission
+        if management is not None:
+            if not isinstance(management, ManagementPolicy):
+                raise ValueError("Invalid management policy")
+            from dataclasses import replace
+            management = replace(management,rules=instrument,grade=plan.grade,risk_pct=plan.reserved_risk_pct)
+        available = plan.risk_budget_home-(3 if management and management.partial_close else 2)*commission
         per_unit = abs(plan.entry-plan.stop_loss)+2*slip
         units = min(abs(plan.units),available//per_unit)
         if units < instrument.minimum_trade_size or units <= 0:
@@ -68,7 +73,7 @@ def replay_planned(quotes, *, decision_time, signal, atr, account, instrument,
         result = replay(chain((q,),iterator),decision_time=decision,
             direction=plan.direction,units=units,stop=plan.stop_loss,target=plan.take_profit,
             risk_budget_usd=plan.risk_budget_home,policy=execution_policy,
-            entry_gate=lambda when: when == t,rollover_times=rollover_times)
+            entry_gate=lambda when: when == t,rollover_times=rollover_times,management=management)
         return dict(result,historical_news=news,modeled_plan_units=str(units),
                     risk_budget_usd=str(plan.risk_budget_home),session=sessions.active_session(t))
     return reject("NO_ENTRY_NO_QUOTE")
