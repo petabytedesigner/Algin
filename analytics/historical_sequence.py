@@ -13,7 +13,7 @@ def replay_sequence(candidates, quotes, *, starting_balance, instrument,
                     execution_policy, calendar, risk_policy, require_session,
                     rollover_times, loss_cooldown, management=None):
     """Candidates are (unique id, signal, ATR, structure level), already causal.
-    UTC day accounting books net trade losses on close; no broker liquidation model.
+    UTC day accounting uses last causal NAV before midnight and negative\n    realized balance changes (including costs); no broker liquidation model.
     Signals during an open position or pending entry are not queued.
     """
     if instrument.instrument != "EUR_USD" or not risk_policy.block_duplicate_instrument:
@@ -25,6 +25,7 @@ def replay_sequence(candidates, quotes, *, starting_balance, instrument,
     daily_loss = Decimal("0")
     day_start = ledger.balance
     day = None
+    day_start_source = "FLAT_BALANCE"
     cooldown = None
     blocked_until = None
     previous_signal = None
@@ -68,6 +69,7 @@ def replay_sequence(candidates, quotes, *, starting_balance, instrument,
         blocked_until = now
         if now.date() != day:
             day, day_start, daily_loss = now.date(), ledger.balance, Decimal("0")
+            day_start_source = "FLAT_BALANCE"
         account = AccountFunds("research","USD",ledger.balance,ledger.balance,
             ledger.balance,Decimal("0"),0,0,ident)
         losses = LossState(peak,ledger.consecutive_losses,True,
@@ -79,22 +81,31 @@ def replay_sequence(candidates, quotes, *, starting_balance, instrument,
             require_session=require_session,rollover_times=rollovers,snapshot_time=now,
             structure_level=structure,management=management,on_mark=marks.record)
         before = ledger.balance
+        previous_balance = before
+        previous_nav = before
+        for mark in marks.marks:
+            mark_day = mark["time"].date()
+            if mark_day != day:
+                day, day_start, daily_loss = mark_day, previous_nav, Decimal("0")
+                day_start_source = "LAST_CAUSAL_NAV"
+                if day_start <= 0:
+                    day_start_source = "INVALID_NAV"
+            daily_loss += max(Decimal("0"), previous_balance-mark["balance"])
+            previous_balance, previous_nav = mark["balance"], mark["nav"]
+        # Consume before applying account blocks, since the modeled exit still occurred.
         ledger.consume(ident,result)
         if marks.marks:
             blocked_until = marks.marks[-1]["time"]
             peak = max(peak,marks.marks[-1]["peak_nav"])
-            if any(m["margin_deficit"] for m in marks.marks):
+            if day_start_source == "INVALID_NAV" or any(m["margin_deficit"] for m in marks.marks):
                 ledger.blocked = True
         if result["status"] == "RESOLVED_MODELED_EXECUTION":
             net = ledger.balance-before
             close = ledger.last_close
-            if close.date() != day:
-                # Overnight day-start NAV is not available at exact midnight.
-                ledger.blocked = True
-            daily_loss += max(Decimal("0"),-net)
             if net < 0:
                 cooldown = close + loss_cooldown
         results.append(dict(result,id=ident,balance_before=before,balance_after=ledger.balance,
-            peak_nav=peak,account_blocked=ledger.blocked))
+            peak_nav=peak,account_blocked=ledger.blocked, day_start_nav=day_start,
+            daily_realized_loss_home=daily_loss, day_start_source=day_start_source))
     return dict(results=results,balance=ledger.balance,blocked=ledger.blocked,
                 research_only=True,broker_verified=False)
