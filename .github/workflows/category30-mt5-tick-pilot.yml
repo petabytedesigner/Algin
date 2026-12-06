@@ -1,0 +1,74 @@
+name: Category 30 MT5 tick pilot
+on:
+  push:
+    branches: [research/category30-prebacktest-04-execution-2026-12-06]
+    paths: ['.github/workflows/category30-mt5-tick-pilot.yml','research/mt5_ticks/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a5c437bcfbdcfc0e46a9201163961ebbc74e9747
+          path: old-calendar
+          persist-credentials: false
+      - name: Install signed official MT5 and compile read-only pilot
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Join-Path $env:RUNNER_TEMP 'mt5setup.exe'
+          $install = Join-Path $env:RUNNER_TEMP 'algin-tick-pilot'
+          Invoke-WebRequest -Uri 'https://download.terminal.free/cdn/web/metaquotes.ltd/mt5/mt5setup.exe' -OutFile $installer -MaximumRedirection 3
+          function Verify-Signed($path) {
+            $s = Get-AuthenticodeSignature -FilePath $path
+            if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch 'MetaQuotes') { throw 'Invalid MT5 signature' }
+          }
+          Verify-Signed $installer
+          $p = Start-Process $installer -ArgumentList @('/auto', "/path:`"$install`"") -PassThru
+          if (!$p.WaitForExit(150000)) { Stop-Process -Id $p.Id -Force; throw 'Installer timeout' }
+          $editor = Join-Path $install 'metaeditor64.exe'
+          $terminal = Join-Path $install 'terminal64.exe'
+          for ($i=0; $i -lt 18 -and !(Test-Path $editor); $i++) { Start-Sleep 5 }
+          Verify-Signed $editor; Verify-Signed $terminal
+          $dir = Join-Path $install 'MQL5\Scripts'
+          New-Item $dir -ItemType Directory -Force | Out-Null
+          $script = Join-Path $dir 'AlginTickPilot.mq5'
+          Copy-Item research/mt5_ticks/AlginTickPilot.mq5 $script
+          $p = Start-Process $editor -ArgumentList @('/portable', "/compile:`"$script`"") -PassThru
+          if (!$p.WaitForExit(60000)) { Stop-Process -Id $p.Id -Force; throw 'Compile timeout' }
+          if (!(Test-Path (Join-Path $dir 'AlginTickPilot.ex5'))) { throw 'Compile failed' }
+      - name: Export one historical day from existing demo source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $install = Join-Path $env:RUNNER_TEMP 'algin-tick-pilot'
+          $cfg = Join-Path $env:RUNNER_TEMP 'tick-demo.ini'
+          $common = Join-Path $env:APPDATA 'MetaQuotes\Terminal\Common\Files'
+          $raw = Join-Path $common 'algin_tick_pilot.csv'
+          $marker = Join-Path $common 'algin_tick_pilot.complete'
+          $template = Get-Content 'old-calendar/research/mt5_calendar/demo_connection.ini' -Raw
+          if (!$template.Contains('AllowLiveTrading=0') -or !$template.Contains('AllowDllImport=0') -or !$template.Contains('Script=AlginCalendarPilot')) { throw 'Invalid read-only config' }
+          if ((Test-Path $raw) -or (Test-Path $marker)) { throw 'Stale output' }
+          $template.Replace('Script=AlginCalendarPilot','Script=AlginTickPilot') | Set-Content $cfg -Encoding ascii
+          $p = $null
+          try {
+            $p = Start-Process (Join-Path $install 'terminal64.exe') -ArgumentList @('/portable', "/config:`"$cfg`"") -PassThru
+            $deadline = [DateTime]::UtcNow.AddMinutes(5)
+            while ([DateTime]::UtcNow -lt $deadline -and !(Test-Path $marker)) { Start-Sleep 5 }
+            if (!(Test-Path $marker) -or !(Test-Path $raw)) { throw 'Tick pilot incomplete' }
+            $count = [int](Get-Content $marker -Raw)
+            $rows = @(Import-Csv $raw)
+            if ($count -le 0 -or $count -ne $rows.Count) { throw 'Tick count mismatch' }
+            Write-Host "Raw tick count: $count; clock not independently validated"
+            Get-FileHash $raw -Algorithm SHA256
+          } finally {
+            if ($p -and !$p.HasExited) { Stop-Process -Id $p.Id -Force }
+            Remove-Item $cfg -Force -ErrorAction SilentlyContinue
+          }
