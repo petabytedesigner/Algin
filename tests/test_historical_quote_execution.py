@@ -101,3 +101,24 @@ class NavMarksTests(unittest.TestCase):
         self.assertFalse(marks.marks[-1]["broker_verified"])
         with self.assertRaises(ValueError):
             marks.record(dict(time=t))
+
+class TickCsvTests(unittest.TestCase):
+    def test_strict_tick_stream(self):
+        from io import StringIO
+        from analytics.historical_tick_csv import read_ticks
+        header="time_utc,bid,ask\n"
+        row="2024-01-03T12:00:00.123Z,1.1,1.1001\n"
+        quotes=list(read_ticks(StringIO(header+row+row)))
+        self.assertEqual(len(quotes),1)
+        self.assertEqual(quotes[0].time.microsecond,123000)
+        for bad in [
+            "2024-01-03T12:00:00,1.1,1.1001\n",
+            "2024-01-03T12:00:00+02:00,1.1,1.1001\n",
+            "2024-01-03T12:00:00.123Z,1.1,1.1002\n",
+            "2024-01-03T11:00:00Z,1.1,1.1001\n",
+            "2024-01-03T12:00:01Z,1.2,1.1\n",
+        ]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                list(read_ticks(StringIO(header+row+bad)))
+        with self.assertRaises(ValueError):
+            list(read_ticks(StringIO("time,open,high,low,close\n")))
