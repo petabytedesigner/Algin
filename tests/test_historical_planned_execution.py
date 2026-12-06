@@ -33,3 +33,24 @@ class PlannedExecutionTests(unittest.TestCase):
         self.assertEqual(self.run_case(snapshot_time=datetime(2024,1,3,12,tzinfo=timezone.utc))["status"],"NO_ENTRY_SNAPSHOT_TIME_MISMATCH")
     def test_loss_lock(self):
         self.assertEqual(self.run_case(losses=LossState(D("10000"),3,True,day_start_nav=D("10000"),daily_realized_loss_home=D("0")))["status"],"NO_ENTRY_RISK_POLICY")
+
+class SequenceTests(unittest.TestCase):
+    def test_competing_signals_and_balance(self):
+        from analytics.historical_sequence import replay_sequence
+        t=datetime(2024,1,3,12,tzinfo=timezone.utc)
+        def signal(seconds):
+            return SimpleNamespace(timestamp=t+timedelta(seconds=seconds),instrument="EUR_USD",direction="LONG",grade="A",score=90)
+        rules=InstrumentRules("EUR_USD","CURRENCY",-4,5,0,D("1"),D("1000000"),D("0"),D(".05"))
+        p=ExecutionPolicy(D("2.5"),D("1"),timedelta(seconds=1),timedelta(seconds=10),D("1"),D("0"))
+        q=[Quote(t+timedelta(seconds=n),D(b),D(a)) for n,b,a in [(1,"1.1000","1.1001"),(2,"1.1050","1.1051"),(4,"1.1000","1.1001"),(5,"1.1050","1.1051")]]
+        result=replay_sequence([(str(n),signal(n),D(".001"),None) for n in (0,1,3)],q,
+            starting_balance=D("10000"),instrument=rules,execution_policy=p,
+            calendar=SimpleNamespace(evaluate_entry=lambda *a,**k:{"hypothetical_entry_allowed":True}),
+            risk_policy=RiskPolicy(),require_session=True,rollover_times=(),loss_cooldown=timedelta(minutes=10))
+        a,b,c=result["results"]
+        self.assertEqual(a["status"],"RESOLVED_MODELED_EXECUTION")
+        self.assertEqual(b["status"],"NO_ENTRY_POSITION_OR_PENDING")
+        self.assertEqual(c["status"],"RESOLVED_MODELED_EXECUTION")
+        self.assertEqual(c["balance_before"],a["balance_after"])
+        self.assertGreater(result["balance"],D("10000"))
+        self.assertFalse(result["broker_verified"])
