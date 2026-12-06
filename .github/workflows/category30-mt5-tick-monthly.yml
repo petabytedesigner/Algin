@@ -1,0 +1,94 @@
+name: Category 30 MT5 monthly tick collection
+on:
+  push:
+    branches: [research/category30-prebacktest-04-execution-2026-12-06]
+    paths: ['.github/workflows/category30-mt5-tick-monthly.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  monthly:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        month: ['2023-01', '2023-02', '2023-03', '2023-04', '2023-05', '2023-06', '2023-07', '2023-08', '2023-09', '2023-10', '2023-11', '2023-12', '2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12', '2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06', '2025-07', '2025-08', '2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10']
+    env:
+      EXPORT_MONTH: ${{ matrix.month }}
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a5c437bcfbdcfc0e46a9201163961ebbc74e9747
+          path: old-calendar
+          persist-credentials: false
+      - name: Install signed official MT5 and compile read-only pilot
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Join-Path $env:RUNNER_TEMP 'mt5setup.exe'
+          $install = Join-Path $env:RUNNER_TEMP 'algin-tick-pilot'
+          Invoke-WebRequest -Uri 'https://download.terminal.free/cdn/web/metaquotes.ltd/mt5/mt5setup.exe' -OutFile $installer -MaximumRedirection 3
+          function Verify-Signed($path) {
+            $s = Get-AuthenticodeSignature -FilePath $path
+            if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch 'MetaQuotes') { throw 'Invalid MT5 signature' }
+          }
+          Verify-Signed $installer
+          $p = Start-Process $installer -ArgumentList @('/auto', "/path:`"$install`"") -PassThru
+          if (!$p.WaitForExit(150000)) { Stop-Process -Id $p.Id -Force; throw 'Installer timeout' }
+          $editor = Join-Path $install 'metaeditor64.exe'
+          $terminal = Join-Path $install 'terminal64.exe'
+          for ($i=0; $i -lt 18 -and !(Test-Path $editor); $i++) { Start-Sleep 5 }
+          Verify-Signed $editor; Verify-Signed $terminal
+          $dir = Join-Path $install 'MQL5\Scripts'
+          New-Item $dir -ItemType Directory -Force | Out-Null
+          $script = Join-Path $dir 'AlginTickMonth.mq5'
+          $start = [DateTime]::ParseExact($env:EXPORT_MONTH + '-01','yyyy-MM-dd',[Globalization.CultureInfo]::InvariantCulture)
+          $end = $start.AddMonths(1)
+          $template = Get-Content research/mt5_ticks/AlginTickMonth.mq5 -Raw
+          $template.Replace("D'2023.01.01 00:00:00'","D'$($start.ToString('yyyy.MM.dd')) 00:00:00'").Replace("D'2023.02.01 00:00:00'","D'$($end.ToString('yyyy.MM.dd')) 00:00:00'") | Set-Content $script -Encoding ascii
+          $p = Start-Process $editor -ArgumentList @('/portable', "/compile:`"$script`"") -PassThru
+          if (!$p.WaitForExit(60000)) { Stop-Process -Id $p.Id -Force; throw 'Compile timeout' }
+          if (!(Test-Path (Join-Path $dir 'AlginTickMonth.ex5'))) { throw 'Compile failed' }
+      - name: Export one month from existing demo source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $install = Join-Path $env:RUNNER_TEMP 'algin-tick-pilot'
+          $cfg = Join-Path $env:RUNNER_TEMP 'tick-demo.ini'
+          $common = Join-Path $env:APPDATA 'MetaQuotes\Terminal\Common\Files'
+          $raw = Join-Path $common 'algin_tick_month.csv'
+          $marker = Join-Path $common 'algin_tick_month.complete'
+          $days = Join-Path $common 'algin_tick_days.csv'
+          $template = Get-Content 'old-calendar/research/mt5_calendar/demo_connection.ini' -Raw
+          if (!$template.Contains('AllowLiveTrading=0') -or !$template.Contains('AllowDllImport=0') -or !$template.Contains('Script=AlginCalendarPilot')) { throw 'Invalid read-only config' }
+          if ((Test-Path $raw) -or (Test-Path $marker) -or (Test-Path $days)) { throw 'Stale output' }
+          $template.Replace('Script=AlginCalendarPilot','Script=AlginTickMonth') | Set-Content $cfg -Encoding ascii
+          $p = $null
+          try {
+            $p = Start-Process (Join-Path $install 'terminal64.exe') -ArgumentList @('/portable', "/config:`"$cfg`"") -PassThru
+            $deadline = [DateTime]::UtcNow.AddMinutes(35)
+            while ([DateTime]::UtcNow -lt $deadline -and !(Test-Path $marker)) { Start-Sleep 5 }
+            if (!(Test-Path $marker) -or !(Test-Path $raw)) { throw 'Tick pilot incomplete' }
+            if (!(Test-Path $days)) { throw 'Missing daily evidence' }
+            New-Item -ItemType Directory -Path tick-evidence -Force | Out-Null
+            Copy-Item $raw,$marker,$days -Destination tick-evidence
+          } finally {
+            if ($p -and !$p.HasExited) { Stop-Process -Id $p.Id -Force }
+            Remove-Item $cfg -Force -ErrorAction SilentlyContinue
+          }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Validate raw monthly data
+        run: python research/mt5_ticks/validate_month.py tick-evidence ${{ matrix.month }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mt5-raw-ticks-${{ matrix.month }}
+          path: tick-evidence/
+          retention-days: 90
+          if-no-files-found: error
