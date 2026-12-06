@@ -15,8 +15,8 @@ from analytics.conservative_backtest import dec
 
 def replay_planned(quotes, *, decision_time, signal, atr, account, instrument,
                    exposure, losses, execution_policy, calendar, risk_policy,
-                   require_session, rollover_times, structure_level=None):
-    if account.currency != "USD" or instrument.instrument != "EUR_USD":
+                   require_session, rollover_times, snapshot_time, structure_level=None):
+    if account.currency != "USD" or instrument.instrument != "EUR_USD" or instrument.units_precision != 0:
         raise ValueError("Research bridge supports EUR/USD USD accounts only")
     if type(require_session) is not bool or calendar is None or risk_policy is None:
         raise ValueError("Explicit session, calendar and risk policy required")
@@ -43,6 +43,8 @@ def replay_planned(quotes, *, decision_time, signal, atr, account, instrument,
             return reject("NO_ENTRY_STALE_QUOTE")
         if not sessions.market_week_open(t) or (require_session and not sessions.can_trade(t)):
             return reject("NO_ENTRY_SESSION")
+        if utc(snapshot_time) != t:
+            return reject("NO_ENTRY_SNAPSHOT_TIME_MISMATCH")
         news = calendar.evaluate_entry(t,instrument="EUR_USD")
         if news["hypothetical_entry_allowed"] is not True:
             return reject("NO_ENTRY_NEWS", historical_news=news)
