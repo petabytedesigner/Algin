@@ -1,0 +1,170 @@
+name: ALGIN v2 B4 targeted source probe
+on:
+  push:
+    branches: [research/category30-prebacktest-04-execution-2026-12-06]
+    paths: ['.github/workflows/algin-v2-b4-source-probe.yml']
+permissions:
+  contents: read
+jobs:
+  monthly:
+    runs-on: windows-2025
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a5c437bcfbdcfc0e46a9201163961ebbc74e9747
+          path: old-calendar
+          persist-credentials: false
+      - name: Install signed official MT5 and compile read-only pilot
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Join-Path $env:RUNNER_TEMP 'mt5setup.exe'
+          $install = Join-Path $env:RUNNER_TEMP 'algin-tick-pilot'
+          Invoke-WebRequest -Uri 'https://download.terminal.free/cdn/web/metaquotes.ltd/mt5/mt5setup.exe' -OutFile $installer -MaximumRedirection 3
+          function Verify-Signed($path) {
+            $s = Get-AuthenticodeSignature -FilePath $path
+            if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch 'MetaQuotes') { throw 'Invalid MT5 signature' }
+          }
+          Verify-Signed $installer
+          $p = Start-Process $installer -ArgumentList @('/auto', "/path:`"$install`"") -PassThru
+          if (!$p.WaitForExit(150000)) { Stop-Process -Id $p.Id -Force; throw 'Installer timeout' }
+          $editor = Join-Path $install 'metaeditor64.exe'
+          $terminal = Join-Path $install 'terminal64.exe'
+          for ($i=0; $i -lt 18 -and !(Test-Path $editor); $i++) { Start-Sleep 5 }
+          Verify-Signed $editor; Verify-Signed $terminal
+          $dir = Join-Path $install 'MQL5\Scripts'
+          New-Item $dir -ItemType Directory -Force | Out-Null
+          $script = Join-Path $dir 'AlginTickMonth.mq5'
+          @'
+          #property strict
+          void Probe(string id, ulong lo, ulong hi, int summary, int raw)
+          {
+             MqlTick info[], all[];
+             MqlRates rates[];
+             ResetLastError();
+             int ni=CopyTicksRange("EURUSD",info,COPY_TICKS_INFO,lo,hi-1);
+             int ei=GetLastError();
+             long zi=0, pi=0, invalid=0;
+             for(int i=0;i<ni;i++) {
+                if(info[i].time_msc<(long)lo || info[i].time_msc>=(long)hi) invalid++;
+                if(info[i].bid==info[i].ask && info[i].bid>0) zi++;
+                if(info[i].ask>info[i].bid && info[i].bid>0) pi++;
+                FileWrite(raw,id,info[i].time_msc,DoubleToString(info[i].bid,8),DoubleToString(info[i].ask,8),info[i].flags);
+             }
+             long fi=ni>0?info[0].time_msc:0, li=ni>0?info[ni-1].time_msc:0;
+             ArrayFree(info);
+             ResetLastError();
+             int na=CopyTicksRange("EURUSD",all,COPY_TICKS_ALL,lo,hi-1);
+             int ea=GetLastError();
+             long za=0, pa=0;
+             for(int i=0;i<na;i++){ if(all[i].bid==all[i].ask && all[i].bid>0) za++; if(all[i].ask>all[i].bid && all[i].bid>0) pa++; }
+             ArrayFree(all);
+             ResetLastError();
+             int nm=CopyRates("EURUSD",PERIOD_M1,(datetime)(lo/1000),(datetime)((hi-1)/1000),rates);
+             int em=GetLastError();
+             ArrayFree(rates);
+             FileWrite(summary,id,lo,hi,ni,ei,zi,pi,invalid,fi,li,na,ea,za,pa,nm,em);
+             FileFlush(summary);FileFlush(raw);
+          }
+          void OnStart()
+          {
+             for(int i=0;i<60 && !TerminalInfoInteger(TERMINAL_CONNECTED);i++) Sleep(1000);
+             if(AccountInfoInteger(ACCOUNT_TRADE_MODE)!=ACCOUNT_TRADE_MODE_DEMO || !TerminalInfoInteger(TERMINAL_CONNECTED)) return;
+             if(!SymbolSelect("EURUSD",true)) return;
+             int summary=FileOpen("algin_tick_month.csv",FILE_WRITE|FILE_CSV|FILE_ANSI|FILE_COMMON,',');
+             int raw=FileOpen("algin_tick_days.csv",FILE_WRITE|FILE_CSV|FILE_ANSI|FILE_COMMON,',');
+             if(summary==INVALID_HANDLE || raw==INVALID_HANDLE) return;
+             FileWrite(summary,"id","lo","hi_exclusive","info_count","info_error","info_zero","info_positive","info_out_of_range","info_first","info_last","all_count","all_error","all_zero","all_positive","m1_count","m1_error");
+             FileWrite(raw,"id","time_msc_raw","bid","ask","flags");
+             Probe("G01", 1678662000000, 1678665600000, summary, raw);
+             Probe("G02", 1679266800000, 1679270400000, summary, raw);
+             Probe("G03", 1689373800000, 1689379200000, summary, raw);
+             Probe("G04", 1693502100000, 1693503000000, summary, raw);
+             Probe("G05", 1698620400000, 1698624000000, summary, raw);
+             Probe("G06", 1710111600000, 1710115200000, summary, raw);
+             Probe("G07", 1710716400000, 1710720000000, summary, raw);
+             Probe("G08", 1710910800000, 1710911700000, summary, raw);
+             Probe("G09", 1711321200000, 1711324800000, summary, raw);
+             Probe("G10", 1730070000000, 1730073600000, summary, raw);
+             Probe("G11", 1736229600000, 1736233200000, summary, raw);
+             Probe("G12", 1736247600000, 1736250300000, summary, raw);
+             Probe("G13", 1741561200000, 1741564800000, summary, raw);
+             Probe("G14", 1742166000000, 1742169600000, summary, raw);
+             Probe("G15", 1742770800000, 1742774400000, summary, raw);
+             Probe("G16", 1748304000000, 1748339100000, summary, raw);
+             Probe("G17", 1748385900000, 1748386800000, summary, raw);
+             Probe("G18", 1751512500000, 1751537700000, summary, raw);
+             Probe("G19", 1751602500000, 1751624100000, summary, raw);
+             Probe("G20", 1751639400000, 1751640300000, summary, raw);
+             Probe("G21", 1758558600000, 1758559500000, summary, raw);
+             Probe("G22", 1761519600000, 1761523200000, summary, raw);
+             Probe("G23", 1766019600000, 1766020500000, summary, raw);
+             Probe("G24", 1766106000000, 1766106900000, summary, raw);
+             Probe("G25", 1772161200000, 1772162100000, summary, raw);
+             Probe("G26", 1773010800000, 1773014400000, summary, raw);
+             Probe("G27", 1773615600000, 1773619200000, summary, raw);
+             Probe("G28", 1774220400000, 1774224000000, summary, raw);
+             Probe("G29", 1792969200000, 1792972800000, summary, raw);
+             Probe("E30", 1672531200000, 1672642800000, summary, raw);
+             Probe("E31", 1793412000000, 1793491200000, summary, raw);
+             Probe("S01", 1675251000000, 1675251900000, summary, raw);
+             Probe("S02", 1682925300000, 1682926200000, summary, raw);
+             Probe("S03", 1783346400000, 1783347300000, summary, raw);
+             Probe("S04", 1725278400000, 1725279300000, summary, raw);
+             FileClose(summary);FileClose(raw);
+             int marker=FileOpen("algin_tick_month.complete",FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_COMMON);
+             if(marker!=INVALID_HANDLE){FileWriteString(marker,"PROBE_COMPLETE");FileClose(marker);}
+          }
+          '@ | Set-Content $script -Encoding ascii
+          $p = Start-Process $editor -ArgumentList @('/portable', "/compile:`"$script`"") -PassThru
+          if (!$p.WaitForExit(60000)) { Stop-Process -Id $p.Id -Force; throw 'Compile timeout' }
+          if (!(Test-Path (Join-Path $dir 'AlginTickMonth.ex5'))) { throw 'Compile failed' }
+      - name: Probe fixed intervals on existing demo source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $install = Join-Path $env:RUNNER_TEMP 'algin-tick-pilot'
+          $cfg = Join-Path $env:RUNNER_TEMP 'tick-demo.ini'
+          $common = Join-Path $env:APPDATA 'MetaQuotes\Terminal\Common\Files'
+          $raw = Join-Path $common 'algin_tick_month.csv'
+          $marker = Join-Path $common 'algin_tick_month.complete'
+          $days = Join-Path $common 'algin_tick_days.csv'
+          $template = Get-Content 'old-calendar/research/mt5_calendar/demo_connection.ini' -Raw
+          if (!$template.Contains('AllowLiveTrading=0') -or !$template.Contains('AllowDllImport=0') -or !$template.Contains('Script=AlginCalendarPilot')) { throw 'Invalid read-only config' }
+          if ((Test-Path $raw) -or (Test-Path $marker) -or (Test-Path $days)) { throw 'Stale output' }
+          $template.Replace('Script=AlginCalendarPilot','Script=AlginTickMonth') | Set-Content $cfg -Encoding ascii
+          $p = $null
+          try {
+            $p = Start-Process (Join-Path $install 'terminal64.exe') -ArgumentList @('/portable', "/config:`"$cfg`"") -PassThru
+            $deadline = [DateTime]::UtcNow.AddMinutes(60)
+            while ([DateTime]::UtcNow -lt $deadline -and !(Test-Path $marker)) { Start-Sleep 5 }
+            if (!(Test-Path $marker) -or !(Test-Path $raw)) { throw 'Tick pilot incomplete' }
+            if (!(Test-Path $days)) { throw 'Missing daily evidence' }
+            New-Item -ItemType Directory -Path tick-evidence -Force | Out-Null
+            Copy-Item $raw,$marker,$days -Destination tick-evidence
+          } finally {
+            New-Item -ItemType Directory -Path diagnostic-evidence -Force | Out-Null
+            $e = [ordered]@{probe='B4 fixed intervals'; raw_exists=(Test-Path $raw); marker_exists=(Test-Path $marker); days_exists=(Test-Path $days)}
+            if (Test-Path $raw) { $e.raw_bytes=(Get-Item $raw).Length }
+            if (Test-Path $days) { $e.days_bytes=(Get-Item $days).Length }
+            $e | ConvertTo-Json | Set-Content diagnostic-evidence/status.json -Encoding utf8
+            if ($p -and !$p.HasExited) { Stop-Process -Id $p.Id -Force }
+            Remove-Item $cfg -Force -ErrorAction SilentlyContinue
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mt5-b4-source-probe
+          path: tick-evidence/
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mt5-b4-source-probe-diagnostic
+          path: diagnostic-evidence/
+          retention-days: 90
+          if-no-files-found: warn
