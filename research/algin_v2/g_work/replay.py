@@ -91,12 +91,12 @@ class Replay:
         self.record(t, p['candidate']['setup_id'], reason)
         self.pending = None
 
-    def halt(self, t, reason, already_halted=False):
+    def halt(self, t, reason, already_halted=False, **evidence):
         if self.halted:
             return
         if not already_halted:
             self.ledger.event('HALT', t, reason=reason)
-        self.halted = dict(time=stamp(t), reason=reason)
+        self.halted = dict(time=stamp(t), reason=reason, **evidence)
         if self.position:
             self.record(t, self.position['candidate']['setup_id'], 'UNRESOLVED_POSITION', reason=reason)
         if self.pending:
@@ -233,7 +233,7 @@ class Replay:
         bid, ask = D(b), D(a)
         if not 0 < bid < ask:
             if self.position:
-                self.halt(t, 'UNUSABLE_QUOTE')
+                self.halt(t, 'UNUSABLE_QUOTE', source_quote=dict(time=stamp(t), ordinal=ordinal, bid=b, ask=a, raw_flags=flags))
             else:
                 self.reject(t, 'NO_ENTRY_UNUSABLE_QUOTE')
             return

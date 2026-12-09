@@ -1,6 +1,7 @@
 """Causal, bounded DH scanner with the reviewed D.4 confirmation gates."""
 from dataclasses import asdict
 from fractions import Fraction
+import json
 from research.algin_v2.dh_work import model as dh
 from strategy.ema_engine import EMAEngine
 from strategy.atr_engine import ATREngine
@@ -101,7 +102,7 @@ class Scanner:
                 trace(dict(kind='SUPERSEDED', setup_id=old.setup_id, by=new.setup_id))
             self.journal.add('G', new)
             self.active[direction] = new
-            trace(dict(kind='BREAKOUT', setup_id=new.setup_id, time=new.breakout_time))
+            trace(dict(kind='BREAKOUT', setup_id=new.setup_id, time=new.breakout_time, snapshot=asdict(new)))
         for direction, setup in list(self.active.items()):
             if setup is new:
                 continue
@@ -113,12 +114,21 @@ class Scanner:
                 continue
             del self.active[direction]
             candidate = self.journal.candidate('G', setup.setup_id)
+            event = self.journal.db.execute('SELECT payload FROM events WHERE scope=? AND id=? AND t=?',
+                                            ('G', setup.setup_id, t)).fetchone()
+            if event is None:
+                raise ValueError('missing terminal journal evidence')
+            evidence = json.loads(event[0])
             trace(dict(kind=status, setup_id=setup.setup_id, time=b['time'],
-                       gate=gate and gate['status'], candidate=bool(candidate)))
+                       gate=gate and gate['status'], candidate=bool(candidate),
+                       reason=evidence['reason'], denial=evidence.get('denial'), dh_event=evidence))
+            if candidate:
+                trace(dict(kind='QUALIFIED', setup_id=setup.setup_id, time=b['time'],
+                           grade=candidate['grade'], score=candidate['score']))
             if candidate:
                 candidates.append(candidate)
         winner = dh.arbitrate(candidates)
         for candidate in candidates:
             if candidate is not winner:
-                trace(dict(kind='ARBITRATION_REJECTED', setup_id=candidate['setup_id'], time=b['time']))
+                trace(dict(kind='ARBITRATION_REJECTED', setup_id=candidate['setup_id'], time=b['time'], candidate=candidate))
         return winner

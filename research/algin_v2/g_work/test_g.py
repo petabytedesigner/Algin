@@ -1,6 +1,8 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
+from fractions import Fraction
 from dataclasses import asdict
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
@@ -85,6 +87,8 @@ class ReplayTests(unittest.TestCase):
         self.fill()
         self.engine.quote(quote(T+2000,bid='1.1',ask='1.1'))
         self.assertEqual(self.engine.halted['reason'],'UNUSABLE_QUOTE')
+        self.assertEqual(self.engine.halted['source_quote'],dict(time=stamp(T+2000),ordinal=0,bid='1.1',ask='1.1',raw_flags=6))
+        self.assertEqual(self.trace[-1]['source_quote'], self.engine.halted['source_quote'])
         self.assertEqual(self.ledger.state['closed'],[])
 
     def test_expired_before_later_quote(self):
@@ -187,6 +191,26 @@ class InputsAndCheckpointTests(unittest.TestCase):
             folder.rename(root/'2023-02')
             with self.assertRaises(ValueError):
                 run.restore(root,'identity',['2023-01','2023-02'],tail)
+
+    def test_scanner_terminal_denial_has_dh_journal_evidence(self):
+        scanner=Scanner('a'*64)
+        t=int((datetime(2023,1,4,12)-inputs.EPOCH).total_seconds()*1000)
+        trace=[]
+        def feed(i, *prices):
+            integers=[int(Fraction(p)*200000000) for p in prices]
+            return scanner.feed([t+i*900000,*integers,10,0,0,0,0],trace.append)
+        for i in range(50):
+            feed(i, *('1.0995','1.1000','1.0990','1.0995') if i==46
+                 else ('1.0994','1.0999','1.0989','1.0994'))
+        feed(50,'1.0994','1.1005','1.0994','1.1003')
+        self.assertEqual(trace[-1]['kind'],'BREAKOUT')
+        with patch('research.algin_v2.g_work.signals.confirmation_gate',return_value={'status':'TREND_OR_RESET'}):
+            self.assertIsNone(feed(51,'1.10025','1.10050','1.10008','1.10045'))
+        event=trace[-1]
+        self.assertEqual((event['kind'],event['reason'],event['denial']),
+                         ('CONSUMED','RETEST_VALID','TREND_OR_RESET'))
+        self.assertFalse(event['candidate'])
+        self.assertEqual(event['dh_event']['gate']['status'],'TREND_OR_RESET')
 
     def test_scanner_checkpoint_and_warmup(self):
         scanner=Scanner('a'*64)
