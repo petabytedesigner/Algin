@@ -21,6 +21,20 @@ def hashof(x):return hashlib.sha256(json.dumps(ser(x),sort_keys=True,separators=
 @dataclass(frozen=True)
 class Policy:
  latency_ms:int=1000; max_quote_gap_seconds:int=20; spread_cap_pips:str='2.5'; entry_slip_pips:str='1'; exit_slip_pips:str='1'; commission_per_side:str='1'; rollover_debit:str='1'; variable_cost_per_unit_side:str='0'; max_rollovers:int=2; margin_rate:str='.02'; price_step:str='.00001'
+def modeled_entry(bid, ask, direction, policy):
+ long=direction=='LONG'
+ return (ask+d(policy.entry_slip_pips)*PIP if long else bid-d(policy.entry_slip_pips)*PIP).quantize(d(policy.price_step),rounding=ROUND_CEILING if long else ROUND_FLOOR)
+
+def modeled_exit(bid, ask, direction, stop, target, policy):
+ long=direction=='LONG';ex=bid if long else ask
+ sl=ex<=stop if long else ex>=stop;tp=ex>=target if long else ex<=target
+ if not (sl or tp):return None
+ price=(ex+(-1 if long else 1)*d(policy.exit_slip_pips)*PIP).quantize(d(policy.price_step),rounding=ROUND_FLOOR if long else ROUND_CEILING) if sl else target
+ return ('SL' if sl else 'TP',price)
+
+def modeled_fee(units, policy):
+ return d(policy.commission_per_side)+d(policy.variable_cost_per_unit_side)*units
+
 def replay(candidates,quotes,rollovers=(),gaps=(),*,policy=Policy(),initial_balance='10000'):
  """Chronology over independent streams; ordinal preserves tie ordering.
  Inputs explicitly synthetic or research. Model assumes a single position,
@@ -123,14 +137,14 @@ def _replay(candidates,quotes,rollovers,gaps,p,balance):
      stop_unknown(t,'MARGIN_DEFICIT',mark=mark);continue
     last_good=ser(mark)
     long=pos['direction']=='LONG';ex=bid if long else ask
-    sl=ex<=pos['stop'] if long else ex>=pos['stop'];tp=ex>=pos['target'] if long else ex<=pos['target']
-    if sl or tp:
+    exit_result=modeled_exit(bid,ask,pos['direction'],pos['stop'],pos['target'],p)
+    if exit_result is not None:
      # SL uses next executable quote, not the SL price. TP at limit (no positive price improvement).
-     price=(ex+(-1 if long else 1)*xsc*PIP).quantize(step,rounding=ROUND_FLOOR if long else ROUND_CEILING) if sl else pos['target']
+     exit_kind,price=exit_result
      if price<=0:stop_unknown(t,'INVALID_EXIT',ordinal=ordinal);continue
-     exit_fee=fee+var*pos['units'];gross=(price-pos['entry'])*pos['units']*(1 if long else -1);balance+=gross-exit_fee
+     exit_fee=modeled_fee(pos['units'],p);gross=(price-pos['entry'])*pos['units']*(1 if long else -1);balance+=gross-exit_fee
      net=gross-pos['entry_fee']-exit_fee-pos['financing'];ident=pos['id']
-     finish(t,ident,'RESOLVED_MODELED',exit='SL' if sl else 'TP',exit_price=price,entry_price=pos['entry'],gross=gross,net=net,financing=pos['financing'],fees=pos['entry_fee']+exit_fee,units=pos['units'],risk_budget=pos['budget'],ordinal=ordinal,balance=balance)
+     finish(t,ident,'RESOLVED_MODELED',exit=exit_kind,exit_price=price,entry_price=pos['entry'],gross=gross,net=net,financing=pos['financing'],fees=pos['entry_fee']+exit_fee,units=pos['units'],risk_budget=pos['budget'],ordinal=ordinal,balance=balance)
      pos=None;last_good=ser(snapshot(t,bid,ask,ordinal))
     continue # no reuse of an exit quote for a new position
    last_good=ser(snapshot(t,bid,ask,ordinal))
@@ -139,12 +153,12 @@ def _replay(candidates,quotes,rollovers,gaps,p,balance):
    # Gate evidence must cover execution instant; no reuse of decision-only session/news/account receipt.
    if q.get('entry_gate')!='RESEARCH_CLEAR':finish(t,ident,'NO_ENTRY_GATE_AT_FILL',ordinal=ordinal);continue
    if (ask-bid)/PIP>cap:finish(t,ident,'NO_ENTRY_SPREAD',ordinal=ordinal);continue
-   entry=(ask+esc*PIP if long else bid-esc*PIP).quantize(step,rounding=ROUND_CEILING if long else ROUND_FLOOR)
+   entry=modeled_entry(bid,ask,c['direction'],p)
    if entry>c['bound'] if long else entry<c['bound']:finish(t,ident,'NO_ENTRY_PRICE_BOUND',ordinal=ordinal);continue
    if not (c['stop']<entry<c['target'] if long else c['target']<entry<c['stop']):finish(t,ident,'NO_ENTRY_PROTECTION',ordinal=ordinal);continue
    ex=bid if long else ask
    if ex<=c['stop'] if long else ex>=c['stop']:finish(t,ident,'NO_ENTRY_STOP_ALREADY_CROSSED',ordinal=ordinal);continue
-   entry_fee=fee+var*c['units'];nominal=(abs(entry-c['stop'])+xsc*PIP)*c['units']+2*entry_fee+p.max_rollovers*fin
+   entry_fee=modeled_fee(c['units'],p);nominal=(abs(entry-c['stop'])+xsc*PIP)*c['units']+2*entry_fee+p.max_rollovers*fin
    if nominal>c['budget']:finish(t,ident,'NO_ENTRY_RISK_BUDGET',ordinal=ordinal);continue
    # Conservative initial NAV/margin check; E's actual risk and margin reservation must be provided by the adapter.
    unreal=(ex-entry)*c['units']*(1 if long else -1);margin=c['units']*mr*ask
