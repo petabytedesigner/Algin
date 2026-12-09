@@ -1,0 +1,300 @@
+{
+  "E_request": {
+    "mode": "SYNTHETIC_RESEARCH",
+    "instrument": "EUR_USD",
+    "profile": "RESEARCH_OFF",
+    "now": "2026-12-08T10:00:00+00:00",
+    "signal": {
+      "complete": true,
+      "data_verified": true,
+      "clock": "SYNTHETIC_UTC",
+      "setup_id": "algin-setup-1111111111111111111111111111111111111111",
+      "direction": "LONG",
+      "grade": "B",
+      "score": "74",
+      "confirmation_start": "2026-12-08T09:45:00+00:00",
+      "confirmation_close": "2026-12-08T10:00:00+00:00",
+      "decision_time": "2026-12-08T10:00:00+00:00",
+      "atr_confirmation": "1/1000",
+      "zone_low": "1.0998",
+      "zone_high": "1.1002"
+    },
+    "news": {},
+    "quote": {
+      "time": "2026-12-08T10:00:00+00:00",
+      "bid": "1.1004",
+      "ask": "1.1005",
+      "tradeable": true,
+      "loss_conversion": "1",
+      "margin_conversion": "1.1005"
+    },
+    "account": {
+      "account_id": "SYNTHETIC",
+      "time": "2026-12-08T10:00:00+00:00",
+      "read_started_at": "2026-12-08T09:59:58+00:00",
+      "verified": true,
+      "unresolved_accounted": true,
+      "generation_consistent": true,
+      "transaction_id": "20",
+      "reconciled_cursor": "20",
+      "currency": "USD",
+      "balance": "10000",
+      "nav": "9900",
+      "margin_available": "9000",
+      "margin_used": "0",
+      "open_count": 0,
+      "pending_count": 0,
+      "peak_nav": "10000",
+      "day_start_nav": "10000",
+      "daily_loss_home": "0",
+      "loss_streak": 0
+    },
+    "reservations": [],
+    "rules": {
+      "instrument": "EUR_USD",
+      "kind": "CURRENCY",
+      "pip_location": -4,
+      "display_precision": 5,
+      "units_precision": 0,
+      "minimum_trade_size": "1",
+      "maximum_order_units": "1000000",
+      "maximum_position_size": "0",
+      "margin_rate": ".02"
+    },
+    "costs": {
+      "verified_for_scenario": true,
+      "includes_financing_and_partial_costs": true,
+      "entry_bound_pips": "2",
+      "exit_slippage_pips": "1",
+      "fixed_cost_home": "3",
+      "variable_cost_per_unit_home": ".00002",
+      "loss_conversion_upper": "1",
+      "margin_conversion_upper": "1.101"
+    }
+  },
+  "E_result": {
+    "policy_sha": "0aa19278518f0a44ecfaf222a4bbe2facb3ee2c7973c7d611e31938a8245fcae",
+    "request_sha": "df5db0bf57f198e278d27f321c7ac1a4c8876212079684ba13f40595ea8a81d4",
+    "request": {
+      "account": {
+        "account_id": "SYNTHETIC",
+        "balance": "10000",
+        "currency": "USD",
+        "daily_loss_home": "0",
+        "day_start_nav": "10000",
+        "generation_consistent": true,
+        "loss_streak": 0,
+        "margin_available": "9000",
+        "margin_used": "0",
+        "nav": "9900",
+        "open_count": 0,
+        "peak_nav": "10000",
+        "pending_count": 0,
+        "read_started_at": "2026-12-08T09:59:58+00:00",
+        "reconciled_cursor": "20",
+        "time": "2026-12-08T10:00:00+00:00",
+        "transaction_id": "20",
+        "unresolved_accounted": true,
+        "verified": true
+      },
+      "costs": {
+        "entry_bound_pips": "2",
+        "exit_slippage_pips": "1",
+        "fixed_cost_home": "3",
+        "includes_financing_and_partial_costs": true,
+        "loss_conversion_upper": "1",
+        "margin_conversion_upper": "1.101",
+        "variable_cost_per_unit_home": ".00002",
+        "verified_for_scenario": true
+      },
+      "instrument": "EUR_USD",
+      "mode": "SYNTHETIC_RESEARCH",
+      "news": {},
+      "now": "2026-12-08T10:00:00+00:00",
+      "profile": "RESEARCH_OFF",
+      "quote": {
+        "ask": "1.1005",
+        "bid": "1.1004",
+        "loss_conversion": "1",
+        "margin_conversion": "1.1005",
+        "time": "2026-12-08T10:00:00+00:00",
+        "tradeable": true
+      },
+      "reservations": [],
+      "rules": {
+        "display_precision": 5,
+        "instrument": "EUR_USD",
+        "kind": "CURRENCY",
+        "margin_rate": ".02",
+        "maximum_order_units": "1000000",
+        "maximum_position_size": "0",
+        "minimum_trade_size": "1",
+        "pip_location": -4,
+        "units_precision": 0
+      },
+      "signal": {
+        "atr_confirmation": "1/1000",
+        "clock": "SYNTHETIC_UTC",
+        "complete": true,
+        "confirmation_close": "2026-12-08T10:00:00+00:00",
+        "confirmation_start": "2026-12-08T09:45:00+00:00",
+        "data_verified": true,
+        "decision_time": "2026-12-08T10:00:00+00:00",
+        "direction": "LONG",
+        "grade": "B",
+        "score": "74",
+        "setup_id": "algin-setup-1111111111111111111111111111111111111111",
+        "zone_high": "1.1002",
+        "zone_low": "1.0998"
+      }
+    },
+    "entry_allowed": false,
+    "research_only": true,
+    "status": "PREVIEW",
+    "first_reason": "NONE",
+    "news_status": "NEWS_OFF",
+    "session": "London",
+    "plan": {
+      "setup_id": "algin-setup-1111111111111111111111111111111111111111",
+      "currency": "USD",
+      "capital": "9900",
+      "risk_grade_pct": "0.5",
+      "reserved_risk_home": "49.5",
+      "modeled_loss_home": "49.49918",
+      "unit_risk_home": "0.00182",
+      "estimated_margin_home": "562.58898",
+      "margin_cap_home": "4500.0",
+      "units": "25549",
+      "observed_entry": "1.1005",
+      "worst_entry": "1.10070",
+      "stop": "1.09900",
+      "worst_stop_fill": "1.09890",
+      "target_gross": "1.10580",
+      "structural_boundary": "1.0998",
+      "atr_confirmation": "0.001",
+      "fixed_cost_home": "3",
+      "reservation_basis": [],
+      "stop_basis": "ATR+STRUCTURE"
+    }
+  },
+  "EE_inputs": [
+    {
+      "id": "algin-setup-1111111111111111111111111111111111111111",
+      "decision": "2026-12-08T10:00:00+00:00",
+      "expires": "2026-12-08T10:30:00+00:00",
+      "direction": "LONG",
+      "units": "25549",
+      "stop": "1.09900",
+      "target": "1.10580",
+      "bound": "1.10070",
+      "budget": "49.5",
+      "gate": "RESEARCH_PREVIEW"
+    },
+    [
+      {
+        "time": "2026-12-08T10:00:01+00:00",
+        "ordinal": 0,
+        "bid": "1.1004",
+        "ask": "1.1005",
+        "quality": "RESEARCH_VALID",
+        "entry_gate": "RESEARCH_CLEAR"
+      },
+      {
+        "time": "2026-12-08T10:00:02+00:00",
+        "ordinal": 0,
+        "bid": "1.10580",
+        "ask": "1.10590",
+        "quality": "RESEARCH_VALID",
+        "entry_gate": "RESEARCH_CLEAR"
+      }
+    ]
+  ],
+  "EE_result": {
+    "broker_verified": false,
+    "entry_allowed": false,
+    "events": [
+      {
+        "decision": "2026-12-08T10:00:00+00:00",
+        "event": "WAIT_ENTRY",
+        "expires": "2026-12-08T10:30:00+00:00",
+        "id": "algin-setup-1111111111111111111111111111111111111111",
+        "ready_at": "2026-12-08T10:00:01+00:00",
+        "seq": 1,
+        "time": "2026-12-08T10:00:00+00:00"
+      },
+      {
+        "entry": "1.10070",
+        "event": "ENTRY_MODELED",
+        "id": "algin-setup-1111111111111111111111111111111111111111",
+        "nominal_risk": "49.49918",
+        "ordinal": 0,
+        "ready_at": "2026-12-08T10:00:01+00:00",
+        "seq": 2,
+        "time": "2026-12-08T10:00:01+00:00"
+      },
+      {
+        "balance": "10127.78892",
+        "entry_price": "1.10070",
+        "event": "RESOLVED_MODELED",
+        "exit": "TP",
+        "exit_price": "1.10580",
+        "fees": "2.51098",
+        "financing": "0",
+        "gross": "130.29990",
+        "id": "algin-setup-1111111111111111111111111111111111111111",
+        "net": "127.78892",
+        "ordinal": 0,
+        "risk_budget": "49.5",
+        "seq": 3,
+        "time": "2026-12-08T10:00:02+00:00",
+        "units": "25549"
+      }
+    ],
+    "excluded_events": [],
+    "halt": null,
+    "input_sha": "3a2cf5ea2462eae9ab36fe805865f4e5bd647b7e5b940aa7e04ac75666dbaeca",
+    "known_balance": "10127.78892",
+    "last_verified_mark": {
+      "ask": "1.10590",
+      "balance": "10127.78892",
+      "bid": "1.10580",
+      "margin": "0",
+      "nav": "10127.78892",
+      "ordinal": 0,
+      "position": null,
+      "time": "2026-12-08T10:00:02+00:00"
+    },
+    "policy": {
+      "commission_per_side": "1",
+      "entry_slip_pips": "2",
+      "exit_slip_pips": "1",
+      "latency_ms": 1000,
+      "margin_rate": ".02",
+      "max_quote_gap_seconds": 20,
+      "max_rollovers": 1,
+      "price_step": ".00001",
+      "rollover_debit": "1",
+      "spread_cap_pips": "2.5",
+      "variable_cost_per_unit_side": ".00001"
+    },
+    "remaining_events_excluded": 0,
+    "remaining_position": null,
+    "research_only": true,
+    "results": {
+      "algin-setup-1111111111111111111111111111111111111111": {
+        "balance": "10127.78892",
+        "entry_price": "1.10070",
+        "exit": "TP",
+        "exit_price": "1.10580",
+        "fees": "2.51098",
+        "financing": "0",
+        "gross": "130.29990",
+        "net": "127.78892",
+        "ordinal": 0,
+        "risk_budget": "49.5",
+        "status": "RESOLVED_MODELED",
+        "units": "25549"
+      }
+    }
+  }
+}

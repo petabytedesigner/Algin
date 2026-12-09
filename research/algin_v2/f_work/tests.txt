@@ -1,0 +1,50 @@
+test_01_observation (test_model.F.test_01_observation) ... ok
+test_02_decided_no_order (test_model.F.test_02_decided_no_order) ... ok
+test_03_reserved_restart (test_model.F.test_03_reserved_restart) ... ok
+test_04_atomic_rollback (test_model.F.test_04_atomic_rollback) ... ok
+test_05_hard_crash_before_commit (test_model.F.test_05_hard_crash_before_commit) ... ok
+test_06_hard_crash_after_commit (test_model.F.test_06_hard_crash_after_commit) ... ok
+test_07_timeout (test_model.F.test_07_timeout) ... ok
+test_08_block_double_reservation (test_model.F.test_08_block_double_reservation) ... ok
+test_09_wrong_identity (test_model.F.test_09_wrong_identity) ... ok
+test_10_missing_proof (test_model.F.test_10_missing_proof) ... ok
+test_11_proven_reject (test_model.F.test_11_proven_reject) ... ok
+test_12_proven_fill (test_model.F.test_12_proven_fill) ... ok
+test_13_mark (test_model.F.test_13_mark) ... ok
+test_14_partial (test_model.F.test_14_partial) ... ok
+test_15_final (test_model.F.test_15_final) ... ok
+test_16_financing (test_model.F.test_16_financing) ... ok
+test_17_idempotent (test_model.F.test_17_idempotent) ... ok
+test_18_duplicate_tx (test_model.F.test_18_duplicate_tx) ... ok
+test_19_conflict_event (test_model.F.test_19_conflict_event) ... ok
+test_20_overreduce (test_model.F.test_20_overreduce) ... ok
+test_21_gross_mismatch (test_model.F.test_21_gross_mismatch) ... ok
+test_22_negative_fee (test_model.F.test_22_negative_fee) ... ok
+test_23_day_open (test_model.F.test_23_day_open) ... ok
+test_24_day_unknown (test_model.F.test_24_day_unknown) ... ok
+test_25_day_stale (test_model.F.test_25_day_stale) ... ok
+test_26_day_missing (test_model.F.test_26_day_missing) ... ok
+test_27_boundary_not_backfilled (test_model.F.test_27_boundary_not_backfilled) ... ok
+test_28_same_timestamp_ordinals (test_model.F.test_28_same_timestamp_ordinals) ... ok
+test_29_duplicate_ordinal (test_model.F.test_29_duplicate_ordinal) ... ok
+test_30_halt_open (test_model.F.test_30_halt_open) ... ok
+test_31_halt_pending (test_model.F.test_31_halt_pending) ... ok
+test_32_funding (test_model.F.test_32_funding) ... ok
+test_33_time_regression (test_model.F.test_33_time_regression) ... ok
+test_34_tamper (test_model.F.test_34_tamper) ... ok
+test_35_transaction_rollback (test_model.F.test_35_transaction_rollback) ... ok
+test_36_loss_streak (test_model.F.test_36_loss_streak) ... ok
+test_37_no_future_quote (test_model.F.test_37_no_future_quote) ... ok
+test_38_missing_finance_amount (test_model.F.test_38_missing_finance_amount) ... ok
+test_39_unknown_original_id_only (test_model.F.test_39_unknown_original_id_only) ... ok
+test_40_reuse_candle (test_model.F.test_40_reuse_candle) ... ok
+test_41_deficit (test_model.F.test_41_deficit) ... ok
+test_42_partial_open_refused (test_model.F.test_42_partial_open_refused) ... ok
+test_43_short (test_model.F.test_43_short) ... ok
+test_44_posting_sum (test_model.F.test_44_posting_sum) ... ok
+test_45_bridge (test_model.F.test_45_bridge) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.155s
+
+OK

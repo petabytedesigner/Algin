@@ -1,0 +1,242 @@
+{
+  "events": [
+    {
+      "balance": "10000",
+      "id": "1",
+      "kind": "START",
+      "time": "2026-12-08T10:00:00+00:00"
+    },
+    {
+      "candle": "2026-12-08T10:00:00+00:00",
+      "id": "2",
+      "kind": "OBSERVE",
+      "time": "2026-12-08T10:00:00+00:00"
+    },
+    {
+      "attempt": "synthetic-attempt",
+      "candle": "2026-12-08T10:00:00+00:00",
+      "direction": "LONG",
+      "id": "3",
+      "intent": "algin-setup-1111111111111111111111111111111111111111",
+      "kind": "RESERVE",
+      "margin": "562.58898",
+      "request_hash": "f223ab889a3e39f7b338631b9640786ad1dc3d60e3793cd8c3980a30b18d06f8",
+      "risk": "49.5",
+      "time": "2026-12-08T10:00:00+00:00",
+      "units": "25549"
+    },
+    {
+      "attempt": "synthetic-attempt",
+      "id": "4",
+      "intent": "algin-setup-1111111111111111111111111111111111111111",
+      "kind": "IN_FLIGHT",
+      "request_hash": "f223ab889a3e39f7b338631b9640786ad1dc3d60e3793cd8c3980a30b18d06f8",
+      "time": "2026-12-08T10:00:01+00:00"
+    },
+    {
+      "attempt": "synthetic-attempt",
+      "evidence": "SYNTHETIC_TRANSACTION",
+      "fee": "1.25549",
+      "id": "5",
+      "intent": "algin-setup-1111111111111111111111111111111111111111",
+      "kind": "OPEN",
+      "margin_rate": ".02",
+      "price": "1.10070",
+      "request_hash": "f223ab889a3e39f7b338631b9640786ad1dc3d60e3793cd8c3980a30b18d06f8",
+      "time": "2026-12-08T10:00:01+00:00",
+      "trade": "synthetic-trade",
+      "tx": "tx5",
+      "units": "25549"
+    },
+    {
+      "ask": "1.1005",
+      "bid": "1.1004",
+      "id": "6",
+      "kind": "MARK",
+      "ordinal": 0,
+      "time": "2026-12-08T10:00:01+00:00"
+    },
+    {
+      "ask": "1.10590",
+      "bid": "1.10580",
+      "id": "7",
+      "kind": "MARK",
+      "ordinal": 0,
+      "time": "2026-12-08T10:00:02+00:00"
+    },
+    {
+      "attempt": "synthetic-attempt",
+      "evidence": "SYNTHETIC_TRANSACTION",
+      "fee": "1.25549",
+      "gross": "130.29990",
+      "id": "8",
+      "intent": "algin-setup-1111111111111111111111111111111111111111",
+      "kind": "REDUCE",
+      "price": "1.10580",
+      "request_hash": "f223ab889a3e39f7b338631b9640786ad1dc3d60e3793cd8c3980a30b18d06f8",
+      "time": "2026-12-08T10:00:02+00:00",
+      "trade": "synthetic-trade",
+      "tx": "tx8",
+      "units": "25549"
+    }
+  ],
+  "final": {
+    "attempts": {
+      "synthetic-attempt": {
+        "candle": "2026-12-08T10:00:00+00:00",
+        "direction": "LONG",
+        "intent": "algin-setup-1111111111111111111111111111111111111111",
+        "margin": "562.58898",
+        "request_hash": "f223ab889a3e39f7b338631b9640786ad1dc3d60e3793cd8c3980a30b18d06f8",
+        "risk": "49.5",
+        "status": "CLOSED",
+        "units": "25549"
+      }
+    },
+    "balance": "10127.78892",
+    "blocked": false,
+    "broker_verified": false,
+    "candles": {
+      "2026-12-08T10:00:00+00:00": {
+        "attempt": "synthetic-attempt",
+        "status": "DECIDED_FILLED"
+      }
+    },
+    "closed": [
+      {
+        "net": "127.78892",
+        "trade": "synthetic-trade",
+        "tx": "tx8"
+      }
+    ],
+    "daily_loss": "1.25549",
+    "day": "2026-12-08",
+    "day_source": "BASELINE_FLAT",
+    "day_start_nav": "10000",
+    "funding": "0",
+    "halt": null,
+    "loss_streak": 0,
+    "margin_used": "0",
+    "nav": "10127.78892",
+    "peak_nav": "10129.04441",
+    "postings": [
+      {
+        "balance": "9998.74451",
+        "delta": "-1.25549",
+        "event": "5",
+        "kind": "ENTRY_FEE",
+        "time": "2026-12-08T10:00:01+00:00",
+        "tx": "tx5"
+      },
+      {
+        "balance": "10127.78892",
+        "delta": "129.04441",
+        "event": "8",
+        "kind": "EXIT_NET",
+        "time": "2026-12-08T10:00:02+00:00",
+        "tx": "tx8"
+      }
+    ],
+    "research_only": true,
+    "reserved_margin": "0",
+    "reserved_risk": "0",
+    "time": "2026-12-08T10:00:02+00:00",
+    "trade": null,
+    "trade_net": "127.78892"
+  },
+  "input_sha": "66ae4892a296823c34e75ec8d67db5359d62c8062e4c4f1490efc009300b3a48",
+  "match": true,
+  "scope": "synthetic full-fill fixture only",
+  "source_balance": "10127.78892",
+  "source_net": "127.78892",
+  "trace": [
+    {
+      "balance": "10000",
+      "blocked": false,
+      "daily_loss": "0",
+      "margin_used": "0",
+      "nav": "10000",
+      "reserved_margin": "0",
+      "reserved_risk": "0",
+      "time": "2026-12-08T10:00:00+00:00",
+      "trade_net": "0"
+    },
+    {
+      "balance": "10000",
+      "blocked": false,
+      "daily_loss": "0",
+      "margin_used": "0",
+      "nav": "10000",
+      "reserved_margin": "0",
+      "reserved_risk": "0",
+      "time": "2026-12-08T10:00:00+00:00",
+      "trade_net": "0"
+    },
+    {
+      "balance": "10000",
+      "blocked": true,
+      "daily_loss": "0",
+      "margin_used": "0",
+      "nav": "10000",
+      "reserved_margin": "562.58898",
+      "reserved_risk": "49.5",
+      "time": "2026-12-08T10:00:00+00:00",
+      "trade_net": "0"
+    },
+    {
+      "balance": "10000",
+      "blocked": true,
+      "daily_loss": "0",
+      "margin_used": null,
+      "nav": null,
+      "reserved_margin": "562.58898",
+      "reserved_risk": "49.5",
+      "time": "2026-12-08T10:00:01+00:00",
+      "trade_net": "0"
+    },
+    {
+      "balance": "9998.74451",
+      "blocked": true,
+      "daily_loss": "1.25549",
+      "margin_used": null,
+      "nav": null,
+      "reserved_margin": "0",
+      "reserved_risk": "49.5",
+      "time": "2026-12-08T10:00:01+00:00",
+      "trade_net": "-1.25549"
+    },
+    {
+      "balance": "9998.74451",
+      "blocked": true,
+      "daily_loss": "1.25549",
+      "margin_used": "562.333490",
+      "nav": "9991.07981",
+      "reserved_margin": "0",
+      "reserved_risk": "49.5",
+      "time": "2026-12-08T10:00:01+00:00",
+      "trade_net": "-1.25549"
+    },
+    {
+      "balance": "9998.74451",
+      "blocked": true,
+      "daily_loss": "1.25549",
+      "margin_used": "565.0927820",
+      "nav": "10129.04441",
+      "reserved_margin": "0",
+      "reserved_risk": "49.5",
+      "time": "2026-12-08T10:00:02+00:00",
+      "trade_net": "-1.25549"
+    },
+    {
+      "balance": "10127.78892",
+      "blocked": false,
+      "daily_loss": "1.25549",
+      "margin_used": "0",
+      "nav": "10127.78892",
+      "reserved_margin": "0",
+      "reserved_risk": "0",
+      "time": "2026-12-08T10:00:02+00:00",
+      "trade_net": "127.78892"
+    }
+  ]
+}

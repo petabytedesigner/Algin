@@ -1,0 +1,40 @@
+test_bad_quote_flat (__main__.Test.test_bad_quote_flat) ... ok
+test_bad_quote_open (__main__.Test.test_bad_quote_open) ... ok
+test_causal_latency (__main__.Test.test_causal_latency) ... ok
+test_cost_once (__main__.Test.test_cost_once) ... ok
+test_deterministic (__main__.Test.test_deterministic) ... ok
+test_duplicate_ordinal (__main__.Test.test_duplicate_ordinal) ... ok
+test_end_no_quote (__main__.Test.test_end_no_quote) ... ok
+test_expired_keeps_late_quote (__main__.Test.test_expired_keeps_late_quote) ... ok
+test_expiry_equality (__main__.Test.test_expiry_equality) ... ok
+test_explicit_gap (__main__.Test.test_explicit_gap) ... ok
+test_finance_on_gap (__main__.Test.test_finance_on_gap) ... ok
+test_financing_horizon (__main__.Test.test_financing_horizon) ... ok
+test_gap_halt_and_tail (__main__.Test.test_gap_halt_and_tail) ... ok
+test_gap_limit_equality (__main__.Test.test_gap_limit_equality) ... ok
+test_gate_at_execution (__main__.Test.test_gate_at_execution) ... ok
+test_limit_no_improvement (__main__.Test.test_limit_no_improvement) ... ok
+test_malformed_price_open (__main__.Test.test_malformed_price_open) ... ok
+test_margin_halt_pre_exit (__main__.Test.test_margin_halt_pre_exit) ... ok
+test_no_pending_queue (__main__.Test.test_no_pending_queue) ... ok
+test_no_reentry_same_instant (__main__.Test.test_no_reentry_same_instant) ... ok
+test_ordinal_ties (__main__.Test.test_ordinal_ties) ... ok
+test_out_of_order_quotes (__main__.Test.test_out_of_order_quotes) ... ok
+test_pending_gap (__main__.Test.test_pending_gap) ... ok
+test_price_bound (__main__.Test.test_price_bound) ... ok
+test_risk_budget (__main__.Test.test_risk_budget) ... ok
+test_rollover_entry_time (__main__.Test.test_rollover_entry_time) ... ok
+test_rollover_order (__main__.Test.test_rollover_order) ... ok
+test_short_limit (__main__.Test.test_short_limit) ... ok
+test_short_margin_and_commission (__main__.Test.test_short_margin_and_commission) ... ok
+test_short_price_bound (__main__.Test.test_short_price_bound) ... ok
+test_short_stop_gap_fill (__main__.Test.test_short_stop_gap_fill) ... ok
+test_spread (__main__.Test.test_spread) ... ok
+test_stale_keeps_late_quote (__main__.Test.test_stale_keeps_late_quote) ... ok
+test_stop_gap_fill (__main__.Test.test_stop_gap_fill) ... ok
+test_unresolved_end (__main__.Test.test_unresolved_end) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.009s
+
+OK

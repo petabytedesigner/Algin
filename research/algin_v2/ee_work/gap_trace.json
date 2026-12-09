@@ -1,0 +1,126 @@
+{
+  "broker_verified": false,
+  "entry_allowed": false,
+  "events": [
+    {
+      "decision": "2024-01-03T12:00:00+00:00",
+      "event": "WAIT_ENTRY",
+      "expires": "2024-01-03T12:30:00+00:00",
+      "id": "A",
+      "ready_at": "2024-01-03T12:00:01+00:00",
+      "seq": 1,
+      "time": "2024-01-03T12:00:00+00:00"
+    },
+    {
+      "entry": "1.10020",
+      "event": "ENTRY_MODELED",
+      "id": "A",
+      "nominal_risk": "5.30000",
+      "ordinal": 0,
+      "ready_at": "2024-01-03T12:00:01+00:00",
+      "seq": 2,
+      "time": "2024-01-03T12:00:01+00:00"
+    },
+    {
+      "event": "UNRESOLVED_POSITION",
+      "id": "A",
+      "reason": "QUOTE_GAP",
+      "seq": 3,
+      "time": "2024-01-03T12:00:31+00:00"
+    },
+    {
+      "ask": "1.1041",
+      "bid": "1.1040",
+      "event": "HALT_UNKNOWN",
+      "ordinal": 0,
+      "reason": "QUOTE_GAP",
+      "seq": 4,
+      "time": "2024-01-03T12:00:31+00:00"
+    },
+    {
+      "event": "EXCLUDED_AFTER_HALT",
+      "id": "B",
+      "reason": "QUOTE_GAP",
+      "seq": 5,
+      "time": "2024-01-03T12:00:40+00:00"
+    }
+  ],
+  "excluded_events": [
+    [
+      "2024-01-03T12:00:41+00:00",
+      "QUOTE",
+      0
+    ]
+  ],
+  "halt": {
+    "observed": {
+      "ask": "1.1041",
+      "bid": "1.1040",
+      "ordinal": 0
+    },
+    "reason": "QUOTE_GAP",
+    "time": "2024-01-03T12:00:31+00:00"
+  },
+  "input_sha": "2bef52ba3cb0dd8ed78542dd78064d0943363852c14a61a7baa5a0c4be468231",
+  "known_balance": "9999",
+  "last_verified_mark": {
+    "ask": "1.1001",
+    "balance": "9999",
+    "bid": "1.1000",
+    "margin": "22.002000",
+    "nav": "9998.80000",
+    "ordinal": 0,
+    "position": {
+      "budget": "20",
+      "direction": "LONG",
+      "entry": "1.10020",
+      "entry_fee": "1",
+      "entry_time": "2024-01-03T12:00:01+00:00",
+      "financing": "0",
+      "id": "A",
+      "rollovers": 0,
+      "stop": "1.0990",
+      "target": "1.1040",
+      "units": "1000"
+    },
+    "time": "2024-01-03T12:00:03+00:00"
+  },
+  "policy": {
+    "commission_per_side": "1",
+    "entry_slip_pips": "1",
+    "exit_slip_pips": "1",
+    "latency_ms": 1000,
+    "margin_rate": ".02",
+    "max_quote_gap_seconds": 20,
+    "max_rollovers": 2,
+    "price_step": ".00001",
+    "rollover_debit": "1",
+    "spread_cap_pips": "2.5",
+    "variable_cost_per_unit_side": "0"
+  },
+  "remaining_events_excluded": 1,
+  "remaining_position": {
+    "budget": "20",
+    "direction": "LONG",
+    "entry": "1.10020",
+    "entry_fee": "1",
+    "entry_time": "2024-01-03T12:00:01+00:00",
+    "financing": "0",
+    "id": "A",
+    "rollovers": 0,
+    "stop": "1.0990",
+    "target": "1.1040",
+    "units": "1000"
+  },
+  "research_only": true,
+  "results": {
+    "A": {
+      "reason": "QUOTE_GAP",
+      "status": "UNRESOLVED_POSITION"
+    },
+    "B": {
+      "reason": "QUOTE_GAP",
+      "status": "EXCLUDED_AFTER_HALT"
+    }
+  }
+}

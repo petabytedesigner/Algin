@@ -1,0 +1,651 @@
+[
+  {
+    "attempts": {
+      "a1": {
+        "candle": "c1",
+        "direction": "LONG",
+        "intent": "i1",
+        "margin": "23",
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk": "50",
+        "status": "PREPARED",
+        "units": "1000"
+      }
+    },
+    "balance": "10000",
+    "blocked": true,
+    "broker_verified": false,
+    "candles": {
+      "c1": {
+        "attempt": "a1",
+        "status": "RESERVED"
+      }
+    },
+    "closed": [],
+    "daily_loss": "0",
+    "day": "2026-12-08",
+    "day_source": "BASELINE_FLAT",
+    "day_start_nav": "10000",
+    "funding": "0",
+    "halt": null,
+    "loss_streak": 0,
+    "margin_used": "0",
+    "nav": "10000",
+    "peak_nav": "10000",
+    "postings": [],
+    "research_only": true,
+    "reserved_margin": "23",
+    "reserved_risk": "50",
+    "step": "reserved",
+    "time": "2026-12-08T23:59:50+00:00",
+    "trade": null,
+    "trade_net": "0"
+  },
+  {
+    "attempts": {
+      "a1": {
+        "candle": "c1",
+        "direction": "LONG",
+        "intent": "i1",
+        "margin": "23",
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk": "50",
+        "status": "IN_FLIGHT",
+        "units": "1000"
+      }
+    },
+    "balance": "10000",
+    "blocked": true,
+    "broker_verified": false,
+    "candles": {
+      "c1": {
+        "attempt": "a1",
+        "status": "RESERVED"
+      }
+    },
+    "closed": [],
+    "daily_loss": "0",
+    "day": "2026-12-08",
+    "day_source": "BASELINE_FLAT",
+    "day_start_nav": "10000",
+    "funding": "0",
+    "halt": null,
+    "loss_streak": 0,
+    "margin_used": null,
+    "nav": null,
+    "peak_nav": "10000",
+    "postings": [],
+    "research_only": true,
+    "reserved_margin": "23",
+    "reserved_risk": "50",
+    "step": "in_flight",
+    "time": "2026-12-08T23:59:50+00:00",
+    "trade": null,
+    "trade_net": "0"
+  },
+  {
+    "attempts": {
+      "a1": {
+        "candle": "c1",
+        "direction": "LONG",
+        "intent": "i1",
+        "margin": "23",
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk": "50",
+        "status": "UNKNOWN",
+        "units": "1000"
+      }
+    },
+    "balance": "10000",
+    "blocked": true,
+    "broker_verified": false,
+    "candles": {
+      "c1": {
+        "attempt": "a1",
+        "status": "RESERVED"
+      }
+    },
+    "closed": [],
+    "daily_loss": "0",
+    "day": "2026-12-08",
+    "day_source": "BASELINE_FLAT",
+    "day_start_nav": "10000",
+    "funding": "0",
+    "halt": null,
+    "loss_streak": 0,
+    "margin_used": null,
+    "nav": null,
+    "peak_nav": "10000",
+    "postings": [],
+    "research_only": true,
+    "reserved_margin": "23",
+    "reserved_risk": "50",
+    "step": "unknown",
+    "time": "2026-12-08T23:59:50+00:00",
+    "trade": null,
+    "trade_net": "0"
+  },
+  {
+    "attempts": {
+      "a1": {
+        "candle": "c1",
+        "direction": "LONG",
+        "intent": "i1",
+        "margin": "23",
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk": "50",
+        "status": "UNKNOWN",
+        "units": "1000"
+      }
+    },
+    "balance": "10000",
+    "blocked": true,
+    "broker_verified": false,
+    "candles": {
+      "c1": {
+        "attempt": "a1",
+        "status": "RESERVED"
+      }
+    },
+    "closed": [],
+    "daily_loss": "0",
+    "day": "2026-12-08",
+    "day_source": "BASELINE_FLAT",
+    "day_start_nav": "10000",
+    "funding": "0",
+    "halt": null,
+    "loss_streak": 0,
+    "margin_used": null,
+    "nav": null,
+    "peak_nav": "10000",
+    "postings": [],
+    "research_only": true,
+    "reserved_margin": "23",
+    "reserved_risk": "50",
+    "step": "restart",
+    "time": "2026-12-08T23:59:50+00:00",
+    "trade": null,
+    "trade_net": "0"
+  },
+  {
+    "attempts": {
+      "a1": {
+        "candle": "c1",
+        "direction": "LONG",
+        "intent": "i1",
+        "margin": "23",
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk": "50",
+        "status": "FILLED",
+        "units": "1000"
+      }
+    },
+    "balance": "9999",
+    "blocked": true,
+    "broker_verified": false,
+    "candles": {
+      "c1": {
+        "attempt": "a1",
+        "status": "DECIDED_FILLED"
+      }
+    },
+    "closed": [],
+    "daily_loss": "1",
+    "day": "2026-12-08",
+    "day_source": "BASELINE_FLAT",
+    "day_start_nav": "10000",
+    "funding": "0",
+    "halt": null,
+    "loss_streak": 0,
+    "margin_used": null,
+    "nav": null,
+    "peak_nav": "10000",
+    "postings": [
+      {
+        "balance": "9999",
+        "delta": "-1",
+        "event": "6",
+        "kind": "ENTRY_FEE",
+        "time": "2026-12-08T23:59:50+00:00",
+        "tx": "tx6"
+      }
+    ],
+    "research_only": true,
+    "reserved_margin": "0",
+    "reserved_risk": "50",
+    "step": "fill",
+    "time": "2026-12-08T23:59:50+00:00",
+    "trade": {
+      "attempt": "a1",
+      "direction": "LONG",
+      "entry": "1.1000",
+      "id": "p1",
+      "net": "-1",
+      "rate": "0.02",
+      "units": "1000"
+    },
+    "trade_net": "-1"
+  },
+  {
+    "attempts": {
+      "a1": {
+        "candle": "c1",
+        "direction": "LONG",
+        "intent": "i1",
+        "margin": "23",
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk": "50",
+        "status": "FILLED",
+        "units": "1000"
+      }
+    },
+    "balance": "9999",
+    "blocked": true,
+    "broker_verified": false,
+    "candles": {
+      "c1": {
+        "attempt": "a1",
+        "status": "DECIDED_FILLED"
+      }
+    },
+    "closed": [],
+    "daily_loss": "1",
+    "day": "2026-12-08",
+    "day_source": "BASELINE_FLAT",
+    "day_start_nav": "10000",
+    "funding": "0",
+    "halt": null,
+    "loss_streak": 0,
+    "margin_used": "22.024000",
+    "nav": "10000.0000",
+    "peak_nav": "10000",
+    "postings": [
+      {
+        "balance": "9999",
+        "delta": "-1",
+        "event": "6",
+        "kind": "ENTRY_FEE",
+        "time": "2026-12-08T23:59:50+00:00",
+        "tx": "tx6"
+      }
+    ],
+    "research_only": true,
+    "reserved_margin": "0",
+    "reserved_risk": "50",
+    "step": "mark",
+    "time": "2026-12-08T23:59:50+00:00",
+    "trade": {
+      "attempt": "a1",
+      "direction": "LONG",
+      "entry": "1.1000",
+      "id": "p1",
+      "net": "-1",
+      "rate": "0.02",
+      "units": "1000"
+    },
+    "trade_net": "-1"
+  },
+  {
+    "attempts": {
+      "a1": {
+        "candle": "c1",
+        "direction": "LONG",
+        "intent": "i1",
+        "margin": "23",
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk": "50",
+        "status": "FILLED",
+        "units": "1000"
+      }
+    },
+    "balance": "9999",
+    "blocked": true,
+    "broker_verified": false,
+    "candles": {
+      "c1": {
+        "attempt": "a1",
+        "status": "DECIDED_FILLED"
+      }
+    },
+    "closed": [],
+    "daily_loss": "0",
+    "day": "2026-12-09",
+    "day_source": "LAST_CAUSAL_MARK",
+    "day_start_nav": "10000.0000",
+    "funding": "0",
+    "halt": null,
+    "loss_streak": 0,
+    "margin_used": "22.024000",
+    "nav": "10000.0000",
+    "peak_nav": "10000",
+    "postings": [
+      {
+        "balance": "9999",
+        "delta": "-1",
+        "event": "6",
+        "kind": "ENTRY_FEE",
+        "time": "2026-12-08T23:59:50+00:00",
+        "tx": "tx6"
+      }
+    ],
+    "research_only": true,
+    "reserved_margin": "0",
+    "reserved_risk": "50",
+    "step": "midnight",
+    "time": "2026-12-09T00:00:00+00:00",
+    "trade": {
+      "attempt": "a1",
+      "direction": "LONG",
+      "entry": "1.1000",
+      "id": "p1",
+      "net": "-1",
+      "rate": "0.02",
+      "units": "1000"
+    },
+    "trade_net": "-1"
+  },
+  {
+    "attempts": {
+      "a1": {
+        "candle": "c1",
+        "direction": "LONG",
+        "intent": "i1",
+        "margin": "23",
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk": "50",
+        "status": "FILLED",
+        "units": "1000"
+      }
+    },
+    "balance": "9999.3000",
+    "blocked": true,
+    "broker_verified": false,
+    "candles": {
+      "c1": {
+        "attempt": "a1",
+        "status": "DECIDED_FILLED"
+      }
+    },
+    "closed": [],
+    "daily_loss": "0",
+    "day": "2026-12-09",
+    "day_source": "LAST_CAUSAL_MARK",
+    "day_start_nav": "10000.0000",
+    "funding": "0",
+    "halt": null,
+    "loss_streak": 0,
+    "margin_used": "13.214400",
+    "nav": "9999.9000",
+    "peak_nav": "10000",
+    "postings": [
+      {
+        "balance": "9999",
+        "delta": "-1",
+        "event": "6",
+        "kind": "ENTRY_FEE",
+        "time": "2026-12-08T23:59:50+00:00",
+        "tx": "tx6"
+      },
+      {
+        "balance": "9999.3000",
+        "delta": "0.3000",
+        "event": "9",
+        "kind": "EXIT_NET",
+        "time": "2026-12-09T00:00:01+00:00",
+        "tx": "tx9"
+      }
+    ],
+    "research_only": true,
+    "reserved_margin": "0",
+    "reserved_risk": "50",
+    "step": "partial",
+    "time": "2026-12-09T00:00:01+00:00",
+    "trade": {
+      "attempt": "a1",
+      "direction": "LONG",
+      "entry": "1.1000",
+      "id": "p1",
+      "net": "-0.7000",
+      "rate": "0.02",
+      "units": "600"
+    },
+    "trade_net": "-0.7000"
+  },
+  {
+    "attempts": {
+      "a1": {
+        "candle": "c1",
+        "direction": "LONG",
+        "intent": "i1",
+        "margin": "23",
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk": "50",
+        "status": "FILLED",
+        "units": "1000"
+      }
+    },
+    "balance": "9998.6000",
+    "blocked": true,
+    "broker_verified": false,
+    "candles": {
+      "c1": {
+        "attempt": "a1",
+        "status": "DECIDED_FILLED"
+      }
+    },
+    "closed": [],
+    "daily_loss": "0.7",
+    "day": "2026-12-09",
+    "day_source": "LAST_CAUSAL_MARK",
+    "day_start_nav": "10000.0000",
+    "funding": "0",
+    "halt": null,
+    "loss_streak": 0,
+    "margin_used": "13.214400",
+    "nav": "9999.2000",
+    "peak_nav": "10000",
+    "postings": [
+      {
+        "balance": "9999",
+        "delta": "-1",
+        "event": "6",
+        "kind": "ENTRY_FEE",
+        "time": "2026-12-08T23:59:50+00:00",
+        "tx": "tx6"
+      },
+      {
+        "balance": "9999.3000",
+        "delta": "0.3000",
+        "event": "9",
+        "kind": "EXIT_NET",
+        "time": "2026-12-09T00:00:01+00:00",
+        "tx": "tx9"
+      },
+      {
+        "balance": "9998.6000",
+        "delta": "-0.7",
+        "event": "10",
+        "kind": "FINANCING",
+        "time": "2026-12-09T00:00:01+00:00",
+        "tx": "tx10"
+      }
+    ],
+    "research_only": true,
+    "reserved_margin": "0",
+    "reserved_risk": "50",
+    "step": "financing",
+    "time": "2026-12-09T00:00:01+00:00",
+    "trade": {
+      "attempt": "a1",
+      "direction": "LONG",
+      "entry": "1.1000",
+      "id": "p1",
+      "net": "-1.4000",
+      "rate": "0.02",
+      "units": "600"
+    },
+    "trade_net": "-1.4000"
+  },
+  {
+    "attempts": {
+      "a1": {
+        "candle": "c1",
+        "direction": "LONG",
+        "intent": "i1",
+        "margin": "23",
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk": "50",
+        "status": "CLOSED",
+        "units": "1000"
+      }
+    },
+    "balance": "9999.9000",
+    "blocked": false,
+    "broker_verified": false,
+    "candles": {
+      "c1": {
+        "attempt": "a1",
+        "status": "DECIDED_FILLED"
+      }
+    },
+    "closed": [
+      {
+        "net": "-0.1000",
+        "trade": "p1",
+        "tx": "tx11"
+      }
+    ],
+    "daily_loss": "0.7",
+    "day": "2026-12-09",
+    "day_source": "LAST_CAUSAL_MARK",
+    "day_start_nav": "10000.0000",
+    "funding": "0",
+    "halt": null,
+    "loss_streak": 1,
+    "margin_used": "0",
+    "nav": "9999.9000",
+    "peak_nav": "10000",
+    "postings": [
+      {
+        "balance": "9999",
+        "delta": "-1",
+        "event": "6",
+        "kind": "ENTRY_FEE",
+        "time": "2026-12-08T23:59:50+00:00",
+        "tx": "tx6"
+      },
+      {
+        "balance": "9999.3000",
+        "delta": "0.3000",
+        "event": "9",
+        "kind": "EXIT_NET",
+        "time": "2026-12-09T00:00:01+00:00",
+        "tx": "tx9"
+      },
+      {
+        "balance": "9998.6000",
+        "delta": "-0.7",
+        "event": "10",
+        "kind": "FINANCING",
+        "time": "2026-12-09T00:00:01+00:00",
+        "tx": "tx10"
+      },
+      {
+        "balance": "9999.9000",
+        "delta": "1.3000",
+        "event": "11",
+        "kind": "EXIT_NET",
+        "time": "2026-12-09T00:00:01+00:00",
+        "tx": "tx11"
+      }
+    ],
+    "research_only": true,
+    "reserved_margin": "0",
+    "reserved_risk": "0",
+    "step": "final",
+    "time": "2026-12-09T00:00:01+00:00",
+    "trade": null,
+    "trade_net": "-0.1000"
+  },
+  {
+    "attempts": {
+      "a1": {
+        "candle": "c1",
+        "direction": "LONG",
+        "intent": "i1",
+        "margin": "23",
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "risk": "50",
+        "status": "CLOSED",
+        "units": "1000"
+      }
+    },
+    "balance": "9999.9000",
+    "blocked": false,
+    "broker_verified": false,
+    "candles": {
+      "c1": {
+        "attempt": "a1",
+        "status": "DECIDED_FILLED"
+      }
+    },
+    "closed": [
+      {
+        "net": "-0.1000",
+        "trade": "p1",
+        "tx": "tx11"
+      }
+    ],
+    "daily_loss": "0.7",
+    "day": "2026-12-09",
+    "day_source": "LAST_CAUSAL_MARK",
+    "day_start_nav": "10000.0000",
+    "funding": "0",
+    "halt": null,
+    "loss_streak": 1,
+    "margin_used": "0",
+    "nav": "9999.9000",
+    "peak_nav": "10000",
+    "postings": [
+      {
+        "balance": "9999",
+        "delta": "-1",
+        "event": "6",
+        "kind": "ENTRY_FEE",
+        "time": "2026-12-08T23:59:50+00:00",
+        "tx": "tx6"
+      },
+      {
+        "balance": "9999.3000",
+        "delta": "0.3000",
+        "event": "9",
+        "kind": "EXIT_NET",
+        "time": "2026-12-09T00:00:01+00:00",
+        "tx": "tx9"
+      },
+      {
+        "balance": "9998.6000",
+        "delta": "-0.7",
+        "event": "10",
+        "kind": "FINANCING",
+        "time": "2026-12-09T00:00:01+00:00",
+        "tx": "tx10"
+      },
+      {
+        "balance": "9999.9000",
+        "delta": "1.3000",
+        "event": "11",
+        "kind": "EXIT_NET",
+        "time": "2026-12-09T00:00:01+00:00",
+        "tx": "tx11"
+      }
+    ],
+    "research_only": true,
+    "reserved_margin": "0",
+    "reserved_risk": "0",
+    "step": "restart_final",
+    "time": "2026-12-09T00:00:01+00:00",
+    "trade": null,
+    "trade_net": "-0.1000"
+  }
+]

@@ -1,0 +1,41 @@
+# Regjistri i dorëzimit • 7 dhjetor 2026 • v2.0
+
+**Pika e vetme e rifillimit: F.1–F.4 (pas miratimit të pronarit). A–Ë mbyllur për fazat e dokumentuara; C strict/UTC MT5/tradeability dhe integrimi i prototipeve mbeten të hapura. Backtest i plotë G, vlerësim GJ.**
+
+**Konteksti që duhet ruajtur.** Snapshot-i research kishte skanerin në OBSERVE_ONLY dhe shkrimet operative të bllokuara. Raporti i ruajtur në docs/PHASE_C_CATEGORY_12_REAL_RESULTS.md regjistron një hapje reale Practice me SL/TP dhe një reduktim të pjesshëm. Mbyllja e mbetjes ishte raportuar nga pronari, por dokumenti nuk e rakordonte me transaksion final. Kjo provë historike nuk përcakton gjendjen e sotme të llogarisë. Mos nis urdhër për të rikrijuar një provë që mund të lexohet. Repozitori dhe dëshmitë e reja kontrollohen sipas datës.
+
+**Për një seancë normale.** Lexo ndryshimet e fundit në këtë dokument, kontrollo statusin e detyrës te 03A, merr commit-in aktual dhe verifiko varësitë. Zbato detyrat e grupit që janë të pavarura nga bllokuesi eventual. Ruaj provën, përditëso rreshtat përkatës, shto një regjistrim më poshtë dhe ripaketo një version të ri. Cakto një pikë të vetme rifillimi. Mos përfshi kredenciale, cookies, identifikues llogarie të plotë ose kuota private të panevojshme në dosjen e dorëzimit.
+
+| Data/versioni | Detyra | Statusi | Provë ose vendim | Vijimi |
+|---|---|---|---|---|
+| 07.12.2026 / v2.0 | Projektimi | Hartuar | Kartat A–P, regjistri dhe dy auditimet | A.1 |
+| 07.12.2026 / v2.0-A1 | A.1 | MBYLLUR | burime/A1_Raporti_2026-12-07.md; burime/A1_GitHub_2026-12-07.json | A.2 (pret miratim) |
+| 07.12.2026 / v2.0-A2 | A.2 | MBYLLUR | burime/A2/A2_Raporti_2026-12-07.md; burime/A2/A2_metadata.json | A.3 (pret miratim) |
+| 08.12.2026 / v2.0-A3 | A.3 | MBYLLUR | burime/A3/A3_Raporti_2026-12-08.md; burime/A3/A3_MT5_inventory.csv | A.4 (pret miratim) |
+| 08.12.2026 / v2.0-A4 | A.4 | MBYLLUR | burime/A4/A4_Raporti_2026-12-08.md; burime/A4/A4_manifest.json | B.1 (pret miratim) |
+| 08.12.2026 / v2.0-B | B.1–B.3 | MBYLLUR | burime/B/B_Raporti_2026-12-08.md; provat B1–B3 | B.4 |
+| 08.12.2026 / v2.0-B | B.4 | NË PUNË | burime/B/B4_months.csv; B4_gap_intervals.csv | B.4 |
+| 08.12.2026 / v2.0-B4 | B.4 | MBYLLUR | burime/B/B4_Raporti_final_2026-12-08.md; 46 muaj, 35 prova | C.1 (pret miratim) |
+| 08.12.2026 / v2.0-C | C.1, C.2, C.4 | MBYLLUR (kërkim) | burime/C/C_Raporti_2026-12-08.md; 2,490 HIGH, 274 propozime, 2,016,000 min të klasifikuara | C.3 |
+| 08.12.2026 / v2.0-C | C.3 | BLLOKUAR | 10/10 teste half-open, 0 dëshmi as-of; pa integrim | C.3 (prova as-of; D nuk u nis) |
+| 08.12.2026 / v2.0-C3 | C.3 | BLLOKUAR (përparim) | burime/C/C3_Raporti_asof_2026-12-08.md; 777 lidhje, 761 orare, dy GDP gaps | C.3 (plotësia dhe revizionet; D nuk u nis) |
+| 08.12.2026 / v2.0-C3b | C.3 | BLLOKUAR (përparim) | burime/C/C3b_Raporti_2026-12-08.md; +217, 978 orare kandidate; 1512 të mbetur; 14/14 teste | C.3 (plotësia dhe revizionet; D nuk u nis) |
+| 08.12.2026 / v2.0-C3c | C.3 | BLLOKUAR (përparim) | burime/C/C3c_Raporti_2026-12-08.md; +80, 1058 orare kandidate; 1432 të mbetur; 29 boshllëqe Flash PMI; 21/21 teste | C.3 (plotësia dhe revizionet; D nuk u nis) |
+| 08.12.2026 / v2.0-C3d | C.3 | BLLOKUAR (kontroll retrospektiv) | burime/C/C3d_Raporti_2026-12-08.md; 197/200 EIA date-match, 34 data Flash me evidencë, 100 kandidatë ECB; 29/29 teste | C.3 (as-of dhe plotësia; D nuk u nis) |
+| 08.12.2026 / v2.0-C3e | C.3 / Grupi C | MBYLLUR (projektim/kërkim me kufizime) | burime/C/C3e_Raporti_final_2026-12-08.md; 29/29 teste; 123 pa UTC ruhen; certifikimi strikt i hapur | D.1 (pret miratim) |
+| 09.12.2026 / v2.0-D-draft | D.1–D.4 | NË PUNË (specifikim kandidat gati) | burime/D/D_specifikimi_propozim_2026-12-09.md; D_GitHub.json; 18/18 teste karakterizuese | Miratimi i R1–R4 |
+| plotëso | ID | HAPUR / NË PUNË / BLLOKUAR / MBYLLUR | SHA, skedar, manifest, arsye ose ID transaksioni e maskuar | ID e radhës |
+
+Nëse mungon një burim, regjistro versionin e kërkuar dhe kufirin e punës që mbetet. GitHub Actions përdoret për volumet e rënda. Mos e zëvendëso evidencën e munguar me pretendimin se një kategori e vjetër ishte përfunduar.
+
+## Përditësimi kumulativ 09.12.2026
+
+| Grupi | Statusi | Evidenca |
+|---|---|---|
+| Ç | MBYLLUR (KËRKIM) | burime/Ç/Ç_Raporti_2026-12-09.md |
+| D | MBYLLUR (PROJEKTIM) | burime/D/D_Mbyllja_2026-12-09.md |
+| DH | MBYLLUR (PROJEKTIM/PROTOTIP) | burime/DH/DH_Raporti_2026-12-09.md |
+| E | MBYLLUR (PROJEKTIM/PROTOTIP) | burime/E/E_Raporti_2026-12-09.md |
+| Ë | MBYLLUR (PROJEKTIM/PROTOTIP) | burime/Ë/Ë_Raporti_2026-12-09.md |
+
+GitHub: main c6e4231, research 94d0002; nuk ka commit nga C–Ë. Dy workflow të B4 ndodhen në research. Integrim në main vetëm pasi të verifikohen ndryshimet dhe të miratohen; mos harro kontrollin pas merge. Asnjë branch nuk fshihet apo arkivohet pa kërkesë. Pa urdhra.

@@ -1,0 +1,436 @@
+{
+  "schema": [
+    "raw_start_ms",
+    "open_x200000000",
+    "high_x200000000",
+    "low_x200000000",
+    "close_x200000000",
+    "tick_count",
+    "zero_spread_count",
+    "first_tick_raw_ms",
+    "last_tick_raw_ms",
+    "max_intrabar_gap_ms"
+  ],
+  "utc_status": "CANDIDATE_ONLY_NOT_CERTIFIED",
+  "total_bars": 95235,
+  "total_ticks": 105035436,
+  "months": [
+    {
+      "month": "2023-01",
+      "bars": 2084,
+      "ticks": 2319302,
+      "zero_ticks": 1757985,
+      "first_raw_ms": "1672642800000",
+      "last_raw_ms": "1675208700000",
+      "sha256": "798ba9eb01d1854eb254054eb9c53b5538dbf2387c7b9775ae8c76116fb06b83"
+    },
+    {
+      "month": "2023-02",
+      "bars": 1920,
+      "ticks": 1924722,
+      "zero_ticks": 1569857,
+      "first_raw_ms": "1675209600000",
+      "last_raw_ms": "1677627900000",
+      "sha256": "b6c62183a54d3c18ee8d271b4daac50c17cd8a0592efc7a20a4ce7cc37215a35"
+    },
+    {
+      "month": "2023-03",
+      "bars": 2200,
+      "ticks": 2344858,
+      "zero_ticks": 1840896,
+      "first_raw_ms": "1677628800000",
+      "last_raw_ms": "1680306300000",
+      "sha256": "b1355f490db728580e01d2b8d1568355b65c4e4d1d1841e617c5eab62138c762"
+    },
+    {
+      "month": "2023-04",
+      "bars": 1920,
+      "ticks": 1243397,
+      "zero_ticks": 1006017,
+      "first_raw_ms": "1680480000000",
+      "last_raw_ms": "1682725500000",
+      "sha256": "2d7065382ff0fd4704e43fba0bdcd3ba2b53d8a08f0d558b4c3c2cf44ada9167"
+    },
+    {
+      "month": "2023-05",
+      "bars": 2208,
+      "ticks": 1482119,
+      "zero_ticks": 1245197,
+      "first_raw_ms": "1682899200000",
+      "last_raw_ms": "1685576700000",
+      "sha256": "25c6b79f417fd7b9c5c6852382d20867617789f4fa6ce8d03e3d9c61cc49dece"
+    },
+    {
+      "month": "2023-06",
+      "bars": 2112,
+      "ticks": 1396008,
+      "zero_ticks": 1111422,
+      "first_raw_ms": "1685577600000",
+      "last_raw_ms": "1688168700000",
+      "sha256": "3029c452e0154c609d576b5a41e84fc6b0fdf59d983ff72ba26ad1b060222db7"
+    },
+    {
+      "month": "2023-07",
+      "bars": 2010,
+      "ticks": 1447607,
+      "zero_ticks": 1000045,
+      "first_raw_ms": "1688342400000",
+      "last_raw_ms": "1690847100000",
+      "sha256": "bc4cc9ae328bbc72c19525c976c04775add09d6c13c3f452814adb28ac147fd8"
+    },
+    {
+      "month": "2023-08",
+      "bars": 2207,
+      "ticks": 1754322,
+      "zero_ticks": 1293629,
+      "first_raw_ms": "1690848000000",
+      "last_raw_ms": "1693525500000",
+      "sha256": "5f778d3f08ab6d0249f96917d7b717ef5a6eb2a1381a22f578e0eca945511d31"
+    },
+    {
+      "month": "2023-09",
+      "bars": 2016,
+      "ticks": 1466652,
+      "zero_ticks": 1066451,
+      "first_raw_ms": "1693526400000",
+      "last_raw_ms": "1696031100000",
+      "sha256": "6782ee77d038e1a4ed5a1a5f95ebf5c5dbeca04298d07ea4c835cff742176f65"
+    },
+    {
+      "month": "2023-10",
+      "bars": 2112,
+      "ticks": 1806035,
+      "zero_ticks": 610456,
+      "first_raw_ms": "1696204800000",
+      "last_raw_ms": "1698795900000",
+      "sha256": "c88abebd4bde62d4c9eddbc5d00db6ccf279ef8a74b7b3dc36b335b8f5bb343d"
+    },
+    {
+      "month": "2023-11",
+      "bars": 2108,
+      "ticks": 1304933,
+      "zero_ticks": 12444,
+      "first_raw_ms": "1698796800000",
+      "last_raw_ms": "1701387900000",
+      "sha256": "31040a1cafff7cbdf2d8f840f5e8d4007a72cba0efd7bfd1bf87709f86844bc0"
+    },
+    {
+      "month": "2023-12",
+      "bars": 1928,
+      "ticks": 2807176,
+      "zero_ticks": 1202373,
+      "first_raw_ms": "1701388800000",
+      "last_raw_ms": "1703893500000",
+      "sha256": "7cdd566b2fee356965b603a1fe117120c5269358ee2d95c196de81ec26ecd661"
+    },
+    {
+      "month": "2024-01",
+      "bars": 2112,
+      "ticks": 5704161,
+      "zero_ticks": 1944282,
+      "first_raw_ms": "1704153600000",
+      "last_raw_ms": "1706744700000",
+      "sha256": "6bd438d2d91d8ada36fa0421302532ce1304b7a211edf3d7089859a156edaa66"
+    },
+    {
+      "month": "2024-02",
+      "bars": 2016,
+      "ticks": 3389038,
+      "zero_ticks": 737097,
+      "first_raw_ms": "1706745600000",
+      "last_raw_ms": "1709250300000",
+      "sha256": "aac4897ec83e5e4d98e6db72e9ba8382f4bfc41a8a2883680b319724faa66c13"
+    },
+    {
+      "month": "2024-03",
+      "bars": 2003,
+      "ticks": 1761989,
+      "zero_ticks": 198682,
+      "first_raw_ms": "1709251200000",
+      "last_raw_ms": "1711752300000",
+      "sha256": "4a7850c63044fa7bde675232f4ba4fb81a062c3c6441ffe4fd40be801ba5669f"
+    },
+    {
+      "month": "2024-04",
+      "bars": 2112,
+      "ticks": 1268347,
+      "zero_ticks": 58800,
+      "first_raw_ms": "1711929600000",
+      "last_raw_ms": "1714520700000",
+      "sha256": "3750bc9f88fbe348a0b85276132adef006ebd12a0834da61d77d2a1cc3b76e3c"
+    },
+    {
+      "month": "2024-05",
+      "bars": 2208,
+      "ticks": 871325,
+      "zero_ticks": 315091,
+      "first_raw_ms": "1714521600000",
+      "last_raw_ms": "1717199100000",
+      "sha256": "38172ffa9c7c0d4fe2fa9f3e4d74deae1c81883a5d56953cfb0aee51ae7cad99"
+    },
+    {
+      "month": "2024-06",
+      "bars": 1920,
+      "ticks": 812930,
+      "zero_ticks": 427165,
+      "first_raw_ms": "1717372800000",
+      "last_raw_ms": "1719618300000",
+      "sha256": "4ac8c36018a9a4de596321971beaef6d794277ea3f64928f465e1bb4458d996f"
+    },
+    {
+      "month": "2024-07",
+      "bars": 2208,
+      "ticks": 1055075,
+      "zero_ticks": 764,
+      "first_raw_ms": "1719792000000",
+      "last_raw_ms": "1722469500000",
+      "sha256": "48fa1c41b274eebcf91b9b467b559c5702bc9c743e706e2f8e3975b3a0082454"
+    },
+    {
+      "month": "2024-08",
+      "bars": 2112,
+      "ticks": 1096042,
+      "zero_ticks": 578,
+      "first_raw_ms": "1722470400000",
+      "last_raw_ms": "1725061500000",
+      "sha256": "ecfb4a6217a2664dfc132eaa525b40f8a1797c92994e1633b058857f6b393901"
+    },
+    {
+      "month": "2024-09",
+      "bars": 2016,
+      "ticks": 1067725,
+      "zero_ticks": 16,
+      "first_raw_ms": "1725235200000",
+      "last_raw_ms": "1727739900000",
+      "sha256": "654f8c83ae4497e2cc9b4622cde8011858afaedc226da92bb84dfcc0f8f8b36e"
+    },
+    {
+      "month": "2024-10",
+      "bars": 2208,
+      "ticks": 1073478,
+      "zero_ticks": 174,
+      "first_raw_ms": "1727740800000",
+      "last_raw_ms": "1730418300000",
+      "sha256": "248597bbb67e8b2a996564dbadb5158b0fbcc23501523ec5675934dedaa67df7"
+    },
+    {
+      "month": "2024-11",
+      "bars": 2012,
+      "ticks": 1214783,
+      "zero_ticks": 44,
+      "first_raw_ms": "1730419200000",
+      "last_raw_ms": "1732923900000",
+      "sha256": "56982fb247ae390bf42c9d77e8d6210a5729d474e599f21172183b5031a08b3d"
+    },
+    {
+      "month": "2024-12",
+      "bars": 2017,
+      "ticks": 1095535,
+      "zero_ticks": 89,
+      "first_raw_ms": "1733097600000",
+      "last_raw_ms": "1735688700000",
+      "sha256": "be4ee24cc6985e840ff7466b6bafb12cd8c3790d23115664aaaf5563cee68bb7"
+    },
+    {
+      "month": "2025-01",
+      "bars": 2105,
+      "ticks": 1191724,
+      "zero_ticks": 117,
+      "first_raw_ms": "1735776000000",
+      "last_raw_ms": "1738367100000",
+      "sha256": "dbcb6755ee2b481d0d1bad5ac2a33798d5ed1a8f5df41e2a8d21cf63ddf1393c"
+    },
+    {
+      "month": "2025-02",
+      "bars": 1920,
+      "ticks": 1134021,
+      "zero_ticks": 19709,
+      "first_raw_ms": "1738540800000",
+      "last_raw_ms": "1740786300000",
+      "sha256": "b0df1fa3354b4b5581f372ad7235a6698af7e78ee3eaef4c5269bb3d78e3a4e4"
+    },
+    {
+      "month": "2025-03",
+      "bars": 2004,
+      "ticks": 1610630,
+      "zero_ticks": 62485,
+      "first_raw_ms": "1740960000000",
+      "last_raw_ms": "1743464700000",
+      "sha256": "edd9558444259a86fd83852b87946c0bf4b7ee13eb06270ad2cde792087680df"
+    },
+    {
+      "month": "2025-04",
+      "bars": 2112,
+      "ticks": 3184492,
+      "zero_ticks": 363,
+      "first_raw_ms": "1743465600000",
+      "last_raw_ms": "1746056700000",
+      "sha256": "e4b765337680c55dfdb98338151826c4bbae61936c3bcfd951bdd935508d9fd2"
+    },
+    {
+      "month": "2025-05",
+      "bars": 2072,
+      "ticks": 2291339,
+      "zero_ticks": 122,
+      "first_raw_ms": "1746057600000",
+      "last_raw_ms": "1748648700000",
+      "sha256": "e6a601299fd238dc5357d991c5035cb94a49b96b7d415373ce4e7098c847e275"
+    },
+    {
+      "month": "2025-06",
+      "bars": 2016,
+      "ticks": 2141449,
+      "zero_ticks": 43,
+      "first_raw_ms": "1748822400000",
+      "last_raw_ms": "1751327100000",
+      "sha256": "0b79f4dc8b5eb82f5c2b142dcca8ec7a7d7b85619575c188a288444cd9958b62"
+    },
+    {
+      "month": "2025-07",
+      "bars": 2155,
+      "ticks": 1861980,
+      "zero_ticks": 69,
+      "first_raw_ms": "1751328000000",
+      "last_raw_ms": "1754005500000",
+      "sha256": "d6a5180d0829c01c7c29792bdb1e7ce1a1eea85b9ef359486799af460f582528"
+    },
+    {
+      "month": "2025-08",
+      "bars": 2016,
+      "ticks": 1546576,
+      "zero_ticks": 21297,
+      "first_raw_ms": "1754006400000",
+      "last_raw_ms": "1756511100000",
+      "sha256": "ac91b6297ae92135c8f3a36e855b77d81feb212095a5298c6052f895811c7852"
+    },
+    {
+      "month": "2025-09",
+      "bars": 2111,
+      "ticks": 1279764,
+      "zero_ticks": 159739,
+      "first_raw_ms": "1756684800000",
+      "last_raw_ms": "1759275900000",
+      "sha256": "aec455a341ed42076365d5a439cb33d88eddc302b577019c672b7f212f751144"
+    },
+    {
+      "month": "2025-10",
+      "bars": 2204,
+      "ticks": 1277598,
+      "zero_ticks": 170794,
+      "first_raw_ms": "1759276800000",
+      "last_raw_ms": "1761950700000",
+      "sha256": "bdec9b3ea17ccdaa54a0d23a74557efb8966cb619419bb602bbbc9586f6acd29"
+    },
+    {
+      "month": "2025-11",
+      "bars": 1920,
+      "ticks": 1121792,
+      "zero_ticks": 100869,
+      "first_raw_ms": "1762128000000",
+      "last_raw_ms": "1764373500000",
+      "sha256": "ef376cb872dd18277cfe06b82511ac6874a042170c87ecd7b32f1baa506acb28"
+    },
+    {
+      "month": "2025-12",
+      "bars": 2110,
+      "ticks": 1544246,
+      "zero_ticks": 73375,
+      "first_raw_ms": "1764547200000",
+      "last_raw_ms": "1767224700000",
+      "sha256": "95388839012ae6d8c19873f5ac7ae15783c6318f6385557e8bcde4e972d75569"
+    },
+    {
+      "month": "2026-01",
+      "bars": 2016,
+      "ticks": 2729174,
+      "zero_ticks": 85910,
+      "first_raw_ms": "1767312000000",
+      "last_raw_ms": "1769816700000",
+      "sha256": "e9aaa8ab03c011297999c5a7946e993444f315a9bfaa8dbcf85e201d10c40d2e"
+    },
+    {
+      "month": "2026-02",
+      "bars": 1919,
+      "ticks": 2578784,
+      "zero_ticks": 64726,
+      "first_raw_ms": "1769990400000",
+      "last_raw_ms": "1772235900000",
+      "sha256": "adcddea3ce8a5c73507ea970538457a8a75c843a2815ab493fdd883bc9388035"
+    },
+    {
+      "month": "2026-03",
+      "bars": 2101,
+      "ticks": 4136098,
+      "zero_ticks": 527915,
+      "first_raw_ms": "1772409600000",
+      "last_raw_ms": "1775000700000",
+      "sha256": "6b64d77c1e65734154c6db8e99283682f8ed5b253080cb93e58acfb6d159a956"
+    },
+    {
+      "month": "2026-04",
+      "bars": 2112,
+      "ticks": 2408124,
+      "zero_ticks": 6426,
+      "first_raw_ms": "1775001600000",
+      "last_raw_ms": "1777592700000",
+      "sha256": "05e5e7a912c22b1d630aa6d5da52ba11d04eb718b8244a10ba379062520f40a5"
+    },
+    {
+      "month": "2026-05",
+      "bars": 2016,
+      "ticks": 1951949,
+      "zero_ticks": 3768,
+      "first_raw_ms": "1777593600000",
+      "last_raw_ms": "1780098300000",
+      "sha256": "75f1854a4ebfaae51ee93c7b4fc5762b54d16b369a1a598606b6fb630ec5e295"
+    },
+    {
+      "month": "2026-06",
+      "bars": 2112,
+      "ticks": 5099372,
+      "zero_ticks": 2774672,
+      "first_raw_ms": "1780272000000",
+      "last_raw_ms": "1782863100000",
+      "sha256": "1dada7dd83d02a5818535d2ccb55a5f0fcf61d4a2768ce485ddbe14a0a2201fe"
+    },
+    {
+      "month": "2026-07",
+      "bars": 2208,
+      "ticks": 7312709,
+      "zero_ticks": 5011163,
+      "first_raw_ms": "1782864000000",
+      "last_raw_ms": "1785541500000",
+      "sha256": "15452ac56be93950d1f7b7f76b4cfdaa89c4216fd3f0dd32bb6a473681b2162b"
+    },
+    {
+      "month": "2026-08",
+      "bars": 2016,
+      "ticks": 4997717,
+      "zero_ticks": 3101649,
+      "first_raw_ms": "1785715200000",
+      "last_raw_ms": "1788219900000",
+      "sha256": "7724d81cb213e6b6733fef3b7e96b05122d7b1283dc3a743ff97f3e8e8d3bb97"
+    },
+    {
+      "month": "2026-09",
+      "bars": 2112,
+      "ticks": 5443254,
+      "zero_ticks": 2958677,
+      "first_raw_ms": "1788220800000",
+      "last_raw_ms": "1790811900000",
+      "sha256": "42a9ac528c993082f8ad6662c927fc09bde83452e75398f978319adabb9f86c1"
+    },
+    {
+      "month": "2026-10",
+      "bars": 2109,
+      "ticks": 6485085,
+      "zero_ticks": 3481944,
+      "first_raw_ms": "1790812800000",
+      "last_raw_ms": "1793401200000",
+      "sha256": "041b498b27bf281aa76de615ddeea94268170558a72aee3b4a8fd951a8df9461"
+    }
+  ],
+  "last_bar_excluded_from_warmup": true,
+  "source_manifest": "../A4/A4_manifest.json",
+  "recovered_feb": "private-artifact"
+}
