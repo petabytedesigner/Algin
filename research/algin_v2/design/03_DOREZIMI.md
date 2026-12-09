@@ -1,10 +1,10 @@
 # Regjistri i dorëzimit • 7 dhjetor 2026 • v2.0
 
-**Pika e vetme e rifillimit: F.1–F.4 (pas miratimit të pronarit). A–Ë mbyllur për fazat e dokumentuara; C strict/UTC MT5/tradeability dhe integrimi i prototipeve mbeten të hapura. Backtest i plotë G, vlerësim GJ.**
+**Pika e vetme e rifillimit: GJ.1 (pas miratimit të pronarit). A–G të mbyllura për fazat e dokumentuara; G: 46/46 muaj në GitHub Actions, RESEARCH_HALTED_UNKNOWN (NAV final null). C strict/UTC MT5/tradeability dhe integrimi operacional mbeten të hapura.**
 
 **Konteksti që duhet ruajtur.** Snapshot-i research kishte skanerin në OBSERVE_ONLY dhe shkrimet operative të bllokuara. Raporti i ruajtur në docs/PHASE_C_CATEGORY_12_REAL_RESULTS.md regjistron një hapje reale Practice me SL/TP dhe një reduktim të pjesshëm. Mbyllja e mbetjes ishte raportuar nga pronari, por dokumenti nuk e rakordonte me transaksion final. Kjo provë historike nuk përcakton gjendjen e sotme të llogarisë. Mos nis urdhër për të rikrijuar një provë që mund të lexohet. Repozitori dhe dëshmitë e reja kontrollohen sipas datës.
 
-**Për një seancë normale.** Lexo ndryshimet e fundit në këtë dokument, kontrollo statusin e detyrës te 03A, merr commit-in aktual dhe verifiko varësitë. Zbato detyrat e grupit që janë të pavarura nga bllokuesi eventual. Ruaj provën, përditëso rreshtat përkatës, shto një regjistrim më poshtë dhe ripaketo një version të ri. Cakto një pikë të vetme rifillimi. Mos përfshi kredenciale, cookies, identifikues llogarie të plotë ose kuota private të panevojshme në dosjen e dorëzimit.
+**Për një seancë normale.** Lexo ndryshimet e fundit në këtë dokument, kontrollo statusin e detyrës te 03A, merr commit-in aktual dhe verifiko varësitë. Zbato detyrat e grupit që janë të pavarura nga bllokuesi eventual. Ruaj provën, përditëso rreshtat përkatës, shto një regjistrim më poshtë dhe ruaje në GitHub (ripaketo vetëm kur kërkohet nga pronari). Cakto një pikë të vetme rifillimi. Mos përfshi kredenciale, cookies, identifikues llogarie të plotë ose kuota private të panevojshme në dosjen e dorëzimit.
 
 | Data/versioni | Detyra | Statusi | Provë ose vendim | Vijimi |
 |---|---|---|---|---|
@@ -39,3 +39,13 @@ Nëse mungon një burim, regjistro versionin e kërkuar dhe kufirin e punës që
 | Ë | MBYLLUR (PROJEKTIM/PROTOTIP) | burime/Ë/Ë_Raporti_2026-12-09.md |
 
 GitHub: main c6e4231, research 94d0002; nuk ka commit nga C–Ë. Dy workflow të B4 ndodhen në research. Integrim në main vetëm pasi të verifikohen ndryshimet dhe të miratohen; mos harro kontrollin pas merge. Asnjë branch nuk fshihet apo arkivohet pa kërkesë. Pa urdhra.
+
+## Përditësimi pas harmonizimit dhe G — 09.12.2026
+
+| Grupi | Gjendja | Evidenca |
+|---|---|---|
+| F.1–F.4 | MBYLLUR (prototip) | ../f_work/F_Raporti_2026-12-09.md; PR #47 main 0e150a7 |
+| G.1–G.4 | MBYLLUR (integrimi kërkimor; rezultati financiar i pazgjidhur) | ../g_work/STATUS.md; ../g_work/G_evidence.json; Actions #48425007081, PR #48 |
+| GJ.1 | HAPUR (pret miratim) | Vlerësimi i ndarë nga verifikimi teknik G; nuk ka performancë të certifikuar |
+
+Pika e rifillimit GJ.1. Asnjë urdhër ose ndryshim operacional. Mos plotëso automatikisht 123 ngjarjet pa UTC. Provat origjinale të datuara më lart nuk përfaqësojnë HEAD-in aktual; përdor PR #47, #48 dhe statusin e G.
