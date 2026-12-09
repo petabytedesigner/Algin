@@ -1,0 +1,5 @@
+# Historical calendar research adapter
+
+Private input: ALGIN_Category2_Consolidated_2026-12-06.zip, pinned SHA-256. No dataset committed. Explicit reference or sensitivity scenario. Inclusive ±10 minutes for known candidate clocks; original modeled envelopes for date-only or unavailable reference clocks. Reference scenario also flags original envelopes for uncertain reviewed rows. Sensitivity scenario models alternative clocks, not verified coverage. Dates outside 2023-01-04 to 2026-10-30 exclusive are blocked. Only EUR_USD supported. Time inputs must be explicit UTC; broker offset conversion belongs to the preceding price-data normalization layer, never a guessed fixed offset. Call evaluate_entry at prospective execution time (not position management); annotate_candidates is a read-only integration seam. NO_MODELED_BLOCK is hypothetical only; historical_news_filter_permitted is always false. No live or strategy changes; no backtest or P/L claims.
+
+Run: python -m unittest discover -s tests -p 'test_historical_calendar.py' -v

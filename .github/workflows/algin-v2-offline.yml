@@ -1,0 +1,33 @@
+name: ALGIN v2 offline integration
+on:
+  pull_request:
+    branches: [main]
+    paths: ['research/algin_v2/**', 'analytics/historical_*.py', 'tests/test_historical_*.py', '.github/workflows/algin-v2-offline.yml']
+  push:
+    branches: [main, integration/algin-v2-prebacktest-2026-12-09]
+    paths: ['research/algin_v2/**', 'analytics/historical_*.py', 'tests/test_historical_*.py', '.github/workflows/algin-v2-offline.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install dependencies
+        run: python3 -m pip install -r requirements.txt
+      - name: Test historical research and design groups
+        shell: bash
+        run: |
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          for suite in historical_calendar historical_calendar_integration historical_quote_execution historical_planned_execution; do
+            python3 -m unittest discover -s tests -p "test_${suite}.py" -v
+          done
+          cd research/algin_v2
+          (cd design/burime/D && python3 -m unittest test_D_baseline && python3 test_D_numeric.py)
+          (cd dh_work && python3 -m unittest test_model adapter_test.AdapterTest)
+          (cd e_work && python3 -m unittest test_policy)
+          (cd ee_work && python3 -m unittest test_model)
+          (cd f_work && python3 -m unittest test_model)

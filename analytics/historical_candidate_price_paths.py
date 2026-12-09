@@ -160,7 +160,7 @@ def trace_path(bars, entry_index, *, direction, atr, slippage_pips):
     return _result("UNRESOLVED_END_OF_PRICE_HISTORY")
 
 
-def analyze(payload, monthly_root):
+def analyze(payload, monthly_root, *, calendar=None):
     """Price-only diagnostics for the immutable 16 candidate timestamps."""
     signal_report = inspect_signals(monthly_root)
     mid = parse_oanda_candles(payload, instrument="EUR_USD")
@@ -184,6 +184,15 @@ def analyze(payload, monthly_root):
             "decision_utc": candidate["decision_utc"],
             "direction": candidate["direction"], "grade": candidate["grade"],
         }
+        if calendar is not None:
+            news = calendar.evaluate_entry(decision, instrument="EUR_USD")
+            base["historical_news"] = news
+            if news["hypothetical_entry_allowed"] is not True:
+                outcomes.append({**base, "scenarios": {
+                    str(x): _result("NO_ENTRY_" + news["status"])
+                    for x in SLIPPAGE_LEVELS
+                }})
+                continue
         if index is None or index < 50:
             outcomes.append({**base, "scenarios": {
                 str(x): _result("NO_NEXT_BAR_OR_INSUFFICIENT_LOOKBACK")
@@ -237,7 +246,7 @@ def analyze(payload, monthly_root):
             "target": "3R from quote-planned entry, not guaranteed broker fill",
             "management": "HOLD_TO_SL_OR_TP_ONLY",
             "tradeability": "UNVERIFIED_HYPOTHETICAL",
-            "news": "UNKNOWN_NOT_BYPASSED_FOR_PRODUCTION",
+            "news": ("UNKNOWN_NOT_BYPASSED_FOR_PRODUCTION" if calendar is None else "RETROSPECTIVE_RESEARCH_" + calendar.scenario.upper()),
             "commission_and_financing": "NOT_MODELLED_NOT_NET",
             "account_currency_and_exposure": "NOT_MODELLED",
         },
@@ -256,10 +265,18 @@ def main(argv=None):
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--signals-dir", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--calendar-archive")
+    parser.add_argument("--calendar-scenario", choices=("reference", "sensitivity"))
     args = parser.parse_args(argv)
+    if bool(args.calendar_archive) != bool(args.calendar_scenario):
+        parser.error("--calendar-archive and --calendar-scenario must be supplied together")
+    calendar = None
+    if args.calendar_archive:
+        from analytics.historical_calendar import HistoricalCalendar
+        calendar = HistoricalCalendar(args.calendar_archive, scenario=args.calendar_scenario)
     inspect_price(args.dataset, args.manifest)
     price = json.loads(Path(args.dataset).read_bytes())
-    report = analyze(price, args.signals_dir)
+    report = analyze(price, args.signals_dir, calendar=calendar)
     output = Path(args.output)
     if output.exists() or output.is_symlink():
         raise PricePathError("Price-path report cannot overwrite existing data")

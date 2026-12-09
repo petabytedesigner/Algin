@@ -1,0 +1,330 @@
+{
+  "inputs": [
+    [
+      {
+        "id": "A",
+        "decision": "2024-01-03T12:00:00+00:00",
+        "expires": "2024-01-03T12:30:00+00:00",
+        "direction": "LONG",
+        "units": "1000",
+        "stop": "1.0990",
+        "target": "1.1040",
+        "bound": "1.1010",
+        "budget": "20",
+        "gate": "RESEARCH_PREVIEW"
+      }
+    ],
+    [
+      {
+        "time": "2024-01-03T12:00:01+00:00",
+        "ordinal": 0,
+        "bid": "1.1000",
+        "ask": "1.1001",
+        "quality": "RESEARCH_VALID",
+        "entry_gate": "RESEARCH_CLEAR"
+      },
+      {
+        "time": "2024-01-03T12:00:02+00:00",
+        "ordinal": 0,
+        "bid": "1.1040",
+        "ask": "1.1041",
+        "quality": "RESEARCH_VALID",
+        "entry_gate": "RESEARCH_CLEAR"
+      }
+    ],
+    [
+      "2024-01-03T12:00:02+00:00"
+    ]
+  ],
+  "results": {
+    "zero_cost": {
+      "broker_verified": false,
+      "entry_allowed": false,
+      "events": [
+        {
+          "decision": "2024-01-03T12:00:00+00:00",
+          "event": "WAIT_ENTRY",
+          "expires": "2024-01-03T12:30:00+00:00",
+          "id": "A",
+          "ready_at": "2024-01-03T12:00:01+00:00",
+          "seq": 1,
+          "time": "2024-01-03T12:00:00+00:00"
+        },
+        {
+          "entry": "1.10010",
+          "event": "ENTRY_MODELED",
+          "id": "A",
+          "nominal_risk": "1.10000",
+          "ordinal": 0,
+          "ready_at": "2024-01-03T12:00:01+00:00",
+          "seq": 2,
+          "time": "2024-01-03T12:00:01+00:00"
+        },
+        {
+          "amount": "0",
+          "balance": "10000",
+          "event": "FINANCING_DEBIT",
+          "id": "A",
+          "seq": 3,
+          "time": "2024-01-03T12:00:02+00:00"
+        },
+        {
+          "balance": "10003.90000",
+          "entry_price": "1.10010",
+          "event": "RESOLVED_MODELED",
+          "exit": "TP",
+          "exit_price": "1.1040",
+          "fees": "0",
+          "financing": "0",
+          "gross": "3.90000",
+          "id": "A",
+          "net": "3.90000",
+          "ordinal": 0,
+          "risk_budget": "20",
+          "seq": 4,
+          "time": "2024-01-03T12:00:02+00:00",
+          "units": "1000"
+        }
+      ],
+      "excluded_events": [],
+      "halt": null,
+      "input_sha": "2aaf6aeb6f232acc78509c3f39870158b71f200e587fef9613e36b7612b31c37",
+      "known_balance": "10003.90000",
+      "last_verified_mark": {
+        "ask": "1.1041",
+        "balance": "10003.90000",
+        "bid": "1.1040",
+        "margin": "0",
+        "nav": "10003.90000",
+        "ordinal": 0,
+        "position": null,
+        "time": "2024-01-03T12:00:02+00:00"
+      },
+      "policy": {
+        "commission_per_side": "0",
+        "entry_slip_pips": "0",
+        "exit_slip_pips": "0",
+        "latency_ms": 1000,
+        "margin_rate": ".02",
+        "max_quote_gap_seconds": 20,
+        "max_rollovers": 2,
+        "price_step": ".00001",
+        "rollover_debit": "0",
+        "spread_cap_pips": "2.5",
+        "variable_cost_per_unit_side": "0"
+      },
+      "remaining_events_excluded": 0,
+      "remaining_position": null,
+      "research_only": true,
+      "results": {
+        "A": {
+          "balance": "10003.90000",
+          "entry_price": "1.10010",
+          "exit": "TP",
+          "exit_price": "1.1040",
+          "fees": "0",
+          "financing": "0",
+          "gross": "3.90000",
+          "net": "3.90000",
+          "ordinal": 0,
+          "risk_budget": "20",
+          "status": "RESOLVED_MODELED",
+          "units": "1000"
+        }
+      }
+    },
+    "baseline_fixture": {
+      "broker_verified": false,
+      "entry_allowed": false,
+      "events": [
+        {
+          "decision": "2024-01-03T12:00:00+00:00",
+          "event": "WAIT_ENTRY",
+          "expires": "2024-01-03T12:30:00+00:00",
+          "id": "A",
+          "ready_at": "2024-01-03T12:00:01+00:00",
+          "seq": 1,
+          "time": "2024-01-03T12:00:00+00:00"
+        },
+        {
+          "entry": "1.10020",
+          "event": "ENTRY_MODELED",
+          "id": "A",
+          "nominal_risk": "5.30000",
+          "ordinal": 0,
+          "ready_at": "2024-01-03T12:00:01+00:00",
+          "seq": 2,
+          "time": "2024-01-03T12:00:01+00:00"
+        },
+        {
+          "amount": "1",
+          "balance": "9998",
+          "event": "FINANCING_DEBIT",
+          "id": "A",
+          "seq": 3,
+          "time": "2024-01-03T12:00:02+00:00"
+        },
+        {
+          "balance": "10000.80000",
+          "entry_price": "1.10020",
+          "event": "RESOLVED_MODELED",
+          "exit": "TP",
+          "exit_price": "1.1040",
+          "fees": "2",
+          "financing": "1",
+          "gross": "3.80000",
+          "id": "A",
+          "net": "0.80000",
+          "ordinal": 0,
+          "risk_budget": "20",
+          "seq": 4,
+          "time": "2024-01-03T12:00:02+00:00",
+          "units": "1000"
+        }
+      ],
+      "excluded_events": [],
+      "halt": null,
+      "input_sha": "2aaf6aeb6f232acc78509c3f39870158b71f200e587fef9613e36b7612b31c37",
+      "known_balance": "10000.80000",
+      "last_verified_mark": {
+        "ask": "1.1041",
+        "balance": "10000.80000",
+        "bid": "1.1040",
+        "margin": "0",
+        "nav": "10000.80000",
+        "ordinal": 0,
+        "position": null,
+        "time": "2024-01-03T12:00:02+00:00"
+      },
+      "policy": {
+        "commission_per_side": "1",
+        "entry_slip_pips": "1",
+        "exit_slip_pips": "1",
+        "latency_ms": 1000,
+        "margin_rate": ".02",
+        "max_quote_gap_seconds": 20,
+        "max_rollovers": 2,
+        "price_step": ".00001",
+        "rollover_debit": "1",
+        "spread_cap_pips": "2.5",
+        "variable_cost_per_unit_side": "0"
+      },
+      "remaining_events_excluded": 0,
+      "remaining_position": null,
+      "research_only": true,
+      "results": {
+        "A": {
+          "balance": "10000.80000",
+          "entry_price": "1.10020",
+          "exit": "TP",
+          "exit_price": "1.1040",
+          "fees": "2",
+          "financing": "1",
+          "gross": "3.80000",
+          "net": "0.80000",
+          "ordinal": 0,
+          "risk_budget": "20",
+          "status": "RESOLVED_MODELED",
+          "units": "1000"
+        }
+      }
+    },
+    "stress_fixture": {
+      "broker_verified": false,
+      "entry_allowed": false,
+      "events": [
+        {
+          "decision": "2024-01-03T12:00:00+00:00",
+          "event": "WAIT_ENTRY",
+          "expires": "2024-01-03T12:30:00+00:00",
+          "id": "A",
+          "ready_at": "2024-01-03T12:00:01+00:00",
+          "seq": 1,
+          "time": "2024-01-03T12:00:00+00:00"
+        },
+        {
+          "entry": "1.10030",
+          "event": "ENTRY_MODELED",
+          "id": "A",
+          "nominal_risk": "9.50000",
+          "ordinal": 0,
+          "ready_at": "2024-01-03T12:00:01+00:00",
+          "seq": 2,
+          "time": "2024-01-03T12:00:01+00:00"
+        },
+        {
+          "amount": "2",
+          "balance": "9996",
+          "event": "FINANCING_DEBIT",
+          "id": "A",
+          "seq": 3,
+          "time": "2024-01-03T12:00:02+00:00"
+        },
+        {
+          "balance": "9997.70000",
+          "entry_price": "1.10030",
+          "event": "RESOLVED_MODELED",
+          "exit": "TP",
+          "exit_price": "1.1040",
+          "fees": "4",
+          "financing": "2",
+          "gross": "3.70000",
+          "id": "A",
+          "net": "-2.30000",
+          "ordinal": 0,
+          "risk_budget": "20",
+          "seq": 4,
+          "time": "2024-01-03T12:00:02+00:00",
+          "units": "1000"
+        }
+      ],
+      "excluded_events": [],
+      "halt": null,
+      "input_sha": "2aaf6aeb6f232acc78509c3f39870158b71f200e587fef9613e36b7612b31c37",
+      "known_balance": "9997.70000",
+      "last_verified_mark": {
+        "ask": "1.1041",
+        "balance": "9997.70000",
+        "bid": "1.1040",
+        "margin": "0",
+        "nav": "9997.70000",
+        "ordinal": 0,
+        "position": null,
+        "time": "2024-01-03T12:00:02+00:00"
+      },
+      "policy": {
+        "commission_per_side": "2",
+        "entry_slip_pips": "2",
+        "exit_slip_pips": "2",
+        "latency_ms": 1000,
+        "margin_rate": ".02",
+        "max_quote_gap_seconds": 20,
+        "max_rollovers": 2,
+        "price_step": ".00001",
+        "rollover_debit": "2",
+        "spread_cap_pips": "2.5",
+        "variable_cost_per_unit_side": "0"
+      },
+      "remaining_events_excluded": 0,
+      "remaining_position": null,
+      "research_only": true,
+      "results": {
+        "A": {
+          "balance": "9997.70000",
+          "entry_price": "1.10030",
+          "exit": "TP",
+          "exit_price": "1.1040",
+          "fees": "4",
+          "financing": "2",
+          "gross": "3.70000",
+          "net": "-2.30000",
+          "ordinal": 0,
+          "risk_budget": "20",
+          "status": "RESOLVED_MODELED",
+          "units": "1000"
+        }
+      }
+    }
+  },
+  "note": "same synthetic quotes, same units and decision; not broker costs or strategy performance"
+}

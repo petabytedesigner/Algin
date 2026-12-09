@@ -1,0 +1,73 @@
+{
+  "comparisons": [
+    {
+      "repository_full_name": "petabytedesigner/Algin",
+      "base": "c6e423198f4575e1f0980e56c26ee5d822e87721",
+      "head": "main",
+      "status": "identical",
+      "ahead_by": 0,
+      "behind_by": 0,
+      "total_commits": 0,
+      "too_large": null,
+      "base_commit": {
+        "sha": "c6e423198f4575e1f0980e56c26ee5d822e87721",
+        "url": "https://api.github.com/repos/petabytedesigner/Algin/commits/c6e423198f4575e1f0980e56c26ee5d822e87721",
+        "html_url": "https://github.com/petabytedesigner/Algin/commit/c6e423198f4575e1f0980e56c26ee5d822e87721"
+      },
+      "merge_base_commit": {
+        "sha": "c6e423198f4575e1f0980e56c26ee5d822e87721",
+        "url": "https://api.github.com/repos/petabytedesigner/Algin/commits/c6e423198f4575e1f0980e56c26ee5d822e87721",
+        "html_url": "https://github.com/petabytedesigner/Algin/commit/c6e423198f4575e1f0980e56c26ee5d822e87721"
+      },
+      "files": []
+    },
+    {
+      "repository_full_name": "petabytedesigner/Algin",
+      "base": "94d000210234484320976e955799ea6949a24936",
+      "head": "research/category30-prebacktest-04-execution-2026-12-06",
+      "status": "identical",
+      "ahead_by": 0,
+      "behind_by": 0,
+      "total_commits": 0,
+      "too_large": null,
+      "base_commit": {
+        "sha": "94d000210234484320976e955799ea6949a24936",
+        "url": "https://api.github.com/repos/petabytedesigner/Algin/commits/94d000210234484320976e955799ea6949a24936",
+        "html_url": "https://github.com/petabytedesigner/Algin/commit/94d000210234484320976e955799ea6949a24936"
+      },
+      "merge_base_commit": {
+        "sha": "94d000210234484320976e955799ea6949a24936",
+        "url": "https://api.github.com/repos/petabytedesigner/Algin/commits/94d000210234484320976e955799ea6949a24936",
+        "html_url": "https://github.com/petabytedesigner/Algin/commit/94d000210234484320976e955799ea6949a24936"
+      },
+      "files": []
+    }
+  ],
+  "blobs": {
+    "main/broker/financial_ledger.py": {
+      "sha": "d29e0abf84abd51d342c80514218cafe0e6ac220",
+      "actual": "d29e0abf84abd51d342c80514218cafe0e6ac220",
+      "url": "https://github.com/petabytedesigner/Algin/blob/c6e423198f4575e1f0980e56c26ee5d822e87721/broker/financial_ledger.py"
+    },
+    "main/storage/intent_journal.py": {
+      "sha": "df20c1a40c92f9fe4d67cb16ea53201cda5bac8e",
+      "actual": "df20c1a40c92f9fe4d67cb16ea53201cda5bac8e",
+      "url": "https://github.com/petabytedesigner/Algin/blob/c6e423198f4575e1f0980e56c26ee5d822e87721/storage/intent_journal.py"
+    },
+    "research/broker/financial_ledger.py": {
+      "sha": "d29e0abf84abd51d342c80514218cafe0e6ac220",
+      "actual": "d29e0abf84abd51d342c80514218cafe0e6ac220",
+      "url": "https://github.com/petabytedesigner/Algin/blob/94d000210234484320976e955799ea6949a24936/broker/financial_ledger.py"
+    },
+    "research/storage/intent_journal.py": {
+      "sha": "df20c1a40c92f9fe4d67cb16ea53201cda5bac8e",
+      "actual": "df20c1a40c92f9fe4d67cb16ea53201cda5bac8e",
+      "url": "https://github.com/petabytedesigner/Algin/blob/94d000210234484320976e955799ea6949a24936/storage/intent_journal.py"
+    },
+    "research/analytics/historical_sequence.py": {
+      "sha": "dae95a1b666be645e2e120937bfdd8f87b33115d",
+      "actual": "dae95a1b666be645e2e120937bfdd8f87b33115d",
+      "url": "https://github.com/petabytedesigner/Algin/blob/94d000210234484320976e955799ea6949a24936/analytics/historical_sequence.py"
+    }
+  }
+}

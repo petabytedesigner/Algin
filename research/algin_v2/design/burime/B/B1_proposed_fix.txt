@@ -1,0 +1,7 @@
+Propozim lokal; NUK është aplikuar në GitHub.
+$template = Get-Content research/mt5_ticks/AlginTickMonth.mq5 -Raw
+$startToken = "#define EXPORT_START D'2023.01.01 00:00:00'"
+$endToken = "#define EXPORT_END D'2023.02.01 00:00:00'"
+if (($template.Split([string[]]@($startToken),[StringSplitOptions]::None).Count -ne 2) -or ($template.Split([string[]]@($endToken),[StringSplitOptions]::None).Count -ne 2) -or ($end -le $start)) { throw 'Invalid export date template' }
+$template.Replace($startToken,"#define EXPORT_START D'$($start.ToString('yyyy.MM.dd')) 00:00:00'").Replace($endToken,"#define EXPORT_END D'$($end.ToString('yyyy.MM.dd')) 00:00:00'") | Set-Content $script -Encoding ascii
+# Testi i zëvendësimit 46/46 është ekuivalent në Python; PowerShell vetë nuk është ekzekutuar.
