@@ -57,9 +57,12 @@ def evaluate(req):
  try:
   with localcontext() as ctx:
    ctx.prec=40
-   if req.get('instrument')!='EUR_USD' or req.get('profile') not in POLICY['news_profiles'] or req.get('mode')!='SYNTHETIC_RESEARCH' or req.get('profile')=='OPERATIVE_OFF_30':return deny('CONTEXT_INVALID')
+   historical=req.get('mode')=='HISTORICAL_RESEARCH'
+   if req.get('instrument')!='EUR_USD' or req.get('profile') not in POLICY['news_profiles'] or req.get('mode') not in ('SYNTHETIC_RESEARCH','HISTORICAL_RESEARCH') or req.get('profile')=='OPERATIVE_OFF_30':return deny('CONTEXT_INVALID')
+   if historical and (req.get('clock_assumption')!='MT5_UTC_CANDIDATE_EUROPE_HELSINKI' or req.get('broker_verified') is not False):return deny('CONTEXT_INVALID')
    t=utc(req['now']);s=req['signal'];q=req['quote'];a=req['account']
-   if s.get('complete') is not True or s.get('data_verified') is not True or s.get('clock')!='SYNTHETIC_UTC':return deny('CANDLE_UNVERIFIED')
+   if s.get('complete') is not True or s.get('data_verified') is not True or s.get('clock')!=('MT5_UTC_CANDIDATE' if historical else 'SYNTHETIC_UTC'):return deny('CANDLE_UNVERIFIED')
+   if historical and s.get('clock_certified') is not False:return deny('CANDLE_UNVERIFIED')
    open_t=utc(s['confirmation_start']);close_t=utc(s['confirmation_close']);decision=utc(s['decision_time'])
    if open_t.minute%15 or open_t.second or open_t.microsecond or close_t-open_t!=timedelta(minutes=15) or not open_t<close_t<=decision<=t:return deny('CANDLE_OR_SIGNAL_TIME_INVALID')
    if t-close_t>=timedelta(seconds=POLICY['signal_ttl_seconds']):return deny('SIGNAL_EXPIRED')
@@ -67,6 +70,7 @@ def evaluate(req):
    if direction not in ('LONG','SHORT') or grade not in ('A','B') or not (D(60)<=sc<=100) or (grade=='A')!=(sc>=80):return deny('GRADE_NOT_TRADEABLE')
    ok,active=session(t)
    if not ok:return deny('SESSION_BLOCK')
+   if historical and req['profile']=='RESEARCH_STRICT_10':return deny('NEWS_UNKNOWN')
    ncode,ok=news(t,req['profile'],req['news'])
    if not ok:return deny(ncode)
    qt=utc(q['time'])
@@ -75,7 +79,9 @@ def evaluate(req):
    bid,ask=dec(q['bid']),dec(q['ask'])
    if not 0<bid<ask:return deny('QUOTE_INVALID_SPREAD')
    if (ask-bid)/D('.0001')>dec(POLICY['spread_max_pips']):return deny('SPREAD_TOO_WIDE')
-   if q.get('tradeable') is not True:return deny('TRADEABILITY_UNKNOWN')
+   if historical:
+    if q.get('tradeable') is not None or q.get('tradeability')!='ASSUMED_POSITIVE_SPREAD_RESEARCH':return deny('TRADEABILITY_UNKNOWN')
+   elif q.get('tradeable') is not True:return deny('TRADEABILITY_UNKNOWN')
    at=utc(a['time']);start=utc(a['read_started_at'])
    if not start<=at<=t:return deny('ACCOUNT_TIME_INVALID')
    if t-start>timedelta(seconds=POLICY['account_max_seconds']):return deny('ACCOUNT_STALE')
