@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['research/algin_v2/g_work/*.py', 'research/algin_v2/g_work/inputs.json', 'research/algin_v2/g_work/requirements.txt', 'research/algin_v2/*_work/model.py', 'research/algin_v2/e_work/policy.py', 'research/algin_v2/design/burime/C/*.csv', 'research/algin_v2/design/burime/Ç/aggregate.cpp', '.github/workflows/algin-v2-group-g.yml']
   push:
-    branches: [main, integration/algin-v2-group-g-2026-12-09]
+    branches: [main, integration/algin-v2-group-g-2026-12-09, integration/algin-v2-group-g-continuation-2026-12-10]
     paths: ['research/algin_v2/g_work/*.py', 'research/algin_v2/g_work/inputs.json', 'research/algin_v2/g_work/requirements.txt', 'research/algin_v2/*_work/model.py', 'research/algin_v2/e_work/policy.py', 'research/algin_v2/design/burime/C/*.csv', 'research/algin_v2/design/burime/Ç/aggregate.cpp', '.github/workflows/algin-v2-group-g.yml']
   workflow_dispatch:
     inputs:
@@ -42,10 +42,10 @@ jobs:
           python -m venv "$RUNNER_TEMP/algin-g-unit"
           "$RUNNER_TEMP/algin-g-unit/bin/python" -m pip install -r research/algin_v2/g_work/requirements.txt
           "$RUNNER_TEMP/algin-g-unit/bin/python" -m pip check
-          "$RUNNER_TEMP/algin-g-unit/bin/python" -m unittest research.algin_v2.g_work.test_g -v
+          "$RUNNER_TEMP/algin-g-unit/bin/python" -m unittest research.algin_v2.g_work.test_g research.algin_v2.g_work.test_coverage -v
   historical:
     needs: unit
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/integration/algin-v2-group-g-2026-12-09')
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/integration/algin-v2-group-g-2026-12-09' || github.ref == 'refs/heads/integration/algin-v2-group-g-continuation-2026-12-10'))
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -88,5 +88,39 @@ jobs:
         with:
           name: algin-v2-g-checkpoints
           path: ${{ runner.temp }}/algin-g-output/
+          if-no-files-found: warn
+          retention-days: 90
+
+  coverage:
+    needs: unit
+    if: (github.event_name == 'workflow_dispatch' && inputs.resume_artifact_id == '' && inputs.profile == 'RESEARCH_OFF') || (github.event_name == 'push' && github.ref == 'refs/heads/integration/algin-v2-group-g-continuation-2026-12-10')
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - name: Install pinned research dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/algin-g-coverage-venv"
+          "$RUNNER_TEMP/algin-g-coverage-venv/bin/python" -m pip install -r research/algin_v2/g_work/requirements.txt
+          "$RUNNER_TEMP/algin-g-coverage-venv/bin/python" -m pip check
+      - name: Compile verified input aggregator
+        run: g++ -O3 -std=c++17 'research/algin_v2/design/burime/Ç/aggregate.cpp' -o "$RUNNER_TEMP/algin-g-aggregate"
+      - name: Audit all quote coverage and every candidate with strict isolated ledgers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          "$RUNNER_TEMP/algin-g-coverage-venv/bin/python" -m research.algin_v2.g_work.coverage \
+            --aggregator "$RUNNER_TEMP/algin-g-aggregate" --output "$RUNNER_TEMP/algin-g-coverage"
+      - name: Upload quote audit with independent episode evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: algin-v2-g-coverage
+          path: ${{ runner.temp }}/algin-g-coverage/
           if-no-files-found: warn
           retention-days: 90
