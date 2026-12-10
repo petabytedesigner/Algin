@@ -28,6 +28,25 @@ Ndaj raportet historike nga artefaktet operative; dokumento adapterët e vjetër
 
 **Pranimi.** Një operator tjetër mund të rindërtojë rezultatet nga manifesti dhe udhëzimi.
 
+## Vazhdimi i miratuar më 10.12.2026 (G.5–G.9)
+
+### G.5 — Auditimi i kuotave
+Klasifiko të gjithë ticks, spread zero, seri dhe intervale. Pranimi: 46 muaj të verifikuar pa modifikim të burimit.
+
+### G.6 — Trajtimi i intervaleve të pasigurta
+Përcakto shkakun e provueshëm dhe metodën që ruan kontratën B.4. Pranimi: burim/evidencë e kualifikuar ose miratim i ndryshimit të deklaruar të modelit; pa imputim të fshehtë apo lirimin e riskut.
+
+### G.7 — Auditimi i pengesave
+Ekzekuto diagnostikën për secilin kandidat dhe klasifiko refuzimet, intervalet dhe rezultatet e papërcaktuara. Pranimi: gjurmë e verifikuar për çdo kandidat, pa e quajtur portofol.
+
+### G.8 — Riekzekutimi
+Riekzekuto backtest-in kronologjik në Actions. Pranimi: të gjithë muajt, ledger i rakorduar, pa pozicion të papërcaktuar që bllokon portofolin.
+
+### G.9 — Verifikimi përfundimtar
+Verifiko mbulimin, rakordimin, checkpoint-et dhe riprodhueshmërinë financiare. Pranimi: rezultat i plotë i vlefshëm për skenarin e dokumentuar; GJ vetëm me miratim.
+
+Statusi aktual: [G_CONTINUATION.md](../../g_work/G_CONTINUATION.md). G.5/G.7 të verifikuara, G.6/G.8/G.9 të bllokuara nga evidenca e kuotave.
+
 ## Dorëzimi
 
 Udhëzim i vetëm ekzekutimi, manifest hyrjesh/daljesh dhe gjurmë vendimi. Regjistro commit-in, skedarin e provës, çdo kufizim dhe detyrën e parë ende të hapur.

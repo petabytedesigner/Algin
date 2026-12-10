@@ -1,6 +1,6 @@
 # Regjistri i dorëzimit • 7 dhjetor 2026 • v2.0
 
-**Pika e vetme e rifillimit: GJ.1 (pas miratimit të pronarit). A–G të mbyllura për fazat e dokumentuara; G: 46/46 muaj në GitHub Actions, RESEARCH_HALTED_UNKNOWN (NAV final null). C strict/UTC MT5/tradeability dhe integrimi operacional mbeten të hapura.**
+**Pika e vetme e rifillimit: G.6 (evidenca e kuotave). G.1–G.5/G.7 të verifikuara në kërkim; G.6/G.8/G.9 BLLOKUAR. Grupi G nuk është mbyllur; GJ nuk është nisur.**
 
 **Konteksti që duhet ruajtur.** Snapshot-i research kishte skanerin në OBSERVE_ONLY dhe shkrimet operative të bllokuara. Raporti i ruajtur në docs/PHASE_C_CATEGORY_12_REAL_RESULTS.md regjistron një hapje reale Practice me SL/TP dhe një reduktim të pjesshëm. Mbyllja e mbetjes ishte raportuar nga pronari, por dokumenti nuk e rakordonte me transaksion final. Kjo provë historike nuk përcakton gjendjen e sotme të llogarisë. Mos nis urdhër për të rikrijuar një provë që mund të lexohet. Repozitori dhe dëshmitë e reja kontrollohen sipas datës.
 
@@ -48,4 +48,15 @@ GitHub: main c6e4231, research 94d0002; nuk ka commit nga C–Ë. Dy workflow t�
 | G.1–G.4 | MBYLLUR (integrimi kërkimor; rezultati financiar i pazgjidhur) | ../g_work/STATUS.md; ../g_work/G_evidence.json; Actions #48425007081, PR #48 |
 | GJ.1 | HAPUR (pret miratim) | Vlerësimi i ndarë nga verifikimi teknik G; nuk ka performancë të certifikuar |
 
-Pika e rifillimit GJ.1. Asnjë urdhër ose ndryshim operacional. Mos plotëso automatikisht 123 ngjarjet pa UTC. Provat origjinale të datuara më lart nuk përfaqësojnë HEAD-in aktual; përdor PR #47, #48 dhe statusin e G.
+Pika e rifillimit e shënuar më 09.12.2026 (GJ.1) është zëvendësuar më 10.12.2026 nga G.6. Asnjë urdhër ose ndryshim operacional. Mos plotëso automatikisht 123 ngjarjet pa UTC. Provat origjinale të datuara më lart nuk përfaqësojnë HEAD-in aktual; përdor PR #47, #48 dhe statusin e G.
+
+## Vazhdimi i G — 10.12.2026
+
+| Detyra | Gjendja | Evidenca |
+|---|---|---|
+| G.5 | MBYLLUR | 46 muaj; 105035436 ticks; 36025386 zero |
+| G.6 | BLLOKUAR | B.4; 3/3 HTTP 503 në mostrat alternative; pa adoptim |
+| G.7 | MBYLLUR | 22 episode; 13 no entry; 8 censored; 1 resolved; 5606 F events |
+| G.8–G.9 | BLLOKUAR | 46/46 muaj dhe ledger identik; portofoli RESEARCH_HALTED_UNKNOWN |
+
+Evidenca: ../g_work/G_CONTINUATION.md dhe ../g_work/G_coverage_evidence.json; PR #49; Actions 48607665427. Pika e rifillimit G.6. Nuk ka kaluar në GJ.

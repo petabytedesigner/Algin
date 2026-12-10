@@ -1,5 +1,5 @@
 # ALGIN • Dosja inxhinierike v2.0
-**9 dhjetor 2026 | A–G të trajtuara për projektim/kërkim/prototip dhe integrim offline. G.1–G.4 të verifikuara në Actions; rezultati financiar RESEARCH_HALTED_UNKNOWN. GJ.1 pas miratimit. Certifikimet dhe integrimi real të hapura.**
+**10 dhjetor 2026 | A–F të trajtuara; G.1–G.5 dhe G.7 të verifikuara në kërkim, G.6/G.8/G.9 BLLOKUAR nga të dhënat. Grupi G HAPUR; GJ nuk është nisur. Certifikimet dhe integrimi real të hapura.**
 
 ALGIN merr qirinj të mbyllur, identifikon breakout dhe retest, kontrollon politikat e hyrjes, llogarit madhësinë e pozicionit dhe ndjek çdo veprim deri te transaksioni dhe rezultati financiar. Rikuperimi pas ndërprerjes është pjesë e arkitekturës. Shërbimi duhet të rindërtojë riskun e çdo pozicioni përpara se të hapë një tjetër.
 
