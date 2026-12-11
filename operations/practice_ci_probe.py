@@ -59,6 +59,14 @@ def main(argv=None, *, root=REPO_ROOT):
             if not all(action_env.values()):
                 raise ValueError("GitHub Actions credentials unavailable")
             existing = account_environment(Path(root), environ=action_env)
+            mode = os.environ.get("ALGIN_PRACTICE_PROBE_MODE") or "ACCOUNT"
+            if mode == "G6_S5":
+                from research.algin_v2.g_work.oanda_s5 import action_gate, run_action
+                if not action_gate(os.environ):
+                    raise ValueError("S5 requires explicit main-only dispatch")
+                return run_action(existing)
+            if mode != "ACCOUNT":
+                raise ValueError("Unapproved manual probe mode")
         else:
             existing = account_environment(Path(root), environ={})
         # config.py loads process env at import; set these values only in

@@ -5,6 +5,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      probe:
+        description: Explicit read-only Practice probe
+        type: choice
+        required: true
+        options: [ACCOUNT, G6_S5]
+        default: ACCOUNT
 
 permissions:
   contents: read
@@ -25,6 +32,8 @@ jobs:
           python -c 'import config; from broker.practice_transport import _PRACTICE_WRITES_RELEASED; assert config.ORDER_WRITES_ENABLED is False; assert _PRACTICE_WRITES_RELEASED is False'
       - name: Practice probe contract tests (no credentials)
         run: python -m unittest discover -s tests -p 'test_phase_c_category12.py' -v
+      - name: Verify G.6 S5 offline contracts without credentials
+        run: python -m unittest research.algin_v2.g_work.test_oanda_s5 -v
 
   authenticated-practice-read:
     # Operator-only GET with repository secrets; never for PR or push jobs.
@@ -32,6 +41,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    env:
+      ALGIN_PRACTICE_PROBE_MODE: ${{ inputs.probe || 'ACCOUNT' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -46,3 +57,11 @@ jobs:
           OANDA_API_TOKEN: ${{ secrets.OANDA }}
           OANDA_ACCOUNT_ID: ${{ secrets.OANDA_ACCOUNT_ID }}
         run: python -m operations.practice_ci_probe --run-actions
+      - name: Preserve sanitized S5 report
+        if: always() && inputs.probe == 'G6_S5'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: algin-v2-g6-oanda-s5
+          path: ${{ runner.temp }}/g6-oanda-s5.json
+          if-no-files-found: warn
+          retention-days: 90
