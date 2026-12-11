@@ -1,0 +1,1602 @@
+{
+  "aggregate_side_differences_count_by_case": {
+    "ask.c": 8,
+    "ask.h": 8,
+    "ask.l": 8,
+    "ask.o": 8,
+    "bid.c": 8,
+    "bid.h": 8,
+    "bid.l": 8,
+    "bid.o": 8,
+    "mid.c": 0,
+    "mid.h": 0,
+    "mid.l": 0,
+    "mid.o": 0
+  },
+  "artifact_id": 16553393505,
+  "artifact_report_sha256": "f91330c1ecaee927e66778d9e3810fcea3f84f8582fe0a1824600c7b272620ac",
+  "artifact_zip_sha256": "6bec91f93b5b538181aa3f54bd57ebfd544d1ab05eabfc3f37621b1835b23e03",
+  "attempted": 8,
+  "broker_mutations": 0,
+  "cases": [
+    {
+      "anchor": "2023-09-27T09:49:13.697000+00:00",
+      "archive_m15_reference": {
+        "ask": {
+          "c": "1.05609",
+          "h": "1.05646",
+          "l": "1.05546",
+          "o": "1.05550"
+        },
+        "bid": {
+          "c": "1.05594",
+          "h": "1.05631",
+          "l": "1.05530",
+          "o": "1.05535"
+        },
+        "close_spread_pips": "1.50000",
+        "complete": true,
+        "mid": {
+          "c": "1.05602",
+          "h": "1.05638",
+          "l": "1.05538",
+          "o": "1.05542"
+        },
+        "open_spread_pips": "1.50000",
+        "reference_side_bound": {
+          "side": "ask",
+          "stop_touched": true,
+          "target_touched": false
+        },
+        "time": "2023-09-27T09:45:00Z",
+        "volume": 928
+      },
+      "direction": "SHORT",
+      "first_observed_touch": {
+        "boundaries": [
+          "SL"
+        ],
+        "inside_overlap": false,
+        "time": "2023-09-27T09:52:50Z"
+      },
+      "http_status": 200,
+      "mid_matches": true,
+      "missing_overlap": [],
+      "missing_slots_m15": 14,
+      "observed_boundary_touches": [
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:52:50Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:53:20Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:53:25Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:53:30Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:53:45Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:53:50Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:53:55Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:54:00Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:54:10Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:54:15Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:54:20Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:54:25Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:54:30Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:54:35Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:54:40Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:54:45Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:54:50Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:54:55Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:55:00Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:55:05Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:55:15Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:55:20Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:55:25Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:55:30Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:55:35Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:55:40Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:55:45Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:55:50Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:55:55Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:56:00Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:56:05Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:56:10Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:56:15Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:56:20Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:56:25Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:56:30Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2023-09-27T09:56:35Z"
+        }
+      ],
+      "observed_overlap_candles": [
+        {
+          "ask": {
+            "c": "1.05594",
+            "h": "1.05597",
+            "l": "1.05594",
+            "o": "1.05597"
+          },
+          "bid": {
+            "c": "1.05566",
+            "h": "1.05569",
+            "l": "1.05566",
+            "o": "1.05568"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.05580",
+            "h": "1.05583",
+            "l": "1.05580",
+            "o": "1.05582"
+          },
+          "time": "2023-09-27T09:49:10Z",
+          "volume": 6
+        }
+      ],
+      "overlap_slots": 1,
+      "reason": "UNUSABLE_QUOTE",
+      "request": {
+        "from": "2023-09-27T09:45:00Z",
+        "granularity": "S5",
+        "includeFirst": "true",
+        "price": "MBA",
+        "smooth": "false",
+        "to": "2023-09-27T10:00:00Z",
+        "units": "1"
+      },
+      "response_sha256": "92f4f8e16cddedbd0cbc9d9aff416cfceba383efd7d55b515f3e853e4182a13a",
+      "s5_candles": 166,
+      "s5_observed_aggregate": {
+        "ask": {
+          "c": "1.05616",
+          "h": "1.05653",
+          "l": "1.05553",
+          "o": "1.05557"
+        },
+        "bid": {
+          "c": "1.05587",
+          "h": "1.05624",
+          "l": "1.05523",
+          "o": "1.05528"
+        },
+        "mid": {
+          "c": "1.05602",
+          "h": "1.05638",
+          "l": "1.05538",
+          "o": "1.05542"
+        },
+        "volume": 928
+      },
+      "spread_open_close_pips_max": "3.10000",
+      "spread_open_close_pips_min": "2.80000",
+      "status": "REFERENCE_NO_BOUNDARY_IN_OVERLAPPING_S5",
+      "stop": "1.05630",
+      "target": "1.05186",
+      "volume": 928,
+      "volume_matches": true
+    },
+    {
+      "anchor": "2023-12-29T21:03:21.016000+00:00",
+      "archive_m15_reference": {
+        "ask": {
+          "c": "1.10366",
+          "h": "1.10420",
+          "l": "1.10349",
+          "o": "1.10418"
+        },
+        "bid": {
+          "c": "1.10349",
+          "h": "1.10406",
+          "l": "1.10334",
+          "o": "1.10403"
+        },
+        "close_spread_pips": "1.70000",
+        "complete": true,
+        "mid": {
+          "c": "1.10358",
+          "h": "1.10413",
+          "l": "1.10342",
+          "o": "1.10410"
+        },
+        "open_spread_pips": "1.50000",
+        "reference_side_bound": {
+          "side": "ask",
+          "stop_touched": false,
+          "target_touched": false
+        },
+        "time": "2023-12-29T21:00:00Z",
+        "volume": 410
+      },
+      "direction": "SHORT",
+      "first_observed_touch": null,
+      "http_status": 200,
+      "mid_matches": true,
+      "missing_overlap": [
+        "2023-12-29T21:03:10Z",
+        "2023-12-29T21:03:15Z"
+      ],
+      "missing_slots_m15": 58,
+      "observed_boundary_touches": [],
+      "observed_overlap_candles": [
+        {
+          "ask": {
+            "c": "1.10404",
+            "h": "1.10404",
+            "l": "1.10404",
+            "o": "1.10404"
+          },
+          "bid": {
+            "c": "1.10373",
+            "h": "1.10373",
+            "l": "1.10373",
+            "o": "1.10373"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.10388",
+            "h": "1.10388",
+            "l": "1.10388",
+            "o": "1.10388"
+          },
+          "time": "2023-12-29T21:03:00Z",
+          "volume": 1
+        },
+        {
+          "ask": {
+            "c": "1.10406",
+            "h": "1.10406",
+            "l": "1.10406",
+            "o": "1.10406"
+          },
+          "bid": {
+            "c": "1.10374",
+            "h": "1.10374",
+            "l": "1.10374",
+            "o": "1.10374"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.10390",
+            "h": "1.10390",
+            "l": "1.10390",
+            "o": "1.10390"
+          },
+          "time": "2023-12-29T21:03:05Z",
+          "volume": 1
+        },
+        {
+          "ask": {
+            "c": "1.10406",
+            "h": "1.10406",
+            "l": "1.10406",
+            "o": "1.10406"
+          },
+          "bid": {
+            "c": "1.10376",
+            "h": "1.10376",
+            "l": "1.10376",
+            "o": "1.10376"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.10391",
+            "h": "1.10391",
+            "l": "1.10391",
+            "o": "1.10391"
+          },
+          "time": "2023-12-29T21:03:20Z",
+          "volume": 1
+        },
+        {
+          "ask": {
+            "c": "1.10406",
+            "h": "1.10406",
+            "l": "1.10406",
+            "o": "1.10406"
+          },
+          "bid": {
+            "c": "1.10374",
+            "h": "1.10374",
+            "l": "1.10374",
+            "o": "1.10374"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.10390",
+            "h": "1.10390",
+            "l": "1.10390",
+            "o": "1.10390"
+          },
+          "time": "2023-12-29T21:03:25Z",
+          "volume": 1
+        }
+      ],
+      "overlap_slots": 6,
+      "reason": "QUOTE_GAP",
+      "request": {
+        "from": "2023-12-29T21:00:00Z",
+        "granularity": "S5",
+        "includeFirst": "true",
+        "price": "MBA",
+        "smooth": "false",
+        "to": "2023-12-29T21:15:00Z",
+        "units": "1"
+      },
+      "response_sha256": "44865153e673cf361da4c8ebd89bdf5910e03cbb6e4c7c10799724bd95e76280",
+      "s5_candles": 122,
+      "s5_observed_aggregate": {
+        "ask": {
+          "c": "1.10373",
+          "h": "1.10427",
+          "l": "1.10356",
+          "o": "1.10425"
+        },
+        "bid": {
+          "c": "1.10342",
+          "h": "1.10399",
+          "l": "1.10327",
+          "o": "1.10396"
+        },
+        "mid": {
+          "c": "1.10358",
+          "h": "1.10413",
+          "l": "1.10342",
+          "o": "1.10410"
+        },
+        "volume": 410
+      },
+      "spread_open_close_pips_max": "3.30000",
+      "spread_open_close_pips_min": "2.80000",
+      "status": "REFERENCE_INCOMPLETE_OVERLAP",
+      "stop": "1.10545",
+      "target": "1.10009",
+      "volume": 410,
+      "volume_matches": true
+    },
+    {
+      "anchor": "2024-06-26T19:29:33.183000+00:00",
+      "archive_m15_reference": {
+        "ask": {
+          "c": "1.06777",
+          "h": "1.06787",
+          "l": "1.06764",
+          "o": "1.06772"
+        },
+        "bid": {
+          "c": "1.06762",
+          "h": "1.06773",
+          "l": "1.06749",
+          "o": "1.06758"
+        },
+        "close_spread_pips": "1.50000",
+        "complete": true,
+        "mid": {
+          "c": "1.06770",
+          "h": "1.06780",
+          "l": "1.06756",
+          "o": "1.06765"
+        },
+        "open_spread_pips": "1.40000",
+        "reference_side_bound": {
+          "side": "ask",
+          "stop_touched": false,
+          "target_touched": false
+        },
+        "time": "2024-06-26T19:15:00Z",
+        "volume": 313
+      },
+      "direction": "SHORT",
+      "first_observed_touch": null,
+      "http_status": 200,
+      "mid_matches": true,
+      "missing_overlap": [
+        "2024-06-26T19:29:20Z",
+        "2024-06-26T19:29:25Z"
+      ],
+      "missing_slots_m15": 68,
+      "observed_boundary_touches": [],
+      "observed_overlap_candles": [
+        {
+          "ask": {
+            "c": "1.06784",
+            "h": "1.06784",
+            "l": "1.06784",
+            "o": "1.06784"
+          },
+          "bid": {
+            "c": "1.06756",
+            "h": "1.06756",
+            "l": "1.06756",
+            "o": "1.06756"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.06770",
+            "h": "1.06770",
+            "l": "1.06770",
+            "o": "1.06770"
+          },
+          "time": "2024-06-26T19:29:10Z",
+          "volume": 1
+        },
+        {
+          "ask": {
+            "c": "1.06784",
+            "h": "1.06784",
+            "l": "1.06784",
+            "o": "1.06784"
+          },
+          "bid": {
+            "c": "1.06755",
+            "h": "1.06755",
+            "l": "1.06755",
+            "o": "1.06755"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.06770",
+            "h": "1.06770",
+            "l": "1.06770",
+            "o": "1.06770"
+          },
+          "time": "2024-06-26T19:29:15Z",
+          "volume": 1
+        },
+        {
+          "ask": {
+            "c": "1.06784",
+            "h": "1.06784",
+            "l": "1.06784",
+            "o": "1.06784"
+          },
+          "bid": {
+            "c": "1.06756",
+            "h": "1.06756",
+            "l": "1.06756",
+            "o": "1.06756"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.06770",
+            "h": "1.06770",
+            "l": "1.06770",
+            "o": "1.06770"
+          },
+          "time": "2024-06-26T19:29:30Z",
+          "volume": 1
+        }
+      ],
+      "overlap_slots": 5,
+      "reason": "QUOTE_GAP",
+      "request": {
+        "from": "2024-06-26T19:15:00Z",
+        "granularity": "S5",
+        "includeFirst": "true",
+        "price": "MBA",
+        "smooth": "false",
+        "to": "2024-06-26T19:30:00Z",
+        "units": "1"
+      },
+      "response_sha256": "28e85bc6d71ae0e149aceb0214732006c3a3e94f1f356f6bf124a5b695efcd16",
+      "s5_candles": 112,
+      "s5_observed_aggregate": {
+        "ask": {
+          "c": "1.06784",
+          "h": "1.06794",
+          "l": "1.06771",
+          "o": "1.06779"
+        },
+        "bid": {
+          "c": "1.06755",
+          "h": "1.06766",
+          "l": "1.06742",
+          "o": "1.06751"
+        },
+        "mid": {
+          "c": "1.06770",
+          "h": "1.06780",
+          "l": "1.06756",
+          "o": "1.06765"
+        },
+        "volume": 313
+      },
+      "spread_open_close_pips_max": "3.00000",
+      "spread_open_close_pips_min": "2.80000",
+      "status": "REFERENCE_INCOMPLETE_OVERLAP",
+      "stop": "1.06831",
+      "target": "1.06475",
+      "volume": 313,
+      "volume_matches": true
+    },
+    {
+      "anchor": "2024-09-02T18:30:29.067000+00:00",
+      "archive_m15_reference": {
+        "ask": {
+          "c": "1.10719",
+          "h": "1.10720",
+          "l": "1.10710",
+          "o": "1.10710"
+        },
+        "bid": {
+          "c": "1.10702",
+          "h": "1.10702",
+          "l": "1.10694",
+          "o": "1.10694"
+        },
+        "close_spread_pips": "1.70000",
+        "complete": true,
+        "mid": {
+          "c": "1.10710",
+          "h": "1.10711",
+          "l": "1.10702",
+          "o": "1.10702"
+        },
+        "open_spread_pips": "1.60000",
+        "reference_side_bound": {
+          "side": "bid",
+          "stop_touched": false,
+          "target_touched": false
+        },
+        "time": "2024-09-02T18:30:00Z",
+        "volume": 45
+      },
+      "direction": "LONG",
+      "first_observed_touch": null,
+      "http_status": 200,
+      "mid_matches": true,
+      "missing_overlap": [
+        "2024-09-02T18:30:05Z",
+        "2024-09-02T18:30:10Z",
+        "2024-09-02T18:30:15Z",
+        "2024-09-02T18:30:20Z",
+        "2024-09-02T18:30:25Z",
+        "2024-09-02T18:30:30Z",
+        "2024-09-02T18:30:35Z",
+        "2024-09-02T18:30:40Z",
+        "2024-09-02T18:30:45Z"
+      ],
+      "missing_slots_m15": 155,
+      "observed_boundary_touches": [],
+      "observed_overlap_candles": [
+        {
+          "ask": {
+            "c": "1.10717",
+            "h": "1.10717",
+            "l": "1.10717",
+            "o": "1.10717"
+          },
+          "bid": {
+            "c": "1.10687",
+            "h": "1.10687",
+            "l": "1.10687",
+            "o": "1.10687"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.10702",
+            "h": "1.10702",
+            "l": "1.10702",
+            "o": "1.10702"
+          },
+          "time": "2024-09-02T18:30:50Z",
+          "volume": 1
+        },
+        {
+          "ask": {
+            "c": "1.10718",
+            "h": "1.10718",
+            "l": "1.10718",
+            "o": "1.10718"
+          },
+          "bid": {
+            "c": "1.10687",
+            "h": "1.10687",
+            "l": "1.10687",
+            "o": "1.10687"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.10702",
+            "h": "1.10702",
+            "l": "1.10702",
+            "o": "1.10702"
+          },
+          "time": "2024-09-02T18:30:55Z",
+          "volume": 1
+        },
+        {
+          "ask": {
+            "c": "1.10722",
+            "h": "1.10722",
+            "l": "1.10717",
+            "o": "1.10717"
+          },
+          "bid": {
+            "c": "1.10692",
+            "h": "1.10692",
+            "l": "1.10687",
+            "o": "1.10687"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.10707",
+            "h": "1.10707",
+            "l": "1.10702",
+            "o": "1.10702"
+          },
+          "time": "2024-09-02T18:31:00Z",
+          "volume": 4
+        }
+      ],
+      "overlap_slots": 12,
+      "reason": "QUOTE_GAP",
+      "request": {
+        "from": "2024-09-02T18:30:00Z",
+        "granularity": "S5",
+        "includeFirst": "true",
+        "price": "MBA",
+        "smooth": "false",
+        "to": "2024-09-02T18:45:00Z",
+        "units": "1"
+      },
+      "response_sha256": "f28617691c3abddfa894282c0d8d7b164e265c5fe70ed550ec1a71d8d5a533ed",
+      "s5_candles": 25,
+      "s5_observed_aggregate": {
+        "ask": {
+          "c": "1.10726",
+          "h": "1.10727",
+          "l": "1.10717",
+          "o": "1.10717"
+        },
+        "bid": {
+          "c": "1.10695",
+          "h": "1.10695",
+          "l": "1.10687",
+          "o": "1.10687"
+        },
+        "mid": {
+          "c": "1.10710",
+          "h": "1.10711",
+          "l": "1.10702",
+          "o": "1.10702"
+        },
+        "volume": 45
+      },
+      "spread_open_close_pips_max": "3.20000",
+      "spread_open_close_pips_min": "2.90000",
+      "status": "REFERENCE_INCOMPLETE_OVERLAP",
+      "stop": "1.10674",
+      "target": "1.10874",
+      "volume": 45,
+      "volume_matches": true
+    },
+    {
+      "anchor": "2025-02-27T00:46:01.149000+00:00",
+      "archive_m15_reference": {
+        "ask": {
+          "c": "1.04782",
+          "h": "1.04832",
+          "l": "1.04776",
+          "o": "1.04823"
+        },
+        "bid": {
+          "c": "1.04766",
+          "h": "1.04816",
+          "l": "1.04760",
+          "o": "1.04808"
+        },
+        "close_spread_pips": "1.60000",
+        "complete": true,
+        "mid": {
+          "c": "1.04774",
+          "h": "1.04824",
+          "l": "1.04768",
+          "o": "1.04816"
+        },
+        "open_spread_pips": "1.50000",
+        "reference_side_bound": {
+          "side": "ask",
+          "stop_touched": false,
+          "target_touched": false
+        },
+        "time": "2025-02-27T00:45:00Z",
+        "volume": 931
+      },
+      "direction": "SHORT",
+      "first_observed_touch": null,
+      "http_status": 200,
+      "mid_matches": true,
+      "missing_overlap": [
+        "2025-02-27T00:45:40Z",
+        "2025-02-27T00:45:45Z",
+        "2025-02-27T00:45:50Z"
+      ],
+      "missing_slots_m15": 25,
+      "observed_boundary_touches": [],
+      "observed_overlap_candles": [
+        {
+          "ask": {
+            "c": "1.04837",
+            "h": "1.04837",
+            "l": "1.04837",
+            "o": "1.04837"
+          },
+          "bid": {
+            "c": "1.04806",
+            "h": "1.04806",
+            "l": "1.04806",
+            "o": "1.04806"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.04822",
+            "h": "1.04822",
+            "l": "1.04822",
+            "o": "1.04822"
+          },
+          "time": "2025-02-27T00:45:55Z",
+          "volume": 1
+        },
+        {
+          "ask": {
+            "c": "1.04836",
+            "h": "1.04836",
+            "l": "1.04836",
+            "o": "1.04836"
+          },
+          "bid": {
+            "c": "1.04805",
+            "h": "1.04806",
+            "l": "1.04805",
+            "o": "1.04806"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.04820",
+            "h": "1.04821",
+            "l": "1.04820",
+            "o": "1.04821"
+          },
+          "time": "2025-02-27T00:46:00Z",
+          "volume": 2
+        },
+        {
+          "ask": {
+            "c": "1.04836",
+            "h": "1.04836",
+            "l": "1.04835",
+            "o": "1.04835"
+          },
+          "bid": {
+            "c": "1.04805",
+            "h": "1.04806",
+            "l": "1.04805",
+            "o": "1.04806"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.04820",
+            "h": "1.04820",
+            "l": "1.04820",
+            "o": "1.04820"
+          },
+          "time": "2025-02-27T00:46:05Z",
+          "volume": 2
+        }
+      ],
+      "overlap_slots": 6,
+      "reason": "QUOTE_GAP",
+      "request": {
+        "from": "2025-02-27T00:45:00Z",
+        "granularity": "S5",
+        "includeFirst": "true",
+        "price": "MBA",
+        "smooth": "false",
+        "to": "2025-02-27T01:00:00Z",
+        "units": "1"
+      },
+      "response_sha256": "34284947dbb3f322a66fe56eb06e921a75f64eee6da3eb72ad14305591ca3a7a",
+      "s5_candles": 155,
+      "s5_observed_aggregate": {
+        "ask": {
+          "c": "1.04789",
+          "h": "1.04839",
+          "l": "1.04783",
+          "o": "1.04830"
+        },
+        "bid": {
+          "c": "1.04759",
+          "h": "1.04809",
+          "l": "1.04753",
+          "o": "1.04801"
+        },
+        "mid": {
+          "c": "1.04774",
+          "h": "1.04824",
+          "l": "1.04768",
+          "o": "1.04816"
+        },
+        "volume": 931
+      },
+      "spread_open_close_pips_max": "3.20000",
+      "spread_open_close_pips_min": "2.80000",
+      "status": "REFERENCE_INCOMPLETE_OVERLAP",
+      "stop": "1.04882",
+      "target": "1.04538",
+      "volume": 931,
+      "volume_matches": true
+    },
+    {
+      "anchor": "2026-01-15T05:00:40.367000+00:00",
+      "archive_m15_reference": {
+        "ask": {
+          "c": "1.16376",
+          "h": "1.16388",
+          "l": "1.16344",
+          "o": "1.16354"
+        },
+        "bid": {
+          "c": "1.16361",
+          "h": "1.16372",
+          "l": "1.16328",
+          "o": "1.16338"
+        },
+        "close_spread_pips": "1.50000",
+        "complete": true,
+        "mid": {
+          "c": "1.16368",
+          "h": "1.16380",
+          "l": "1.16336",
+          "o": "1.16346"
+        },
+        "open_spread_pips": "1.60000",
+        "reference_side_bound": {
+          "side": "ask",
+          "stop_touched": false,
+          "target_touched": false
+        },
+        "time": "2026-01-15T05:00:00Z",
+        "volume": 730
+      },
+      "direction": "SHORT",
+      "first_observed_touch": {
+        "boundaries": [
+          "SL"
+        ],
+        "inside_overlap": false,
+        "time": "2026-01-15T05:09:40Z"
+      },
+      "http_status": 200,
+      "mid_matches": true,
+      "missing_overlap": [
+        "2026-01-15T05:00:20Z",
+        "2026-01-15T05:00:35Z",
+        "2026-01-15T05:00:40Z"
+      ],
+      "missing_slots_m15": 38,
+      "observed_boundary_touches": [
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:09:40Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:09:45Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:09:50Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:09:55Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:10:00Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:10:20Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:10:25Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:11:35Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:11:45Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:11:50Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:11:55Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:12:00Z"
+        },
+        {
+          "boundaries": [
+            "SL"
+          ],
+          "inside_overlap": false,
+          "time": "2026-01-15T05:12:05Z"
+        }
+      ],
+      "observed_overlap_candles": [
+        {
+          "ask": {
+            "c": "1.16357",
+            "h": "1.16357",
+            "l": "1.16357",
+            "o": "1.16357"
+          },
+          "bid": {
+            "c": "1.16328",
+            "h": "1.16328",
+            "l": "1.16328",
+            "o": "1.16328"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.16342",
+            "h": "1.16342",
+            "l": "1.16342",
+            "o": "1.16342"
+          },
+          "time": "2026-01-15T05:00:25Z",
+          "volume": 1
+        },
+        {
+          "ask": {
+            "c": "1.16358",
+            "h": "1.16358",
+            "l": "1.16358",
+            "o": "1.16358"
+          },
+          "bid": {
+            "c": "1.16328",
+            "h": "1.16328",
+            "l": "1.16327",
+            "o": "1.16328"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.16343",
+            "h": "1.16343",
+            "l": "1.16342",
+            "o": "1.16343"
+          },
+          "time": "2026-01-15T05:00:30Z",
+          "volume": 3
+        }
+      ],
+      "overlap_slots": 5,
+      "reason": "QUOTE_GAP",
+      "request": {
+        "from": "2026-01-15T05:00:00Z",
+        "granularity": "S5",
+        "includeFirst": "true",
+        "price": "MBA",
+        "smooth": "false",
+        "to": "2026-01-15T05:15:00Z",
+        "units": "1"
+      },
+      "response_sha256": "7594feb3b7fb6a23013f2a106b8e6ad9f3fd92af66cc2c5a1e9b0e9566aaa093",
+      "s5_candles": 142,
+      "s5_observed_aggregate": {
+        "ask": {
+          "c": "1.16383",
+          "h": "1.16395",
+          "l": "1.16351",
+          "o": "1.16361"
+        },
+        "bid": {
+          "c": "1.16354",
+          "h": "1.16365",
+          "l": "1.16321",
+          "o": "1.16331"
+        },
+        "mid": {
+          "c": "1.16368",
+          "h": "1.16380",
+          "l": "1.16336",
+          "o": "1.16346"
+        },
+        "volume": 730
+      },
+      "spread_open_close_pips_max": "3.20000",
+      "spread_open_close_pips_min": "2.80000",
+      "status": "REFERENCE_INCOMPLETE_OVERLAP",
+      "stop": "1.16392",
+      "target": "1.16120",
+      "volume": 730,
+      "volume_matches": true
+    },
+    {
+      "anchor": "2026-01-20T03:15:56.631000+00:00",
+      "archive_m15_reference": {
+        "ask": {
+          "c": "1.16562",
+          "h": "1.16565",
+          "l": "1.16478",
+          "o": "1.16478"
+        },
+        "bid": {
+          "c": "1.16546",
+          "h": "1.16550",
+          "l": "1.16462",
+          "o": "1.16463"
+        },
+        "close_spread_pips": "1.60000",
+        "complete": true,
+        "mid": {
+          "c": "1.16554",
+          "h": "1.16558",
+          "l": "1.16470",
+          "o": "1.16470"
+        },
+        "open_spread_pips": "1.50000",
+        "reference_side_bound": {
+          "side": "bid",
+          "stop_touched": false,
+          "target_touched": false
+        },
+        "time": "2026-01-20T03:15:00Z",
+        "volume": 831
+      },
+      "direction": "LONG",
+      "first_observed_touch": null,
+      "http_status": 200,
+      "mid_matches": true,
+      "missing_overlap": [
+        "2026-01-20T03:15:50Z",
+        "2026-01-20T03:15:55Z"
+      ],
+      "missing_slots_m15": 35,
+      "observed_boundary_touches": [],
+      "observed_overlap_candles": [
+        {
+          "ask": {
+            "c": "1.16486",
+            "h": "1.16486",
+            "l": "1.16485",
+            "o": "1.16486"
+          },
+          "bid": {
+            "c": "1.16456",
+            "h": "1.16456",
+            "l": "1.16455",
+            "o": "1.16455"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.16471",
+            "h": "1.16471",
+            "l": "1.16470",
+            "o": "1.16470"
+          },
+          "time": "2026-01-20T03:15:35Z",
+          "volume": 6
+        },
+        {
+          "ask": {
+            "c": "1.16486",
+            "h": "1.16487",
+            "l": "1.16485",
+            "o": "1.16487"
+          },
+          "bid": {
+            "c": "1.16456",
+            "h": "1.16456",
+            "l": "1.16456",
+            "o": "1.16456"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.16471",
+            "h": "1.16472",
+            "l": "1.16470",
+            "o": "1.16472"
+          },
+          "time": "2026-01-20T03:15:40Z",
+          "volume": 4
+        },
+        {
+          "ask": {
+            "c": "1.16485",
+            "h": "1.16485",
+            "l": "1.16485",
+            "o": "1.16485"
+          },
+          "bid": {
+            "c": "1.16456",
+            "h": "1.16456",
+            "l": "1.16455",
+            "o": "1.16456"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.16470",
+            "h": "1.16470",
+            "l": "1.16470",
+            "o": "1.16470"
+          },
+          "time": "2026-01-20T03:15:45Z",
+          "volume": 3
+        },
+        {
+          "ask": {
+            "c": "1.16486",
+            "h": "1.16486",
+            "l": "1.16486",
+            "o": "1.16486"
+          },
+          "bid": {
+            "c": "1.16456",
+            "h": "1.16456",
+            "l": "1.16456",
+            "o": "1.16456"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.16471",
+            "h": "1.16471",
+            "l": "1.16471",
+            "o": "1.16471"
+          },
+          "time": "2026-01-20T03:16:00Z",
+          "volume": 1
+        }
+      ],
+      "overlap_slots": 6,
+      "reason": "QUOTE_GAP",
+      "request": {
+        "from": "2026-01-20T03:15:00Z",
+        "granularity": "S5",
+        "includeFirst": "true",
+        "price": "MBA",
+        "smooth": "false",
+        "to": "2026-01-20T03:30:00Z",
+        "units": "1"
+      },
+      "response_sha256": "56ab30a4c41c28d17fb518c65880b6a95e63d4598c4aeedb59fe5ca3a24bb717",
+      "s5_candles": 145,
+      "s5_observed_aggregate": {
+        "ask": {
+          "c": "1.16569",
+          "h": "1.16572",
+          "l": "1.16485",
+          "o": "1.16485"
+        },
+        "bid": {
+          "c": "1.16539",
+          "h": "1.16543",
+          "l": "1.16455",
+          "o": "1.16456"
+        },
+        "mid": {
+          "c": "1.16554",
+          "h": "1.16558",
+          "l": "1.16470",
+          "o": "1.16470"
+        },
+        "volume": 831
+      },
+      "spread_open_close_pips_max": "3.30000",
+      "spread_open_close_pips_min": "2.80000",
+      "status": "REFERENCE_INCOMPLETE_OVERLAP",
+      "stop": "1.16418",
+      "target": "1.16718",
+      "volume": 831,
+      "volume_matches": true
+    },
+    {
+      "anchor": "2026-02-10T03:46:16.137000+00:00",
+      "archive_m15_reference": {
+        "ask": {
+          "c": "1.19123",
+          "h": "1.19179",
+          "l": "1.19108",
+          "o": "1.19157"
+        },
+        "bid": {
+          "c": "1.19109",
+          "h": "1.19163",
+          "l": "1.19092",
+          "o": "1.19140"
+        },
+        "close_spread_pips": "1.40000",
+        "complete": true,
+        "mid": {
+          "c": "1.19116",
+          "h": "1.19171",
+          "l": "1.19100",
+          "o": "1.19148"
+        },
+        "open_spread_pips": "1.70000",
+        "reference_side_bound": {
+          "side": "bid",
+          "stop_touched": false,
+          "target_touched": false
+        },
+        "time": "2026-02-10T03:45:00Z",
+        "volume": 681
+      },
+      "direction": "LONG",
+      "first_observed_touch": null,
+      "http_status": 200,
+      "mid_matches": true,
+      "missing_overlap": [],
+      "missing_slots_m15": 32,
+      "observed_boundary_touches": [],
+      "observed_overlap_candles": [
+        {
+          "ask": {
+            "c": "1.19164",
+            "h": "1.19165",
+            "l": "1.19164",
+            "o": "1.19164"
+          },
+          "bid": {
+            "c": "1.19135",
+            "h": "1.19135",
+            "l": "1.19135",
+            "o": "1.19135"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.19150",
+            "h": "1.19150",
+            "l": "1.19150",
+            "o": "1.19150"
+          },
+          "time": "2026-02-10T03:46:10Z",
+          "volume": 3
+        },
+        {
+          "ask": {
+            "c": "1.19173",
+            "h": "1.19175",
+            "l": "1.19167",
+            "o": "1.19167"
+          },
+          "bid": {
+            "c": "1.19143",
+            "h": "1.19144",
+            "l": "1.19137",
+            "o": "1.19137"
+          },
+          "complete": true,
+          "mid": {
+            "c": "1.19158",
+            "h": "1.19160",
+            "l": "1.19152",
+            "o": "1.19152"
+          },
+          "time": "2026-02-10T03:46:15Z",
+          "volume": 13
+        }
+      ],
+      "overlap_slots": 2,
+      "reason": "UNUSABLE_QUOTE",
+      "request": {
+        "from": "2026-02-10T03:45:00Z",
+        "granularity": "S5",
+        "includeFirst": "true",
+        "price": "MBA",
+        "smooth": "false",
+        "to": "2026-02-10T04:00:00Z",
+        "units": "1"
+      },
+      "response_sha256": "53aedbe3432b1d7fea1d52ce319d78d711bd835b55f56057c23945f53e379f1b",
+      "s5_candles": 148,
+      "s5_observed_aggregate": {
+        "ask": {
+          "c": "1.19130",
+          "h": "1.19186",
+          "l": "1.19115",
+          "o": "1.19164"
+        },
+        "bid": {
+          "c": "1.19102",
+          "h": "1.19156",
+          "l": "1.19085",
+          "o": "1.19133"
+        },
+        "mid": {
+          "c": "1.19116",
+          "h": "1.19171",
+          "l": "1.19100",
+          "o": "1.19148"
+        },
+        "volume": 681
+      },
+      "spread_open_close_pips_max": "3.30000",
+      "spread_open_close_pips_min": "2.80000",
+      "status": "REFERENCE_NO_BOUNDARY_IN_OVERLAPPING_S5",
+      "stop": "1.19075",
+      "target": "1.19459",
+      "volume": 681,
+      "volume_matches": true
+    }
+  ],
+  "complete_overlap_cases": 2,
+  "execution_policy_changed": false,
+  "expected_grid_slots": 1440,
+  "mid_and_volume_match_cases": 8,
+  "missing_grid_slots": 425,
+  "missing_overlap_slots": 21,
+  "overlap_slots": 43,
+  "run_id": "48840793426",
+  "s5_candles": 1015,
+  "source_commit": "1e9de9a07b0d20e032edd5af73338c22d5275c10",
+  "source_evidence_sha256": "4c42437196a036c7fe28f62b3359534f9eae74e850974123aa938209ec4861c7",
+  "spread_max_pips": "3.30000",
+  "spread_min_pips": "2.80000",
+  "total_volume": 4869,
+  "tradeability_verified": false,
+  "valid": 8,
+  "zero_spread_open_close": 0,
+  "zero_volume_candles": 0
+}

@@ -1,6 +1,6 @@
 # Regjistri i dorëzimit • 7 dhjetor 2026 • v2.0
 
-**Pika e vetme e rifillimit: G.6 (evidenca e kuotave). G.1–G.5/G.7 të verifikuara në kërkim; G.6/G.8/G.9 BLLOKUAR. Grupi G nuk është mbyllur; GJ nuk është nisur.**
+**Pika e vetme e rifillimit: G.6 (vendimi për skenar të veçantë pas evidencës S5). G.1–G.5/G.7 të verifikuara në kërkim; G.6/G.8/G.9 BLLOKUAR. Grupi G nuk është mbyllur; GJ nuk është nisur.**
 
 **Konteksti që duhet ruajtur.** Snapshot-i research kishte skanerin në OBSERVE_ONLY dhe shkrimet operative të bllokuara. Raporti i ruajtur në docs/PHASE_C_CATEGORY_12_REAL_RESULTS.md regjistron një hapje reale Practice me SL/TP dhe një reduktim të pjesshëm. Mbyllja e mbetjes ishte raportuar nga pronari, por dokumenti nuk e rakordonte me transaksion final. Kjo provë historike nuk përcakton gjendjen e sotme të llogarisë. Mos nis urdhër për të rikrijuar një provë që mund të lexohet. Repozitori dhe dëshmitë e reja kontrollohen sipas datës.
 
@@ -55,8 +55,10 @@ Pika e rifillimit e shënuar më 09.12.2026 (GJ.1) është zëvendësuar më 10.
 | Detyra | Gjendja | Evidenca |
 |---|---|---|
 | G.5 | MBYLLUR | 46 muaj; 105035436 ticks; 36025386 zero |
-| G.6 | BLLOKUAR | Audit OANDA 11.12.2026: 14 raste/12 muaj; B.4 ruhet; pa adoptim burimi tjetër |
+| G.6 | BLLOKUAR | Audit OANDA 14 raste/12 muaj; S5 8/8 HTTP 200, MID/volume përputhen, Bid/Ask jo; B.4 ruhet; vendim për skenar të veçantë |
 | G.7 | MBYLLUR | 22 episode; 13 no entry; 8 censored; 1 resolved; 5606 F events |
 | G.8–G.9 | BLLOKUAR | 46/46 muaj dhe ledger identik; portofoli RESEARCH_HALTED_UNKNOWN |
 
 Evidenca: ../g_work/G_CONTINUATION.md dhe ../g_work/G_coverage_evidence.json; PR #49; Actions 48607665427. Rishqyrtimi 11.12.2026: ../g_work/G6_OANDA.md dhe ../g_work/G6_OANDA_evidence.json; Actions 48787441947. Pika e rifillimit G.6. Nuk ka kaluar në GJ.
+
+Përditësim 11.12.2026: prova S5 [G6_S5.md](../g_work/G6_S5.md), [evidenca](../g_work/G6_S5_evidence.json), Actions 48840793426, diagnostika përfundoi. G.6 mbetet pika e rifillimit: vendim i shprehur për skenar historik të veçantë me supozime të ngrira dhe strict të pandryshuar. G.8/G.9 të bllokuara; GJ nuk ka nisur.

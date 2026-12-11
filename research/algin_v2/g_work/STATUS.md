@@ -1,6 +1,6 @@
-# Statusi aktual — 10.12.2026
+# Statusi aktual — 11.12.2026
 
-**Grupi G HAPUR: G.6/G.8/G.9 BLLOKUAR.** G.1–G.4 janë të përfunduara për mekanizmin, jo backtestin e plotë financiar. Vazhdimi G.5–G.9 dhe rezultatet e reja: [G_CONTINUATION.md](G_CONTINUATION.md). Pika e rifillimit G.6; [rishqyrtimi OANDA 11.12.2026](G6_OANDA.md) verifikoi 14 raste në 12 muaj, 33,646,807 tick. Kontrata strict mbetet e pandryshuar; GJ nuk është nisur.
+**Grupi G HAPUR: G.6/G.8/G.9 BLLOKUAR.** G.1–G.4 janë të përfunduara për mekanizmin, jo backtestin e plotë financiar. Vazhdimi G.5–G.9 dhe rezultatet e reja: [G_CONTINUATION.md](G_CONTINUATION.md). Pika e rifillimit G.6; [rishqyrtimi OANDA 11.12.2026](G6_OANDA.md) verifikoi 14 raste në 12 muaj, 33,646,807 tick. [Prova S5](G6_S5.md) përfundoi (8/8 HTTP 200, run 48840793426); gjetjet dokumentohen në [evidencë](G6_S5_evidence.json). Hapi pasues kërkon vendim për një skenar historik të veçantë me supozime të ngrira. Kontrata strict mbetet e pandryshuar; GJ nuk është nisur.
 
 ---
 

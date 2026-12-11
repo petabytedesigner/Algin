@@ -31,3 +31,7 @@ The group remains open: [G_CONTINUATION.md](G_CONTINUATION.md). The coverage job
 ## G.6 OANDA source review, 11 December 2026
 
 See [G6_OANDA.md](G6_OANDA.md) and [G6_OANDA_evidence.json](G6_OANDA_evidence.json). The read-only oanda-audit job ran on the isolated research branch, compared the 14 case windows with the archived OANDA v20 M15 MBA reference, and changed no replay policy. Run 48787441947, source commit c87e46ea1e60d29b42eb342a13f3cee37c257252. This is not a certified portfolio or substitute tick feed. G.6 remains open; no broker credentials or orders used.
+
+## G.6 OANDA S5 diagnostic, 11 December 2026
+
+The operator-authorized Category12 manual main dispatch (probe `G6_S5`) completed 8/8 validated historical GETs; see [G6_S5.md](G6_S5.md) and [G6_S5_evidence.json](G6_S5_evidence.json), run 48840793426. No broker mutations; mismatched bid/ask aggregates prevent substitution. G.6 remains blocked for certification pending explicit model decision; strict replay is unchanged.
