@@ -50,3 +50,5 @@ Statusi aktual: [G_CONTINUATION.md](../../g_work/G_CONTINUATION.md). G.5/G.7 të
 ## Dorëzimi
 
 Udhëzim i vetëm ekzekutimi, manifest hyrjesh/daljesh dhe gjurmë vendimi. Regjistro commit-in, skedarin e provës, çdo kufizim dhe detyrën e parë ende të hapur.
+
+Përditësim 11.12.2026: [Rishqyrtimi OANDA](../../g_work/G6_OANDA.md) verifikoi 14 raste me referencën OANDA v20 dhe tick-et MT5. Nuk ndryshoi asnjë rregull; G.6 mbetet pika e rifillimit, G.8/G.9 të bllokuara.
