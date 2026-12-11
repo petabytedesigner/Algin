@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['research/algin_v2/g_work/*.py', 'research/algin_v2/g_work/inputs.json', 'research/algin_v2/g_work/requirements.txt', 'research/algin_v2/*_work/model.py', 'research/algin_v2/e_work/policy.py', 'research/algin_v2/design/burime/C/*.csv', 'research/algin_v2/design/burime/Ç/aggregate.cpp', '.github/workflows/algin-v2-group-g.yml']
   push:
-    branches: [main, integration/algin-v2-group-g-2026-12-09, integration/algin-v2-group-g-continuation-2026-12-10]
+    branches: [main, integration/algin-v2-group-g-2026-12-09, integration/algin-v2-group-g-continuation-2026-12-10, research/algin-v2-g6-oanda-2026-12-11]
     paths: ['research/algin_v2/g_work/*.py', 'research/algin_v2/g_work/inputs.json', 'research/algin_v2/g_work/requirements.txt', 'research/algin_v2/*_work/model.py', 'research/algin_v2/e_work/policy.py', 'research/algin_v2/design/burime/C/*.csv', 'research/algin_v2/design/burime/Ç/aggregate.cpp', '.github/workflows/algin-v2-group-g.yml']
   workflow_dispatch:
     inputs:
@@ -123,4 +123,32 @@ jobs:
           name: algin-v2-g-coverage
           path: ${{ runner.temp }}/algin-g-coverage/
           if-no-files-found: warn
+          retention-days: 90
+
+  oanda-audit:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/research/algin-v2-g6-oanda-2026-12-11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - name: Install pinned G dependencies for identical UTC candidate mapping
+        run: |
+          python -m venv "$RUNNER_TEMP/algin-g6-venv"
+          "$RUNNER_TEMP/algin-g6-venv/bin/python" -m pip install -r research/algin_v2/g_work/requirements.txt
+          "$RUNNER_TEMP/algin-g6-venv/bin/python" -m pip check
+      - name: Verify OANDA MT5 case windows against archived OANDA M15 reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: '"$RUNNER_TEMP/algin-g6-venv/bin/python" -m research.algin_v2.g_work.oanda_audit --output "$RUNNER_TEMP/g6-oanda-audit.json"'
+      - name: Upload immutable diagnostic evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: algin-v2-g6-oanda-audit
+          path: ${{ runner.temp }}/g6-oanda-audit.json
+          if-no-files-found: error
           retention-days: 90

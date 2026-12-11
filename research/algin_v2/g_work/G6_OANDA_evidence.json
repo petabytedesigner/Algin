@@ -1,0 +1,2249 @@
+{
+  "baseline": "2aef322ccb790833e001622d8217e347edf6cb2b",
+  "broker_tradeability_verified": false,
+  "cases": [
+    {
+      "age_at_anchor_ms": 3415,
+      "anchor": "2023-09-27T09:49:13.697000+00:00",
+      "at": [
+        {
+          "ask": "1.05582000",
+          "ask_bit": true,
+          "bid": "1.05582000",
+          "bid_bit": true,
+          "ordinal": 0,
+          "other_bits": 128,
+          "raw_flags": 134,
+          "time": "2023-09-27T09:49:13.697000+00:00"
+        }
+      ],
+      "direction": "SHORT",
+      "entry_time": "2023-09-27T09:45:06.317000+00:00",
+      "episode": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+      "next": {
+        "ask": "1.05582000",
+        "ask_bit": true,
+        "bid": "1.05582000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 134,
+        "time": "2023-09-27T09:49:13.697000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.05582000",
+        "ask_bit": false,
+        "bid": "1.05579000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 130,
+        "time": "2023-09-27T09:49:13.724000+00:00"
+      },
+      "prev": {
+        "ask": "1.05583000",
+        "ask_bit": true,
+        "bid": "1.05581000",
+        "bid_bit": false,
+        "ordinal": 0,
+        "other_bits": 0,
+        "raw_flags": 4,
+        "time": "2023-09-27T09:49:10.282000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.05583000",
+        "ask_bit": true,
+        "bid": "1.05581000",
+        "bid_bit": false,
+        "ordinal": 0,
+        "other_bits": 0,
+        "raw_flags": 4,
+        "time": "2023-09-27T09:49:10.282000+00:00"
+      },
+      "raw_bracket_ms": 3415,
+      "reason": "UNUSABLE_QUOTE",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.05552",
+            "h": "1.05576",
+            "l": "1.05537",
+            "o": "1.05576"
+          },
+          "bid": {
+            "c": "1.05536",
+            "h": "1.05562",
+            "l": "1.05523",
+            "o": "1.05562"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.05544",
+            "h": "1.05569",
+            "l": "1.05530",
+            "o": "1.05569"
+          },
+          "open_spread_pips": "1.40000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2023-09-27T09:30:00Z",
+          "volume": 683
+        },
+        {
+          "ask": {
+            "c": "1.05609",
+            "h": "1.05646",
+            "l": "1.05546",
+            "o": "1.05550"
+          },
+          "bid": {
+            "c": "1.05594",
+            "h": "1.05631",
+            "l": "1.05530",
+            "o": "1.05535"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.05602",
+            "h": "1.05638",
+            "l": "1.05538",
+            "o": "1.05542"
+          },
+          "open_spread_pips": "1.50000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": true,
+            "target_touched": false
+          },
+          "time": "2023-09-27T09:45:00Z",
+          "volume": 928
+        },
+        {
+          "ask": {
+            "c": "1.05594",
+            "h": "1.05628",
+            "l": "1.05591",
+            "o": "1.05609"
+          },
+          "bid": {
+            "c": "1.05580",
+            "h": "1.05611",
+            "l": "1.05576",
+            "o": "1.05593"
+          },
+          "close_spread_pips": "1.40000",
+          "complete": true,
+          "mid": {
+            "c": "1.05587",
+            "h": "1.05620",
+            "l": "1.05584",
+            "o": "1.05601"
+          },
+          "open_spread_pips": "1.60000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2023-09-27T10:00:00Z",
+          "volume": 929
+        }
+      ],
+      "status": "CENSORED_UNKNOWN",
+      "stop": "1.05630",
+      "target": "1.05186",
+      "window_counts": {
+        "positive": 311,
+        "ticks": 338,
+        "zero": 27
+      },
+      "window_flags": {
+        "positive:130": 28,
+        "positive:134": 261,
+        "positive:4": 22,
+        "zero:130": 6,
+        "zero:134": 18,
+        "zero:4": 3
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 20001,
+      "anchor": "2023-12-29T21:03:21.016000+00:00",
+      "at": [],
+      "direction": "SHORT",
+      "entry_time": "2023-12-29T20:45:01.714000+00:00",
+      "episode": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+      "next": {
+        "ask": "1.10397000",
+        "ask_bit": true,
+        "bid": "1.10382000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 134,
+        "time": "2023-12-29T21:03:27.040000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.10397000",
+        "ask_bit": true,
+        "bid": "1.10382000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 134,
+        "time": "2023-12-29T21:03:27.040000+00:00"
+      },
+      "prev": {
+        "ask": "1.10398000",
+        "ask_bit": true,
+        "bid": "1.10383000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 134,
+        "time": "2023-12-29T21:03:01.015000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.10398000",
+        "ask_bit": true,
+        "bid": "1.10383000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 134,
+        "time": "2023-12-29T21:03:01.015000+00:00"
+      },
+      "raw_bracket_ms": 26025,
+      "reason": "QUOTE_GAP",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.10419",
+            "h": "1.10443",
+            "l": "1.10392",
+            "o": "1.10440"
+          },
+          "bid": {
+            "c": "1.10403",
+            "h": "1.10429",
+            "l": "1.10376",
+            "o": "1.10426"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.10411",
+            "h": "1.10436",
+            "l": "1.10384",
+            "o": "1.10433"
+          },
+          "open_spread_pips": "1.40000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2023-12-29T20:45:00Z",
+          "volume": 655
+        },
+        {
+          "ask": {
+            "c": "1.10366",
+            "h": "1.10420",
+            "l": "1.10349",
+            "o": "1.10418"
+          },
+          "bid": {
+            "c": "1.10349",
+            "h": "1.10406",
+            "l": "1.10334",
+            "o": "1.10403"
+          },
+          "close_spread_pips": "1.70000",
+          "complete": true,
+          "mid": {
+            "c": "1.10358",
+            "h": "1.10413",
+            "l": "1.10342",
+            "o": "1.10410"
+          },
+          "open_spread_pips": "1.50000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2023-12-29T21:00:00Z",
+          "volume": 410
+        },
+        {
+          "ask": {
+            "c": "1.10374",
+            "h": "1.10375",
+            "l": "1.10349",
+            "o": "1.10365"
+          },
+          "bid": {
+            "c": "1.10359",
+            "h": "1.10361",
+            "l": "1.10333",
+            "o": "1.10349"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.10366",
+            "h": "1.10368",
+            "l": "1.10342",
+            "o": "1.10357"
+          },
+          "open_spread_pips": "1.60000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2023-12-29T21:15:00Z",
+          "volume": 247
+        }
+      ],
+      "status": "CENSORED_UNKNOWN",
+      "stop": "1.10545",
+      "target": "1.10009",
+      "window_counts": {
+        "positive": 991,
+        "ticks": 991
+      },
+      "window_flags": {
+        "positive:130": 68,
+        "positive:134": 851,
+        "positive:4": 72
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 1752,
+      "anchor": "2024-02-09T10:15:00+00:00",
+      "at": [],
+      "direction": "SHORT",
+      "entry_time": null,
+      "episode": "algin-setup-86a00a7489baaebba2ede93173f377acb71be1c7",
+      "next": {
+        "ask": "1.07639000",
+        "ask_bit": true,
+        "bid": "1.07638000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 134,
+        "time": "2024-02-09T10:15:00.793000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.07639000",
+        "ask_bit": true,
+        "bid": "1.07638000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 134,
+        "time": "2024-02-09T10:15:00.793000+00:00"
+      },
+      "prev": {
+        "ask": "1.07638000",
+        "ask_bit": true,
+        "bid": "1.07638000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 134,
+        "time": "2024-02-09T10:14:58.248000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.07639000",
+        "ask_bit": true,
+        "bid": "1.07638000",
+        "bid_bit": false,
+        "ordinal": 0,
+        "other_bits": 0,
+        "raw_flags": 4,
+        "time": "2024-02-09T10:14:56.022000+00:00"
+      },
+      "raw_bracket_ms": 2545,
+      "reason": "QUOTE_INVALID_SPREAD",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.07646",
+            "h": "1.07697",
+            "l": "1.07639",
+            "o": "1.07679"
+          },
+          "bid": {
+            "c": "1.07630",
+            "h": "1.07682",
+            "l": "1.07624",
+            "o": "1.07662"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.07638",
+            "h": "1.07690",
+            "l": "1.07632",
+            "o": "1.07670"
+          },
+          "open_spread_pips": "1.70000",
+          "time": "2024-02-09T10:00:00Z",
+          "volume": 989
+        },
+        {
+          "ask": {
+            "c": "1.07693",
+            "h": "1.07699",
+            "l": "1.07630",
+            "o": "1.07645"
+          },
+          "bid": {
+            "c": "1.07678",
+            "h": "1.07685",
+            "l": "1.07614",
+            "o": "1.07630"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.07686",
+            "h": "1.07692",
+            "l": "1.07622",
+            "o": "1.07638"
+          },
+          "open_spread_pips": "1.50000",
+          "time": "2024-02-09T10:15:00Z",
+          "volume": 970
+        },
+        {
+          "ask": {
+            "c": "1.07702",
+            "h": "1.07708",
+            "l": "1.07671",
+            "o": "1.07691"
+          },
+          "bid": {
+            "c": "1.07687",
+            "h": "1.07692",
+            "l": "1.07656",
+            "o": "1.07677"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.07694",
+            "h": "1.07700",
+            "l": "1.07664",
+            "o": "1.07684"
+          },
+          "open_spread_pips": "1.40000",
+          "time": "2024-02-09T10:30:00Z",
+          "volume": 577
+        }
+      ],
+      "status": "NO_ENTRY",
+      "stop": null,
+      "target": null,
+      "window_counts": {
+        "positive": 317,
+        "ticks": 970,
+        "zero": 653
+      },
+      "window_flags": {
+        "positive:130": 143,
+        "positive:134": 73,
+        "positive:4": 101,
+        "zero:130": 149,
+        "zero:134": 407,
+        "zero:4": 97
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 2705,
+      "anchor": "2024-06-12T10:00:00+00:00",
+      "at": [],
+      "direction": "LONG",
+      "entry_time": null,
+      "episode": "algin-setup-3acd6f442cb8d69b40c2ac82e7998fb118b36fee",
+      "next": {
+        "ask": "1.07529000",
+        "ask_bit": true,
+        "bid": "1.07529000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 134,
+        "time": "2024-06-12T10:00:00.502000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.07530000",
+        "ask_bit": true,
+        "bid": "1.07527000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 134,
+        "time": "2024-06-12T10:00:08.509000+00:00"
+      },
+      "prev": {
+        "ask": "1.07527000",
+        "ask_bit": true,
+        "bid": "1.07527000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 134,
+        "time": "2024-06-12T09:59:57.295000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.07523000",
+        "ask_bit": true,
+        "bid": "1.07522000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 128,
+        "raw_flags": 134,
+        "time": "2024-06-12T09:58:50.630000+00:00"
+      },
+      "raw_bracket_ms": 3207,
+      "reason": "QUOTE_INVALID_SPREAD",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.07533",
+            "h": "1.07536",
+            "l": "1.07488",
+            "o": "1.07498"
+          },
+          "bid": {
+            "c": "1.07519",
+            "h": "1.07522",
+            "l": "1.07473",
+            "o": "1.07482"
+          },
+          "close_spread_pips": "1.40000",
+          "complete": true,
+          "mid": {
+            "c": "1.07526",
+            "h": "1.07529",
+            "l": "1.07480",
+            "o": "1.07490"
+          },
+          "open_spread_pips": "1.60000",
+          "time": "2024-06-12T09:45:00Z",
+          "volume": 528
+        },
+        {
+          "ask": {
+            "c": "1.07527",
+            "h": "1.07542",
+            "l": "1.07499",
+            "o": "1.07536"
+          },
+          "bid": {
+            "c": "1.07512",
+            "h": "1.07528",
+            "l": "1.07483",
+            "o": "1.07522"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.07520",
+            "h": "1.07535",
+            "l": "1.07491",
+            "o": "1.07529"
+          },
+          "open_spread_pips": "1.40000",
+          "time": "2024-06-12T10:00:00Z",
+          "volume": 510
+        },
+        {
+          "ask": {
+            "c": "1.07544",
+            "h": "1.07547",
+            "l": "1.07519",
+            "o": "1.07528"
+          },
+          "bid": {
+            "c": "1.07530",
+            "h": "1.07532",
+            "l": "1.07504",
+            "o": "1.07514"
+          },
+          "close_spread_pips": "1.40000",
+          "complete": true,
+          "mid": {
+            "c": "1.07537",
+            "h": "1.07540",
+            "l": "1.07512",
+            "o": "1.07521"
+          },
+          "open_spread_pips": "1.40000",
+          "time": "2024-06-12T10:15:00Z",
+          "volume": 469
+        }
+      ],
+      "status": "NO_ENTRY",
+      "stop": null,
+      "target": null,
+      "window_counts": {
+        "positive": 22,
+        "ticks": 268,
+        "zero": 246
+      },
+      "window_flags": {
+        "positive:130": 4,
+        "positive:134": 17,
+        "positive:4": 1,
+        "zero:130": 17,
+        "zero:134": 225,
+        "zero:4": 4
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 20001,
+      "anchor": "2024-06-26T19:29:33.183000+00:00",
+      "at": [],
+      "direction": "SHORT",
+      "entry_time": "2024-06-26T19:15:01.022000+00:00",
+      "episode": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+      "next": {
+        "ask": "1.06770000",
+        "ask_bit": true,
+        "bid": "1.06769000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2024-06-26T19:29:33.301000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.06770000",
+        "ask_bit": true,
+        "bid": "1.06769000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2024-06-26T19:29:33.301000+00:00"
+      },
+      "prev": {
+        "ask": "1.06771000",
+        "ask_bit": true,
+        "bid": "1.06770000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2024-06-26T19:29:13.182000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.06771000",
+        "ask_bit": true,
+        "bid": "1.06770000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2024-06-26T19:29:13.182000+00:00"
+      },
+      "raw_bracket_ms": 20119,
+      "reason": "QUOTE_GAP",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.06771",
+            "h": "1.06807",
+            "l": "1.06757",
+            "o": "1.06807"
+          },
+          "bid": {
+            "c": "1.06756",
+            "h": "1.06793",
+            "l": "1.06743",
+            "o": "1.06792"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.06764",
+            "h": "1.06800",
+            "l": "1.06750",
+            "o": "1.06800"
+          },
+          "open_spread_pips": "1.50000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2024-06-26T19:00:00Z",
+          "volume": 347
+        },
+        {
+          "ask": {
+            "c": "1.06777",
+            "h": "1.06787",
+            "l": "1.06764",
+            "o": "1.06772"
+          },
+          "bid": {
+            "c": "1.06762",
+            "h": "1.06773",
+            "l": "1.06749",
+            "o": "1.06758"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.06770",
+            "h": "1.06780",
+            "l": "1.06756",
+            "o": "1.06765"
+          },
+          "open_spread_pips": "1.40000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2024-06-26T19:15:00Z",
+          "volume": 313
+        },
+        {
+          "ask": {
+            "c": "1.06794",
+            "h": "1.06794",
+            "l": "1.06759",
+            "o": "1.06776"
+          },
+          "bid": {
+            "c": "1.06779",
+            "h": "1.06780",
+            "l": "1.06745",
+            "o": "1.06762"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.06786",
+            "h": "1.06787",
+            "l": "1.06752",
+            "o": "1.06769"
+          },
+          "open_spread_pips": "1.40000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2024-06-26T19:30:00Z",
+          "volume": 225
+        }
+      ],
+      "status": "CENSORED_UNKNOWN",
+      "stop": "1.06831",
+      "target": "1.06475",
+      "window_counts": {
+        "positive": 253,
+        "ticks": 253
+      },
+      "window_flags": {
+        "positive:1028": 73,
+        "positive:1154": 94,
+        "positive:1158": 86
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 20001,
+      "anchor": "2024-09-02T18:30:29.067000+00:00",
+      "at": [],
+      "direction": "LONG",
+      "entry_time": "2024-09-02T18:30:05.964000+00:00",
+      "episode": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+      "next": {
+        "ask": "1.10704000",
+        "ask_bit": false,
+        "bid": "1.10700000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2024-09-02T18:31:00.408000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.10704000",
+        "ask_bit": false,
+        "bid": "1.10700000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2024-09-02T18:31:00.408000+00:00"
+      },
+      "prev": {
+        "ask": "1.10704000",
+        "ask_bit": true,
+        "bid": "1.10700000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2024-09-02T18:30:09.066000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.10704000",
+        "ask_bit": true,
+        "bid": "1.10700000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2024-09-02T18:30:09.066000+00:00"
+      },
+      "raw_bracket_ms": 51342,
+      "reason": "QUOTE_GAP",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.10710",
+            "h": "1.10712",
+            "l": "1.10704",
+            "o": "1.10707"
+          },
+          "bid": {
+            "c": "1.10693",
+            "h": "1.10695",
+            "l": "1.10688",
+            "o": "1.10689"
+          },
+          "close_spread_pips": "1.70000",
+          "complete": true,
+          "mid": {
+            "c": "1.10702",
+            "h": "1.10703",
+            "l": "1.10696",
+            "o": "1.10698"
+          },
+          "open_spread_pips": "1.80000",
+          "reference_side_bound": {
+            "side": "bid",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2024-09-02T18:15:00Z",
+          "volume": 121
+        },
+        {
+          "ask": {
+            "c": "1.10719",
+            "h": "1.10720",
+            "l": "1.10710",
+            "o": "1.10710"
+          },
+          "bid": {
+            "c": "1.10702",
+            "h": "1.10702",
+            "l": "1.10694",
+            "o": "1.10694"
+          },
+          "close_spread_pips": "1.70000",
+          "complete": true,
+          "mid": {
+            "c": "1.10710",
+            "h": "1.10711",
+            "l": "1.10702",
+            "o": "1.10702"
+          },
+          "open_spread_pips": "1.60000",
+          "reference_side_bound": {
+            "side": "bid",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2024-09-02T18:30:00Z",
+          "volume": 45
+        },
+        {
+          "ask": {
+            "c": "1.10717",
+            "h": "1.10724",
+            "l": "1.10716",
+            "o": "1.10717"
+          },
+          "bid": {
+            "c": "1.10702",
+            "h": "1.10707",
+            "l": "1.10699",
+            "o": "1.10700"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.10710",
+            "h": "1.10716",
+            "l": "1.10708",
+            "o": "1.10708"
+          },
+          "open_spread_pips": "1.70000",
+          "reference_side_bound": {
+            "side": "bid",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2024-09-02T18:45:00Z",
+          "volume": 100
+        }
+      ],
+      "status": "CENSORED_UNKNOWN",
+      "stop": "1.10674",
+      "target": "1.10874",
+      "window_counts": {
+        "positive": 33,
+        "ticks": 33
+      },
+      "window_flags": {
+        "positive:1028": 6,
+        "positive:1154": 11,
+        "positive:1158": 16
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 1535,
+      "anchor": "2024-11-04T12:30:00+00:00",
+      "at": [],
+      "direction": "LONG",
+      "entry_time": "2024-11-04T12:30:01.671000+00:00",
+      "episode": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+      "next": {
+        "ask": "1.09086000",
+        "ask_bit": false,
+        "bid": "1.09082000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2024-11-04T12:30:00.469000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.09086000",
+        "ask_bit": false,
+        "bid": "1.09082000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2024-11-04T12:30:00.469000+00:00"
+      },
+      "prev": {
+        "ask": "1.09086000",
+        "ask_bit": false,
+        "bid": "1.09082000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2024-11-04T12:29:58.465000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.09086000",
+        "ask_bit": false,
+        "bid": "1.09082000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2024-11-04T12:29:58.465000+00:00"
+      },
+      "raw_bracket_ms": 2004,
+      "reason": "RESOLVED_MODELED",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.09091",
+            "h": "1.09105",
+            "l": "1.09032",
+            "o": "1.09040"
+          },
+          "bid": {
+            "c": "1.09074",
+            "h": "1.09088",
+            "l": "1.09018",
+            "o": "1.09023"
+          },
+          "close_spread_pips": "1.70000",
+          "complete": true,
+          "mid": {
+            "c": "1.09082",
+            "h": "1.09096",
+            "l": "1.09025",
+            "o": "1.09032"
+          },
+          "open_spread_pips": "1.70000",
+          "reference_side_bound": {
+            "side": "bid",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2024-11-04T12:15:00Z",
+          "volume": 1619
+        },
+        {
+          "ask": {
+            "c": "1.09045",
+            "h": "1.09101",
+            "l": "1.09043",
+            "o": "1.09090"
+          },
+          "bid": {
+            "c": "1.09029",
+            "h": "1.09085",
+            "l": "1.09029",
+            "o": "1.09074"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.09037",
+            "h": "1.09093",
+            "l": "1.09036",
+            "o": "1.09082"
+          },
+          "open_spread_pips": "1.60000",
+          "reference_side_bound": {
+            "side": "bid",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2024-11-04T12:30:00Z",
+          "volume": 1144
+        },
+        {
+          "ask": {
+            "c": "1.09053",
+            "h": "1.09075",
+            "l": "1.09023",
+            "o": "1.09043"
+          },
+          "bid": {
+            "c": "1.09038",
+            "h": "1.09058",
+            "l": "1.09008",
+            "o": "1.09028"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.09046",
+            "h": "1.09066",
+            "l": "1.09016",
+            "o": "1.09036"
+          },
+          "open_spread_pips": "1.50000",
+          "reference_side_bound": {
+            "side": "bid",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2024-11-04T12:45:00Z",
+          "volume": 1523
+        }
+      ],
+      "status": "RESOLVED_MODELED",
+      "stop": "1.08996",
+      "target": "1.09436",
+      "window_counts": {
+        "positive": 401,
+        "ticks": 401
+      },
+      "window_flags": {
+        "positive:1028": 109,
+        "positive:1154": 114,
+        "positive:1158": 178
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 20001,
+      "anchor": "2025-02-27T00:46:01.149000+00:00",
+      "at": [],
+      "direction": "SHORT",
+      "entry_time": "2025-02-27T00:45:03.213000+00:00",
+      "episode": "algin-setup-c4362880708c07b183852e668256654ff95ec9a7",
+      "next": {
+        "ask": "1.04825000",
+        "ask_bit": true,
+        "bid": "1.04822000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2025-02-27T00:46:05.404000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.04825000",
+        "ask_bit": true,
+        "bid": "1.04822000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2025-02-27T00:46:05.404000+00:00"
+      },
+      "prev": {
+        "ask": "1.04824000",
+        "ask_bit": true,
+        "bid": "1.04821000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2025-02-27T00:45:41.148000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.04824000",
+        "ask_bit": true,
+        "bid": "1.04821000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2025-02-27T00:45:41.148000+00:00"
+      },
+      "raw_bracket_ms": 24256,
+      "reason": "QUOTE_GAP",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.04824",
+            "h": "1.04868",
+            "l": "1.04817",
+            "o": "1.04852"
+          },
+          "bid": {
+            "c": "1.04808",
+            "h": "1.04853",
+            "l": "1.04801",
+            "o": "1.04838"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.04816",
+            "h": "1.04860",
+            "l": "1.04810",
+            "o": "1.04845"
+          },
+          "open_spread_pips": "1.40000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2025-02-27T00:30:00Z",
+          "volume": 664
+        },
+        {
+          "ask": {
+            "c": "1.04782",
+            "h": "1.04832",
+            "l": "1.04776",
+            "o": "1.04823"
+          },
+          "bid": {
+            "c": "1.04766",
+            "h": "1.04816",
+            "l": "1.04760",
+            "o": "1.04808"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.04774",
+            "h": "1.04824",
+            "l": "1.04768",
+            "o": "1.04816"
+          },
+          "open_spread_pips": "1.50000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2025-02-27T00:45:00Z",
+          "volume": 931
+        },
+        {
+          "ask": {
+            "c": "1.04794",
+            "h": "1.04794",
+            "l": "1.04738",
+            "o": "1.04782"
+          },
+          "bid": {
+            "c": "1.04778",
+            "h": "1.04779",
+            "l": "1.04723",
+            "o": "1.04767"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.04786",
+            "h": "1.04786",
+            "l": "1.04731",
+            "o": "1.04774"
+          },
+          "open_spread_pips": "1.50000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2025-02-27T01:00:00Z",
+          "volume": 1273
+        }
+      ],
+      "status": "CENSORED_UNKNOWN",
+      "stop": "1.04882",
+      "target": "1.04538",
+      "window_counts": {
+        "positive": 232,
+        "ticks": 232
+      },
+      "window_flags": {
+        "positive:1028": 24,
+        "positive:1154": 25,
+        "positive:1158": 183
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 20001,
+      "anchor": "2026-01-15T05:00:40.367000+00:00",
+      "at": [],
+      "direction": "SHORT",
+      "entry_time": "2026-01-15T05:00:07.107000+00:00",
+      "episode": "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9",
+      "next": {
+        "ask": "1.16346000",
+        "ask_bit": true,
+        "bid": "1.16342000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-01-15T05:00:40.751000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.16346000",
+        "ask_bit": true,
+        "bid": "1.16342000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-01-15T05:00:40.751000+00:00"
+      },
+      "prev": {
+        "ask": "1.16345000",
+        "ask_bit": true,
+        "bid": "1.16341000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-01-15T05:00:20.366000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.16345000",
+        "ask_bit": true,
+        "bid": "1.16341000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-01-15T05:00:20.366000+00:00"
+      },
+      "raw_bracket_ms": 20385,
+      "reason": "QUOTE_GAP",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.16353",
+            "h": "1.16374",
+            "l": "1.16351",
+            "o": "1.16371"
+          },
+          "bid": {
+            "c": "1.16338",
+            "h": "1.16357",
+            "l": "1.16334",
+            "o": "1.16355"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.16346",
+            "h": "1.16366",
+            "l": "1.16343",
+            "o": "1.16363"
+          },
+          "open_spread_pips": "1.60000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2026-01-15T04:45:00Z",
+          "volume": 379
+        },
+        {
+          "ask": {
+            "c": "1.16376",
+            "h": "1.16388",
+            "l": "1.16344",
+            "o": "1.16354"
+          },
+          "bid": {
+            "c": "1.16361",
+            "h": "1.16372",
+            "l": "1.16328",
+            "o": "1.16338"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.16368",
+            "h": "1.16380",
+            "l": "1.16336",
+            "o": "1.16346"
+          },
+          "open_spread_pips": "1.60000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2026-01-15T05:00:00Z",
+          "volume": 730
+        },
+        {
+          "ask": {
+            "c": "1.16380",
+            "h": "1.16383",
+            "l": "1.16367",
+            "o": "1.16377"
+          },
+          "bid": {
+            "c": "1.16364",
+            "h": "1.16367",
+            "l": "1.16351",
+            "o": "1.16361"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.16372",
+            "h": "1.16375",
+            "l": "1.16359",
+            "o": "1.16369"
+          },
+          "open_spread_pips": "1.60000",
+          "reference_side_bound": {
+            "side": "ask",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2026-01-15T05:15:00Z",
+          "volume": 658
+        }
+      ],
+      "status": "CENSORED_UNKNOWN",
+      "stop": "1.16392",
+      "target": "1.16120",
+      "window_counts": {
+        "positive": 235,
+        "ticks": 235
+      },
+      "window_flags": {
+        "positive:1028": 59,
+        "positive:1154": 79,
+        "positive:1158": 97
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 20001,
+      "anchor": "2026-01-20T03:15:56.631000+00:00",
+      "at": [],
+      "direction": "LONG",
+      "entry_time": "2026-01-20T03:15:07.040000+00:00",
+      "episode": "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43",
+      "next": {
+        "ask": "1.16473000",
+        "ask_bit": false,
+        "bid": "1.16469000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2026-01-20T03:16:02.446000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.16473000",
+        "ask_bit": false,
+        "bid": "1.16469000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2026-01-20T03:16:02.446000+00:00"
+      },
+      "prev": {
+        "ask": "1.16473000",
+        "ask_bit": true,
+        "bid": "1.16469000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-01-20T03:15:36.630000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.16473000",
+        "ask_bit": true,
+        "bid": "1.16469000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-01-20T03:15:36.630000+00:00"
+      },
+      "raw_bracket_ms": 25816,
+      "reason": "QUOTE_GAP",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.16479",
+            "h": "1.16480",
+            "l": "1.16449",
+            "o": "1.16452"
+          },
+          "bid": {
+            "c": "1.16463",
+            "h": "1.16464",
+            "l": "1.16432",
+            "o": "1.16436"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.16471",
+            "h": "1.16472",
+            "l": "1.16441",
+            "o": "1.16444"
+          },
+          "open_spread_pips": "1.60000",
+          "reference_side_bound": {
+            "side": "bid",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2026-01-20T03:00:00Z",
+          "volume": 556
+        },
+        {
+          "ask": {
+            "c": "1.16562",
+            "h": "1.16565",
+            "l": "1.16478",
+            "o": "1.16478"
+          },
+          "bid": {
+            "c": "1.16546",
+            "h": "1.16550",
+            "l": "1.16462",
+            "o": "1.16463"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.16554",
+            "h": "1.16558",
+            "l": "1.16470",
+            "o": "1.16470"
+          },
+          "open_spread_pips": "1.50000",
+          "reference_side_bound": {
+            "side": "bid",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2026-01-20T03:15:00Z",
+          "volume": 831
+        },
+        {
+          "ask": {
+            "c": "1.16569",
+            "h": "1.16595",
+            "l": "1.16556",
+            "o": "1.16561"
+          },
+          "bid": {
+            "c": "1.16554",
+            "h": "1.16579",
+            "l": "1.16541",
+            "o": "1.16546"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.16562",
+            "h": "1.16587",
+            "l": "1.16549",
+            "o": "1.16554"
+          },
+          "open_spread_pips": "1.50000",
+          "reference_side_bound": {
+            "side": "bid",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2026-01-20T03:30:00Z",
+          "volume": 986
+        }
+      ],
+      "status": "CENSORED_UNKNOWN",
+      "stop": "1.16418",
+      "target": "1.16718",
+      "window_counts": {
+        "positive": 195,
+        "ticks": 196,
+        "zero": 1
+      },
+      "window_flags": {
+        "positive:1028": 46,
+        "positive:1154": 68,
+        "positive:1158": 81,
+        "zero:1158": 1
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 3507,
+      "anchor": "2026-02-10T03:46:16.137000+00:00",
+      "at": [
+        {
+          "ask": "1.19154000",
+          "ask_bit": true,
+          "bid": "1.19154000",
+          "bid_bit": true,
+          "ordinal": 0,
+          "other_bits": 1152,
+          "raw_flags": 1158,
+          "time": "2026-02-10T03:46:16.137000+00:00"
+        }
+      ],
+      "direction": "LONG",
+      "entry_time": "2026-02-10T03:45:05.212000+00:00",
+      "episode": "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444",
+      "next": {
+        "ask": "1.19154000",
+        "ask_bit": true,
+        "bid": "1.19154000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-02-10T03:46:16.137000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.19160000",
+        "ask_bit": true,
+        "bid": "1.19157000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-02-10T03:46:16.159000+00:00"
+      },
+      "prev": {
+        "ask": "1.19155000",
+        "ask_bit": true,
+        "bid": "1.19148000",
+        "bid_bit": false,
+        "ordinal": 0,
+        "other_bits": 1024,
+        "raw_flags": 1028,
+        "time": "2026-02-10T03:46:12.630000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.19155000",
+        "ask_bit": true,
+        "bid": "1.19148000",
+        "bid_bit": false,
+        "ordinal": 0,
+        "other_bits": 1024,
+        "raw_flags": 1028,
+        "time": "2026-02-10T03:46:12.630000+00:00"
+      },
+      "raw_bracket_ms": 3507,
+      "reason": "UNUSABLE_QUOTE",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.19157",
+            "h": "1.19171",
+            "l": "1.19119",
+            "o": "1.19121"
+          },
+          "bid": {
+            "c": "1.19141",
+            "h": "1.19154",
+            "l": "1.19104",
+            "o": "1.19106"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.19149",
+            "h": "1.19162",
+            "l": "1.19112",
+            "o": "1.19114"
+          },
+          "open_spread_pips": "1.50000",
+          "reference_side_bound": {
+            "side": "bid",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2026-02-10T03:30:00Z",
+          "volume": 889
+        },
+        {
+          "ask": {
+            "c": "1.19123",
+            "h": "1.19179",
+            "l": "1.19108",
+            "o": "1.19157"
+          },
+          "bid": {
+            "c": "1.19109",
+            "h": "1.19163",
+            "l": "1.19092",
+            "o": "1.19140"
+          },
+          "close_spread_pips": "1.40000",
+          "complete": true,
+          "mid": {
+            "c": "1.19116",
+            "h": "1.19171",
+            "l": "1.19100",
+            "o": "1.19148"
+          },
+          "open_spread_pips": "1.70000",
+          "reference_side_bound": {
+            "side": "bid",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2026-02-10T03:45:00Z",
+          "volume": 681
+        },
+        {
+          "ask": {
+            "c": "1.19103",
+            "h": "1.19137",
+            "l": "1.19103",
+            "o": "1.19124"
+          },
+          "bid": {
+            "c": "1.19088",
+            "h": "1.19121",
+            "l": "1.19088",
+            "o": "1.19109"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.19096",
+            "h": "1.19129",
+            "l": "1.19096",
+            "o": "1.19116"
+          },
+          "open_spread_pips": "1.50000",
+          "reference_side_bound": {
+            "side": "bid",
+            "stop_touched": false,
+            "target_touched": false
+          },
+          "time": "2026-02-10T04:00:00Z",
+          "volume": 521
+        }
+      ],
+      "status": "CENSORED_UNKNOWN",
+      "stop": "1.19075",
+      "target": "1.19459",
+      "window_counts": {
+        "positive": 467,
+        "ticks": 468,
+        "zero": 1
+      },
+      "window_flags": {
+        "positive:1028": 143,
+        "positive:1154": 186,
+        "positive:1158": 138,
+        "zero:1158": 1
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 32,
+      "anchor": "2026-03-11T15:45:00+00:00",
+      "at": [],
+      "direction": "SHORT",
+      "entry_time": null,
+      "episode": "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72",
+      "next": {
+        "ask": "1.15714000",
+        "ask_bit": false,
+        "bid": "1.15713000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2026-03-11T15:45:00.002000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.15714000",
+        "ask_bit": false,
+        "bid": "1.15713000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2026-03-11T15:45:00.002000+00:00"
+      },
+      "prev": {
+        "ask": "1.15714000",
+        "ask_bit": true,
+        "bid": "1.15714000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-03-11T15:44:59.968000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.15711000",
+        "ask_bit": true,
+        "bid": "1.15710000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-03-11T15:44:58.750000+00:00"
+      },
+      "raw_bracket_ms": 34,
+      "reason": "QUOTE_INVALID_SPREAD",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.15722",
+            "h": "1.15772",
+            "l": "1.15707",
+            "o": "1.15758"
+          },
+          "bid": {
+            "c": "1.15705",
+            "h": "1.15756",
+            "l": "1.15692",
+            "o": "1.15740"
+          },
+          "close_spread_pips": "1.70000",
+          "complete": true,
+          "mid": {
+            "c": "1.15714",
+            "h": "1.15764",
+            "l": "1.15700",
+            "o": "1.15749"
+          },
+          "open_spread_pips": "1.80000",
+          "time": "2026-03-11T15:30:00Z",
+          "volume": 3063
+        },
+        {
+          "ask": {
+            "c": "1.15671",
+            "h": "1.15760",
+            "l": "1.15664",
+            "o": "1.15720"
+          },
+          "bid": {
+            "c": "1.15654",
+            "h": "1.15743",
+            "l": "1.15648",
+            "o": "1.15705"
+          },
+          "close_spread_pips": "1.70000",
+          "complete": true,
+          "mid": {
+            "c": "1.15662",
+            "h": "1.15752",
+            "l": "1.15656",
+            "o": "1.15712"
+          },
+          "open_spread_pips": "1.50000",
+          "time": "2026-03-11T15:45:00Z",
+          "volume": 2442
+        },
+        {
+          "ask": {
+            "c": "1.15725",
+            "h": "1.15725",
+            "l": "1.15640",
+            "o": "1.15669"
+          },
+          "bid": {
+            "c": "1.15708",
+            "h": "1.15708",
+            "l": "1.15623",
+            "o": "1.15654"
+          },
+          "close_spread_pips": "1.70000",
+          "complete": true,
+          "mid": {
+            "c": "1.15716",
+            "h": "1.15716",
+            "l": "1.15632",
+            "o": "1.15662"
+          },
+          "open_spread_pips": "1.50000",
+          "time": "2026-03-11T16:00:00Z",
+          "volume": 2884
+        }
+      ],
+      "status": "NO_ENTRY",
+      "stop": null,
+      "target": null,
+      "window_counts": {
+        "positive": 1211,
+        "ticks": 2096,
+        "zero": 885
+      },
+      "window_flags": {
+        "positive:1028": 283,
+        "positive:1154": 321,
+        "positive:1158": 607,
+        "zero:1028": 180,
+        "zero:1154": 286,
+        "zero:1158": 419
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 55,
+      "anchor": "2026-07-10T14:00:00+00:00",
+      "at": [],
+      "direction": "SHORT",
+      "entry_time": null,
+      "episode": "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199",
+      "next": {
+        "ask": "1.14209000",
+        "ask_bit": true,
+        "bid": "1.14208000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-07-10T14:00:00.057000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.14209000",
+        "ask_bit": true,
+        "bid": "1.14208000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-07-10T14:00:00.057000+00:00"
+      },
+      "prev": {
+        "ask": "1.14208000",
+        "ask_bit": false,
+        "bid": "1.14208000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2026-07-10T13:59:59.945000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.14208000",
+        "ask_bit": false,
+        "bid": "1.14207000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2026-07-10T13:59:59.793000+00:00"
+      },
+      "raw_bracket_ms": 112,
+      "reason": "QUOTE_INVALID_SPREAD",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.14217",
+            "h": "1.14268",
+            "l": "1.14204",
+            "o": "1.14266"
+          },
+          "bid": {
+            "c": "1.14200",
+            "h": "1.14252",
+            "l": "1.14188",
+            "o": "1.14251"
+          },
+          "close_spread_pips": "1.70000",
+          "complete": true,
+          "mid": {
+            "c": "1.14208",
+            "h": "1.14260",
+            "l": "1.14196",
+            "o": "1.14258"
+          },
+          "open_spread_pips": "1.50000",
+          "time": "2026-07-10T13:45:00Z",
+          "volume": 1976
+        },
+        {
+          "ask": {
+            "c": "1.14246",
+            "h": "1.14246",
+            "l": "1.14175",
+            "o": "1.14217"
+          },
+          "bid": {
+            "c": "1.14229",
+            "h": "1.14230",
+            "l": "1.14160",
+            "o": "1.14201"
+          },
+          "close_spread_pips": "1.70000",
+          "complete": true,
+          "mid": {
+            "c": "1.14238",
+            "h": "1.14238",
+            "l": "1.14168",
+            "o": "1.14209"
+          },
+          "open_spread_pips": "1.60000",
+          "time": "2026-07-10T14:00:00Z",
+          "volume": 1831
+        },
+        {
+          "ask": {
+            "c": "1.14269",
+            "h": "1.14275",
+            "l": "1.14213",
+            "o": "1.14245"
+          },
+          "bid": {
+            "c": "1.14253",
+            "h": "1.14259",
+            "l": "1.14198",
+            "o": "1.14229"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.14261",
+            "h": "1.14267",
+            "l": "1.14206",
+            "o": "1.14237"
+          },
+          "open_spread_pips": "1.60000",
+          "time": "2026-07-10T14:15:00Z",
+          "volume": 1635
+        }
+      ],
+      "status": "NO_ENTRY",
+      "stop": null,
+      "target": null,
+      "window_counts": {
+        "positive": 1604,
+        "ticks": 4586,
+        "zero": 2982
+      },
+      "window_flags": {
+        "positive:1028": 609,
+        "positive:1154": 573,
+        "positive:1158": 422,
+        "zero:1028": 594,
+        "zero:1154": 482,
+        "zero:1158": 1906
+      },
+      "window_ms": 300000
+    },
+    {
+      "age_at_anchor_ms": 282,
+      "anchor": "2026-08-06T00:00:00+00:00",
+      "at": [],
+      "direction": "LONG",
+      "entry_time": null,
+      "episode": "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11",
+      "next": {
+        "ask": "1.15570000",
+        "ask_bit": false,
+        "bid": "1.15570000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1154,
+        "time": "2026-08-06T00:00:00.049000+00:00"
+      },
+      "next_positive": {
+        "ask": "1.15569000",
+        "ask_bit": true,
+        "bid": "1.15568000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-08-06T00:00:00.368000+00:00"
+      },
+      "prev": {
+        "ask": "1.15570000",
+        "ask_bit": true,
+        "bid": "1.15570000",
+        "bid_bit": true,
+        "ordinal": 0,
+        "other_bits": 1152,
+        "raw_flags": 1158,
+        "time": "2026-08-05T23:59:59.718000+00:00"
+      },
+      "prev_positive": {
+        "ask": "1.15570000",
+        "ask_bit": true,
+        "bid": "1.15569000",
+        "bid_bit": false,
+        "ordinal": 0,
+        "other_bits": 1024,
+        "raw_flags": 1028,
+        "time": "2026-08-05T23:59:59.307000+00:00"
+      },
+      "raw_bracket_ms": 331,
+      "reason": "QUOTE_INVALID_SPREAD",
+      "reference": [
+        {
+          "ask": {
+            "c": "1.15579",
+            "h": "1.15586",
+            "l": "1.15565",
+            "o": "1.15566"
+          },
+          "bid": {
+            "c": "1.15563",
+            "h": "1.15570",
+            "l": "1.15549",
+            "o": "1.15550"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.15571",
+            "h": "1.15578",
+            "l": "1.15558",
+            "o": "1.15558"
+          },
+          "open_spread_pips": "1.60000",
+          "time": "2026-08-05T23:45:00Z",
+          "volume": 383
+        },
+        {
+          "ask": {
+            "c": "1.15561",
+            "h": "1.15584",
+            "l": "1.15555",
+            "o": "1.15579"
+          },
+          "bid": {
+            "c": "1.15546",
+            "h": "1.15568",
+            "l": "1.15539",
+            "o": "1.15564"
+          },
+          "close_spread_pips": "1.50000",
+          "complete": true,
+          "mid": {
+            "c": "1.15554",
+            "h": "1.15576",
+            "l": "1.15547",
+            "o": "1.15572"
+          },
+          "open_spread_pips": "1.50000",
+          "time": "2026-08-06T00:00:00Z",
+          "volume": 1006
+        },
+        {
+          "ask": {
+            "c": "1.15572",
+            "h": "1.15590",
+            "l": "1.15561",
+            "o": "1.15563"
+          },
+          "bid": {
+            "c": "1.15556",
+            "h": "1.15574",
+            "l": "1.15545",
+            "o": "1.15547"
+          },
+          "close_spread_pips": "1.60000",
+          "complete": true,
+          "mid": {
+            "c": "1.15564",
+            "h": "1.15582",
+            "l": "1.15553",
+            "o": "1.15555"
+          },
+          "open_spread_pips": "1.60000",
+          "time": "2026-08-06T00:15:00Z",
+          "volume": 842
+        }
+      ],
+      "status": "NO_ENTRY",
+      "stop": null,
+      "target": null,
+      "window_counts": {
+        "positive": 594,
+        "ticks": 1954,
+        "zero": 1360
+      },
+      "window_flags": {
+        "positive:1028": 226,
+        "positive:1154": 214,
+        "positive:1158": 154,
+        "zero:1028": 246,
+        "zero:1154": 183,
+        "zero:1158": 931
+      },
+      "window_ms": 300000
+    }
+  ],
+  "months": [
+    {
+      "archive_sha256": "2f49cf3e5c44e63cedcf4f4665a59b0110a20f46476fa192b18a86b8296ba96d",
+      "month": "2023-09",
+      "raw_sha256": "d7cc3869b4a06ff237efa90173b2dfd00322042565dcad97b55a7338234795b4",
+      "ticks": 1466652,
+      "zero": 1066451
+    },
+    {
+      "archive_sha256": "3264e48a02cef02186e92cd40740210161900090cb32a2eb546f06a226e803d0",
+      "month": "2023-12",
+      "raw_sha256": "534a112f4898674d239cbb24d5cef97c2b576533822827bcfb6d78ab335050d2",
+      "ticks": 2807176,
+      "zero": 1202373
+    },
+    {
+      "archive_sha256": "5d690d8a832ecb24d854205980d0d22846e1f03122d69b2b915dd62573e1bde0",
+      "month": "2024-02",
+      "raw_sha256": "b2f0672eec87dbc2a2c68256fbe12019dcb1f5b2439ee49b5979d2970437145f",
+      "ticks": 3389038,
+      "zero": 737097
+    },
+    {
+      "archive_sha256": "6b97e92af4118da6df724af6ac586c809ce5753978f6956241d554367d7fc6b9",
+      "month": "2024-06",
+      "raw_sha256": "687d479d8b41d406ca7eece14fce795d50f7c814e25e90ec1f2da55f7c886d0d",
+      "ticks": 812930,
+      "zero": 427165
+    },
+    {
+      "archive_sha256": "25b9b854e09dfb0db5643f32a862b95aafa4f558c57e98703b50480e1339cab7",
+      "month": "2024-09",
+      "raw_sha256": "a935c0af89d6b09fa0698973c9f7b81dcc0b2badaacf6d8a236f5a121e7c7c3e",
+      "ticks": 1067725,
+      "zero": 16
+    },
+    {
+      "archive_sha256": "fdd6fda9463575754ce856644e2e47d9db3b9cd974394c89f5181bb93062b24e",
+      "month": "2024-11",
+      "raw_sha256": "c3b4d7f616959461870c51ff565acaa110091bb926f559ee40b1d60c0be11117",
+      "ticks": 1214783,
+      "zero": 44
+    },
+    {
+      "archive_sha256": "d82497c3720d9a3d489bb0bc8ddc42b08aff22cd134452a2140f45c864241aed",
+      "month": "2025-02",
+      "raw_sha256": "1a9328874358378b9aa17c12d5efa01d454aeb38d03ac4b118951352e99af581",
+      "ticks": 1134021,
+      "zero": 19709
+    },
+    {
+      "archive_sha256": "cb3348b77bb2ed363075ff9a23fb5b02fad9dccdda26d1260deb12a601895879",
+      "month": "2026-01",
+      "raw_sha256": "53042d225ac4f78eb2d3a876a901a7b92cbcaff5bdbc87d89c059541bc04e206",
+      "ticks": 2729174,
+      "zero": 85910
+    },
+    {
+      "archive_sha256": "76edeeee1876c80a728a0af02fe827ade721379fc285c780a20c0f9a47396099",
+      "month": "2026-02",
+      "raw_sha256": "6f3ce8076fed768da3dad90da8efab6e991431b6d18a711e5890b491719504a6",
+      "ticks": 2578784,
+      "zero": 64726
+    },
+    {
+      "archive_sha256": "24aa76e5a98e2ab9460c4421fdb90b7699b6208b8dc5a4acca9bea3e9de8ebad",
+      "month": "2026-03",
+      "raw_sha256": "5a41ca53626658264232d6989f731b6c29df5bf7c875b7a96a498e4092f41c3e",
+      "ticks": 4136098,
+      "zero": 527915
+    },
+    {
+      "archive_sha256": "e3c8b0c71f9eb383149386e7dfe772328d011c9d82132f5b9dfed3d2d7a1f5ae",
+      "month": "2026-07",
+      "raw_sha256": "c746195bbdaa03611bd712ee6cdc9f7b742c041b4ca0fd431a749b3f9a7acba3",
+      "ticks": 7312709,
+      "zero": 5011163
+    },
+    {
+      "archive_sha256": "b92b3a2b7ab71d49a7c21ae5d7dd5ed2f065a7e79583255636ba205c7aee040b",
+      "month": "2026-08",
+      "raw_sha256": "9a03386bc5f4906dd0fc7bd6a2fa5d1ea0c9224f66dcdfa975285f6f2868bbe6",
+      "ticks": 4997717,
+      "zero": 3101649
+    }
+  ],
+  "policy_changed": false,
+  "reference_archive_sha256": "ae8131588a318e8e2191b8721aad2572a8cb93b31d7918e4018f370a44cc1612",
+  "reference_artifact": 15022537585,
+  "reference_only": "OANDA M15 MBA not order sequence; comparison UTC candidate only",
+  "reference_payload_sha256": "b48e0f98a2fe948d83afd1d384ae8b23e28b04c1275425c06b543cf75dce5466",
+  "scope": "READ_ONLY_OANDA_MT5_G6_NOT_EXECUTION",
+  "source_coverage_artifact": 16435348655,
+  "zero_flags_documented_mask": {
+    "2": 5150859,
+    "4": 5270612,
+    "6": 25603915
+  }
+}

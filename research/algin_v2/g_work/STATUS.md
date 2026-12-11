@@ -1,6 +1,6 @@
 # Statusi aktual — 10.12.2026
 
-**Grupi G HAPUR: G.6/G.8/G.9 BLLOKUAR.** G.1–G.4 janë të përfunduara për mekanizmin, jo backtestin e plotë financiar. Vazhdimi G.5–G.9 dhe rezultatet e reja: [G_CONTINUATION.md](G_CONTINUATION.md). Pika e rifillimit G.6; GJ nuk është nisur.
+**Grupi G HAPUR: G.6/G.8/G.9 BLLOKUAR.** G.1–G.4 janë të përfunduara për mekanizmin, jo backtestin e plotë financiar. Vazhdimi G.5–G.9 dhe rezultatet e reja: [G_CONTINUATION.md](G_CONTINUATION.md). Pika e rifillimit G.6; [rishqyrtimi OANDA 11.12.2026](G6_OANDA.md) verifikoi 14 raste në 12 muaj, 33,646,807 tick. Kontrata strict mbetet e pandryshuar; GJ nuk është nisur.
 
 ---
 
@@ -8,7 +8,7 @@
 
 # Grupi G — rruga e riprodhueshme (09.12.2026)
 
-**G.1–G.4: MBYLLUR për integrimin kërkimor dhe verifikimin e riprodhueshmërisë. Rezultati financiar i backtestit: I PAZGJIDHUR (RESEARCH_HALTED_UNKNOWN).** Ky është rezultat negativ i modelit mbi të dhënat aktuale, jo dështim i job-it dhe jo certifikim i strategjisë. GJ.1 është pika e radhës pas miratimit; mos kalo në operim.
+**G.1–G.4: MBYLLUR për integrimin kërkimor dhe verifikimin e riprodhueshmërisë. Rezultati financiar i backtestit: I PAZGJIDHUR (RESEARCH_HALTED_UNKNOWN).** Ky është rezultat negativ i modelit mbi të dhënat aktuale, jo dështim i job-it dhe jo certifikim i strategjisë. GJ.1 ishte pika e propozuar para vazhdimit G.5–G.9; tani pika e radhës është G.6. Mos kalo në operim.
 
 ## Evidenca e GitHub Actions
 
