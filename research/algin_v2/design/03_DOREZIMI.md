@@ -55,8 +55,8 @@ Pika e rifillimit e shënuar më 09.12.2026 (GJ.1) është zëvendësuar më 10.
 | Detyra | Gjendja | Evidenca |
 |---|---|---|
 | G.5 | MBYLLUR | 46 muaj; 105035436 ticks; 36025386 zero |
-| G.6 | BLLOKUAR | B.4; 3/3 HTTP 503 në mostrat alternative; pa adoptim |
+| G.6 | BLLOKUAR | Audit OANDA 11.12.2026: 14 raste/12 muaj; B.4 ruhet; pa adoptim burimi tjetër |
 | G.7 | MBYLLUR | 22 episode; 13 no entry; 8 censored; 1 resolved; 5606 F events |
 | G.8–G.9 | BLLOKUAR | 46/46 muaj dhe ledger identik; portofoli RESEARCH_HALTED_UNKNOWN |
 
-Evidenca: ../g_work/G_CONTINUATION.md dhe ../g_work/G_coverage_evidence.json; PR #49; Actions 48607665427. Pika e rifillimit G.6. Nuk ka kaluar në GJ.
+Evidenca: ../g_work/G_CONTINUATION.md dhe ../g_work/G_coverage_evidence.json; PR #49; Actions 48607665427. Rishqyrtimi 11.12.2026: ../g_work/G6_OANDA.md dhe ../g_work/G6_OANDA_evidence.json; Actions 48787441947. Pika e rifillimit G.6. Nuk ka kaluar në GJ.
