@@ -1,5 +1,7 @@
 # Group G — chronological historical research
 
+**Current status, 12 December 2026:** [G_EVENT_RESULT.md](G_EVENT_RESULT.md) completes G.1–G.9 for the separately approved conditional model. Strict B.4 retains its UNKNOWN result; no live certification. GJ.1 awaits approval. Subsequent dated sections below preserve historical findings.
+
 Runs the EUR/USD M15 reference models in source order. The historical GitHub Actions job (or manual workflow dispatch) retrieves the 46 already-collected tick archives using their immutable ID, verifies archive size/SHA256, raw CSV SHA256, reconstructed M15 SHA256 and row/count totals. No market-data source is contacted and no broker order transport is imported. Calendar candidate masks and C4 partition files are hashed on use; calendar C3e preserves 123 events without UTC.
 
 ## Run
@@ -35,3 +37,7 @@ See [G6_OANDA.md](G6_OANDA.md) and [G6_OANDA_evidence.json](G6_OANDA_evidence.js
 ## G.6 OANDA S5 diagnostic, 11 December 2026
 
 The operator-authorized Category12 manual main dispatch (probe `G6_S5`) completed 8/8 validated historical GETs; see [G6_S5.md](G6_S5.md) and [G6_S5_evidence.json](G6_S5_evidence.json), run 48840793426. No broker mutations; mismatched bid/ask aggregates prevent substitution. G.6 remains blocked for certification pending explicit model decision; strict replay is unchanged.
+
+## Approved event-driven model (12 December 2026)
+
+See [frozen contract](G6_EVENT.md), [verified result](G_EVENT_RESULT.md) and [evidence](G_EVENT_evidence.json). Select `EVENT_DRIVEN_MT5_V1` with `RESEARCH_OFF` in the manual Group G workflow (strict remains default). On the research branch push, Actions ran a 46-month portfolio with a two-process checkpoint restart; no broker I/O. Do not reuse checkpoint identities between models. The conditional simulation finished with 5 modeled exits, no outstanding risk and NAV 9928.09826 USD. No certified performance; sparse sample and gap/zero uncertainty remain for GJ.

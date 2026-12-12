@@ -45,7 +45,7 @@ Riekzekuto backtest-in kronologjik në Actions. Pranimi: të gjithë muajt, ledg
 ### G.9 — Verifikimi përfundimtar
 Verifiko mbulimin, rakordimin, checkpoint-et dhe riprodhueshmërinë financiare. Pranimi: rezultat i plotë i vlefshëm për skenarin e dokumentuar; GJ vetëm me miratim.
 
-Statusi aktual: [G_CONTINUATION.md](../../g_work/G_CONTINUATION.md). G.5/G.7 të verifikuara, G.6/G.8/G.9 të bllokuara nga evidenca e kuotave.
+Statusi aktual 12.12.2026: [G_EVENT_RESULT.md](../../g_work/G_EVENT_RESULT.md). G.1–G.9 MBYLLUR për skenarin e miratuar EVENT_DRIVEN_MT5_V1; [baseline strict](../../g_work/G_CONTINUATION.md) mbetet UNKNOWN. GJ.1 pret miratim.
 
 ## Dorëzimi
 
@@ -54,3 +54,5 @@ Udhëzim i vetëm ekzekutimi, manifest hyrjesh/daljesh dhe gjurmë vendimi. Regj
 Përditësim 11.12.2026: [Rishqyrtimi OANDA](../../g_work/G6_OANDA.md) verifikoi 14 raste me referencën OANDA v20 dhe tick-et MT5. Nuk ndryshoi asnjë rregull; G.6 mbetet pika e rifillimit, G.8/G.9 të bllokuara.
 
 Prova e autorizuar [S5](../../g_work/G6_S5.md), 11.12.2026, përfundoi 8/8 HTTP 200, pa urdhra; referenca nuk zëvendëson MT5. Hapi i radhës: vendim për model historik të veçantë, pa ndryshuar strict B.4.
+
+12.12.2026: [kontrata](../../g_work/G6_EVENT.md) dhe [raporti](../../g_work/G_EVENT_RESULT.md) dokumentojnë Actions 48918343745, 46/46 muaj, 5/5 pozicione të mbyllura, NAV 9928.09826 USD, të gjitha rezervimet të rakorduara në skenarin e miratuar. Nuk pretendohet ekzekutim apo performancë e certifikuar; GJ nuk ka nisur.

@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['research/algin_v2/g_work/*.py', 'research/algin_v2/g_work/inputs.json', 'research/algin_v2/g_work/requirements.txt', 'research/algin_v2/*_work/model.py', 'research/algin_v2/e_work/policy.py', 'research/algin_v2/design/burime/C/*.csv', 'research/algin_v2/design/burime/Ç/aggregate.cpp', '.github/workflows/algin-v2-group-g.yml']
   push:
-    branches: [main, integration/algin-v2-group-g-2026-12-09, integration/algin-v2-group-g-continuation-2026-12-10, research/algin-v2-g6-oanda-2026-12-11]
+    branches: [main, integration/algin-v2-group-g-2026-12-09, integration/algin-v2-group-g-continuation-2026-12-10, research/algin-v2-g6-oanda-2026-12-11, research/algin-v2-g6-event-2026-12-12]
     paths: ['research/algin_v2/g_work/*.py', 'research/algin_v2/g_work/inputs.json', 'research/algin_v2/g_work/requirements.txt', 'research/algin_v2/*_work/model.py', 'research/algin_v2/e_work/policy.py', 'research/algin_v2/design/burime/C/*.csv', 'research/algin_v2/design/burime/Ç/aggregate.cpp', '.github/workflows/algin-v2-group-g.yml']
   workflow_dispatch:
     inputs:
@@ -13,6 +13,11 @@ on:
         type: choice
         options: [RESEARCH_OFF, RESEARCH_MASK_10, RESEARCH_STRICT_10]
         default: RESEARCH_OFF
+      execution_model:
+        description: Isolated historical model (event-driven requires RESEARCH_OFF; strict default)
+        type: choice
+        options: [STRICT_B4, EVENT_DRIVEN_MT5_V1]
+        default: STRICT_B4
       resume_artifact_id:
         description: Optional verified checkpoint artifact ID from the same commit
         type: string
@@ -42,10 +47,10 @@ jobs:
           python -m venv "$RUNNER_TEMP/algin-g-unit"
           "$RUNNER_TEMP/algin-g-unit/bin/python" -m pip install -r research/algin_v2/g_work/requirements.txt
           "$RUNNER_TEMP/algin-g-unit/bin/python" -m pip check
-          "$RUNNER_TEMP/algin-g-unit/bin/python" -m unittest research.algin_v2.g_work.test_g research.algin_v2.g_work.test_coverage -v
+          "$RUNNER_TEMP/algin-g-unit/bin/python" -m unittest research.algin_v2.g_work.test_g research.algin_v2.g_work.test_coverage research.algin_v2.g_work.test_event_replay -v
   historical:
     needs: unit
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/integration/algin-v2-group-g-2026-12-09' || github.ref == 'refs/heads/integration/algin-v2-group-g-continuation-2026-12-10'))
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/integration/algin-v2-group-g-2026-12-09' || github.ref == 'refs/heads/integration/algin-v2-group-g-continuation-2026-12-10' || github.ref == 'refs/heads/research/algin-v2-g6-event-2026-12-12'))
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -66,13 +71,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PROFILE: ${{ inputs.profile || 'RESEARCH_OFF' }}
+          EXECUTION_MODEL: ${{ github.ref == 'refs/heads/research/algin-v2-g6-event-2026-12-12' && github.event_name == 'push' && 'EVENT_DRIVEN_MT5_V1' || inputs.execution_model || 'STRICT_B4' }}
           RESUME_ID: ${{ inputs.resume_artifact_id }}
           RESUME_SHA: ${{ inputs.resume_checkpoint_sha256 }}
         shell: bash
         run: |
           py="$RUNNER_TEMP/algin-g-venv/bin/python"
           output="$RUNNER_TEMP/algin-g-output"
-          opts=(--aggregator "$RUNNER_TEMP/algin-g-aggregate" --output "$output" --profile "$PROFILE")
+          opts=(--aggregator "$RUNNER_TEMP/algin-g-aggregate" --output "$output" --profile "$PROFILE" --execution-model "$EXECUTION_MODEL")
           if [[ -n "$RESUME_ID" || -n "$RESUME_SHA" ]]; then
             [[ "$RESUME_ID" =~ ^[1-9][0-9]*$ && "$RESUME_SHA" =~ ^[0-9a-f]{64}$ ]]
             "$py" -m research.algin_v2.g_work.restore_artifact "$RESUME_ID" "$output"
@@ -82,6 +88,19 @@ jobs:
             echo "Verified checkpoint after February: $RESUME_SHA"
           fi
           "$py" -m research.algin_v2.g_work.run "${opts[@]}" --resume-sha256 "$RESUME_SHA"
+      - name: Verify full conditional event-driven portfolio
+        if: (github.ref == 'refs/heads/research/algin-v2-g6-event-2026-12-12' && github.event_name == 'push') || inputs.execution_model == 'EVENT_DRIVEN_MT5_V1'
+        run: |
+          "$RUNNER_TEMP/algin-g-venv/bin/python" -m research.algin_v2.g_work.verify_event_run \
+            --input "$RUNNER_TEMP/algin-g-output" --output "$RUNNER_TEMP/algin-g-event-verification.json"
+      - name: Upload conditional portfolio verification
+        if: (github.ref == 'refs/heads/research/algin-v2-g6-event-2026-12-12' && github.event_name == 'push') || inputs.execution_model == 'EVENT_DRIVEN_MT5_V1'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: algin-v2-g-event-verification
+          path: ${{ runner.temp }}/algin-g-event-verification.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Upload completed checkpoints and research report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -93,7 +112,7 @@ jobs:
 
   coverage:
     needs: unit
-    if: (github.event_name == 'workflow_dispatch' && inputs.resume_artifact_id == '' && inputs.profile == 'RESEARCH_OFF') || (github.event_name == 'push' && github.ref == 'refs/heads/integration/algin-v2-group-g-continuation-2026-12-10')
+    if: (github.event_name == 'workflow_dispatch' && inputs.resume_artifact_id == '' && inputs.profile == 'RESEARCH_OFF' && inputs.execution_model != 'EVENT_DRIVEN_MT5_V1') || (github.event_name == 'push' && github.ref == 'refs/heads/integration/algin-v2-group-g-continuation-2026-12-10')
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
