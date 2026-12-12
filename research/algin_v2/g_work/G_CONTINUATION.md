@@ -1,6 +1,6 @@
 # G.5–G.9 — Vazhdimi i backtest-it, 10.12.2026
 
-**Grupi G mbetet HAPUR / BLLOKUAR për backtest financiar kronologjik; GJ nuk është nisur.**
+**Raport historik i baseline strict (10–11.12.2026). Për statusin aktual 12.12.2026 shih [G_EVENT_RESULT.md](G_EVENT_RESULT.md): G.1–G.9 MBYLLUR për modelin e miratuar EVENT_DRIVEN_MT5_V1; strict mbetet UNKNOWN; GJ.1 pret miratim.**
 G.1–G.4 janë përfunduar vetëm për mekanizmin. Ky raport zëvendëson pikën e rifillimit GJ.1 të datës 09.12.2026. Radha: G.6 (evidenca e kuotave); pastaj G.8 dhe G.9.
 
 ## G.5 — Auditimi i plotë i hyrjes (MBYLLUR)
@@ -33,3 +33,5 @@ Historical job SUCCESS; 46/46 muaj, 22 kandidatë, 405 evente F, ledger SHA256 `
 Nuk llogariten fitim total, win rate, drawdown final, ROI, kapital final ose një kurbë equity nga episode të izoluara. Evidenca e plotë numerike: [G_coverage_evidence.json](G_coverage_evidence.json), artifact coverage 16435348655 SHA256 e49550903af7f22e5aad11e0228312fc18d6bea7adbd1a320647a70064b21964, tail raporti f6aeaa511e63a8a9d3d1a867cba036cfa3b5143833c9ba26ac211a7273e3fc61. Artifact-et e të dy jobs skadojnë sipas metadata 10.03.2027; origjinalet MT5 nuk janë ndryshuar. Nuk ka broker order, feed të përzier, ndryshim operative, optimizim, apo kalim GJ.
 
 **Pika e rifillimit G.6 (përditësuar 11.12.2026)**: auditimi [G6_OANDA.md](G6_OANDA.md) i 14 rasteve dhe prova e autorizuar [G6_S5.md](G6_S5.md) (8/8 HTTP 200, run 48840793426) përfunduan. 1,015/1,440 slot-e S5 të pranishme, volume dhe MID OHLC përputhen 8/8 me M15, por bid/ask ndryshojnë; nuk bashkohen me MT5. Hapi pasues: vendim i shprehur për skenar të veçantë historik me supozime të ngrira, duke ruajtur strict B.4 dhe burimin MT5; jo mbledhje automatike shtesë. G.6/G.8/G.9 mbeten BLLOKUAR; GJ.1 nuk është nisur.
+
+**Përditësim 12.12.2026:** modeli i veçantë [G6_EVENT.md](G6_EVENT.md) u miratua dhe u ekzekutua në Actions 48918343745; [G_EVENT_RESULT.md](G_EVENT_RESULT.md) dokumenton rezultat të plotë vetëm për skenarin e ngrirë, 46/46 muaj, 5/5 të mbyllura, NAV 9928.09826 USD dhe risk 0. Rezultati strict i mësipërm mbetet i pandryshuar. GJ.1 pret miratim.
