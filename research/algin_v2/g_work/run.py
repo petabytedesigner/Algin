@@ -16,6 +16,7 @@ from research.algin_v2.f_work import model as f
 from . import inputs
 from .replay import Ledger, Replay, POLICY, RULES, COSTS, amount
 from .signals import Scanner, dh
+from .event_replay import EventReplay, MODEL, STRICT, CONTRACT
 
 SCHEMA = 1
 
@@ -170,11 +171,14 @@ def main(args=None):
     p.add_argument('--input-dir',type=Path)
     p.add_argument('--profile',choices=['RESEARCH_OFF','RESEARCH_STRICT_10','RESEARCH_MASK_10'],default='RESEARCH_OFF')
     p.add_argument('--balance',default='10000')
+    p.add_argument('--execution-model',choices=[STRICT, MODEL],default=STRICT)
     p.add_argument('--resume-sha256')
     p.add_argument('--stop-after',choices=inputs.MONTHS,help='Checkpoint and stop early without closing the modeled horizon')
     p.add_argument('--through',choices=inputs.MONTHS,default=inputs.MONTHS[-1],
                    help='Bounded validation through this raw month; default all 46 months')
     a=p.parse_args(args)
+    if a.execution_model==MODEL and a.profile!="RESEARCH_OFF":
+        p.error("EVENT_DRIVEN_MT5_V1 is frozen for RESEARCH_OFF only")
     a.output.mkdir(parents=True,exist_ok=True)
     with (a.output/'.lock').open('w') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -189,6 +193,9 @@ def execute(a):
     months=[r['month'] for r in rows]
     receipt=code_receipt(manifest,a.profile,a.balance)
     receipt['through']=a.through
+    if a.execution_model==MODEL:
+        receipt['execution_model']=MODEL
+        receipt['execution_contract']=CONTRACT
     receipt=json.loads(f.encode(receipt))
     if a.stop_after and a.stop_after not in months:
         raise ValueError('stop-after outside horizon')
@@ -201,7 +208,8 @@ def execute(a):
     ledger,estate,sstate,parent,summaries=restore(output,identity,months,a.resume_sha256)
     scanner=Scanner(receipt['input_manifest_sha256'],sstate)
     windows=load_windows()
-    engine=Replay(ledger,lambda x:None,windows,a.profile,estate)
+    engine_type=EventReplay if a.execution_model==MODEL else Replay
+    engine=engine_type(ledger,lambda x:None,windows,a.profile,estate)
     # Every month is atomic: directory appears only after all bytes and state
     # have been written and reconciled. A failed attempt can repeat the month.
     def progress():
@@ -262,6 +270,9 @@ def execute(a):
         final_nav=None if unresolved else amount(f.value(ledger.state,inputs.instant(engine.clock))[0]),
         performance_certified=False, broker_verified=False, research_only=True,
         checkpoint_sha256=parent, ledger_sha256=ledger.digest, identity=identity)
+    if a.execution_model==MODEL:
+        result['execution_model']=MODEL
+        result['conditional_on_observed_events']=True
     write_json(output/'result.json',result)
     print(f.encode(result),flush=True)
 
