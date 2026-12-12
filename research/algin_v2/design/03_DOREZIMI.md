@@ -1,6 +1,6 @@
 # Regjistri i dorëzimit • 7 dhjetor 2026 • v2.0
 
-**Pika e vetme e rifillimit: G.6 (vendimi për skenar të veçantë pas evidencës S5). G.1–G.5/G.7 të verifikuara në kërkim; G.6/G.8/G.9 BLLOKUAR. Grupi G nuk është mbyllur; GJ nuk është nisur.**
+**Pika e vetme e rifillimit: GJ.1 (pret miratim). G.1–G.9 MBYLLUR për skenarin kërkimor EVENT_DRIVEN_MT5_V1, strict B.4 UNKNOWN; asnjë performancë reale e certifikuar.**
 
 **Konteksti që duhet ruajtur.** Snapshot-i research kishte skanerin në OBSERVE_ONLY dhe shkrimet operative të bllokuara. Raporti i ruajtur në docs/PHASE_C_CATEGORY_12_REAL_RESULTS.md regjistron një hapje reale Practice me SL/TP dhe një reduktim të pjesshëm. Mbyllja e mbetjes ishte raportuar nga pronari, por dokumenti nuk e rakordonte me transaksion final. Kjo provë historike nuk përcakton gjendjen e sotme të llogarisë. Mos nis urdhër për të rikrijuar një provë që mund të lexohet. Repozitori dhe dëshmitë e reja kontrollohen sipas datës.
 
@@ -62,3 +62,12 @@ Pika e rifillimit e shënuar më 09.12.2026 (GJ.1) është zëvendësuar më 10.
 Evidenca: ../g_work/G_CONTINUATION.md dhe ../g_work/G_coverage_evidence.json; PR #49; Actions 48607665427. Rishqyrtimi 11.12.2026: ../g_work/G6_OANDA.md dhe ../g_work/G6_OANDA_evidence.json; Actions 48787441947. Pika e rifillimit G.6. Nuk ka kaluar në GJ.
 
 Përditësim 11.12.2026: prova S5 [G6_S5.md](../g_work/G6_S5.md), [evidenca](../g_work/G6_S5_evidence.json), Actions 48840793426, diagnostika përfundoi. G.6 mbetet pika e rifillimit: vendim i shprehur për skenar historik të veçantë me supozime të ngrira dhe strict të pandryshuar. G.8/G.9 të bllokuara; GJ nuk ka nisur.
+
+### 12.12.2026 — Përfundimi i grupit G për skenarin e miratuar
+
+| Detyra | Gjendja | Evidenca |
+|---|---|---|
+| G.6 | MBYLLUR | [Kontrata](../g_work/G6_EVENT.md), strict i pandryshuar; 31/31 tests |
+| G.8 | MBYLLUR | Actions 48918343745, 46/46 muaj, 5/5 pozicione; NAV 9928.09826 USD |
+| G.9 | MBYLLUR | 46 checkpoint-e, 184 files, 61,607 evente, 22/22 kandidatët; risk 0 |
+| GJ.1 | HAPUR | Pret miratim; [raporti](../g_work/G_EVENT_RESULT.md), [evidenca](../g_work/G_EVENT_evidence.json); vetëm model kërkimor, jo certifikim. |
