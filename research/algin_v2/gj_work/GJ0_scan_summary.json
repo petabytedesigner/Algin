@@ -1,0 +1,501 @@
+{
+  "archive_sha256": "d3221893b2fb6ab4bfc64cabd1dbcfb93d1aa968bdba0cc564322bcb368852a0",
+  "coverage": {
+    "discontinuity_resets": 216,
+    "gap_gt_60min": 207,
+    "gap_le_60min": 9,
+    "single_or_no_tick": 7,
+    "unusable_bars": 4743,
+    "zero_only": 4736
+  },
+  "expired_attempt_counts": {
+    "attempt_count:4": 2523
+  },
+  "gate_flags": {
+    "DOJI": 2,
+    "EMA_DIRECTION": 277,
+    "OVEREXTENDED": 327,
+    "PATTERN:Inside-bar cluster (3+ qirinj).": 4,
+    "PATTERN:Ranging (3+ qirinj pa drejtim).": 30,
+    "PATTERN:Shum\u00eb qirinj kund\u00ebr trendit EMA.": 1,
+    "PATTERN:Spike shum\u00eb i madh (>3\u00d7 ATR).": 12,
+    "RESET": 96
+  },
+  "gate_flags_by_first_status": {
+    "PASS": {},
+    "PATTERN_OR_CANDLE_REJECTED": {
+      "DOJI": 1,
+      "PATTERN:Ranging (3+ qirinj pa drejtim).": 7,
+      "PATTERN:Spike shum\u00eb i madh (>3\u00d7 ATR).": 4
+    },
+    "TREND_OR_RESET": {
+      "DOJI": 1,
+      "EMA_DIRECTION": 277,
+      "OVEREXTENDED": 327,
+      "PATTERN:Inside-bar cluster (3+ qirinj).": 4,
+      "PATTERN:Ranging (3+ qirinj pa drejtim).": 23,
+      "PATTERN:Shum\u00eb qirinj kund\u00ebr trendit EMA.": 1,
+      "PATTERN:Spike shum\u00eb i madh (>3\u00d7 ATR).": 8,
+      "RESET": 96
+    }
+  },
+  "gate_joint_flags": {
+    "DOJI": 1,
+    "DOJI+EMA_DIRECTION+PATTERN:Ranging (3+ qirinj pa drejtim).": 1,
+    "EMA_DIRECTION": 181,
+    "EMA_DIRECTION+OVEREXTENDED": 58,
+    "EMA_DIRECTION+OVEREXTENDED+PATTERN:Ranging (3+ qirinj pa drejtim).": 1,
+    "EMA_DIRECTION+OVEREXTENDED+PATTERN:Ranging (3+ qirinj pa drejtim).+RESET": 1,
+    "EMA_DIRECTION+OVEREXTENDED+PATTERN:Spike shum\u00eb i madh (>3\u00d7 ATR).": 4,
+    "EMA_DIRECTION+OVEREXTENDED+RESET": 13,
+    "EMA_DIRECTION+PATTERN:Inside-bar cluster (3+ qirinj).": 2,
+    "EMA_DIRECTION+PATTERN:Ranging (3+ qirinj pa drejtim).": 13,
+    "EMA_DIRECTION+PATTERN:Shum\u00eb qirinj kund\u00ebr trendit EMA.": 1,
+    "EMA_DIRECTION+PATTERN:Spike shum\u00eb i madh (>3\u00d7 ATR).": 2,
+    "NONE": 116,
+    "OVEREXTENDED": 158,
+    "OVEREXTENDED+PATTERN:Inside-bar cluster (3+ qirinj).": 1,
+    "OVEREXTENDED+PATTERN:Inside-bar cluster (3+ qirinj).+RESET": 1,
+    "OVEREXTENDED+PATTERN:Ranging (3+ qirinj pa drejtim).": 7,
+    "OVEREXTENDED+PATTERN:Spike shum\u00eb i madh (>3\u00d7 ATR).": 2,
+    "OVEREXTENDED+RESET": 81,
+    "PATTERN:Ranging (3+ qirinj pa drejtim).": 7,
+    "PATTERN:Spike shum\u00eb i madh (>3\u00d7 ATR).": 4
+  },
+  "gate_status": {
+    "PASS": 116,
+    "PATTERN_OR_CANDLE_REJECTED": 12,
+    "TREND_OR_RESET": 527
+  },
+  "limits": [
+    "overlapping flags are not additive counts",
+    "shape plus depth is an observed bar, not a counterfactual setup or fill",
+    "baseline state transitions determine which bars were observed",
+    "no changed rule, no broker certification"
+  ],
+  "months": [
+    {
+      "bars": 2084,
+      "candidates": 0,
+      "month": "2023-01",
+      "trace_events": 114,
+      "trace_sha256": "d16fedff2c078f0296d10524f15764825097c519119d23c5bbb243a7dc67a7ad"
+    },
+    {
+      "bars": 1920,
+      "candidates": 0,
+      "month": "2023-02",
+      "trace_events": 4,
+      "trace_sha256": "26155de52cd513db1d169b99084ae15804194ec0f6d476b14c5b6dc2df905e7a"
+    },
+    {
+      "bars": 2200,
+      "candidates": 0,
+      "month": "2023-03",
+      "trace_events": 12,
+      "trace_sha256": "a015addcc2ecf9357fc4ce48e88862d76bcb61c46d05751d743b0919be1f60c0"
+    },
+    {
+      "bars": 1920,
+      "candidates": 0,
+      "month": "2023-04",
+      "trace_events": 4,
+      "trace_sha256": "342ecca4a6fc371928f129471947ebf7e1b385616069416c184637995f1d6474"
+    },
+    {
+      "bars": 2208,
+      "candidates": 0,
+      "month": "2023-05",
+      "trace_events": 0,
+      "trace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bars": 2112,
+      "candidates": 0,
+      "month": "2023-06",
+      "trace_events": 2,
+      "trace_sha256": "3e3b8d3d21ec44f821a81510eb48d5eb8072d56c13794e2dac2174189f62631c"
+    },
+    {
+      "bars": 2010,
+      "candidates": 0,
+      "month": "2023-07",
+      "trace_events": 4,
+      "trace_sha256": "37364daaf43cb640c170a9f0906a66c912437568b138eca2c230271bdd7d14b4"
+    },
+    {
+      "bars": 2207,
+      "candidates": 0,
+      "month": "2023-08",
+      "trace_events": 34,
+      "trace_sha256": "fba3b1d112d31dc727530fc9374239ff545dfba54599c5a75b969cb15701a38a"
+    },
+    {
+      "bars": 2016,
+      "candidates": 1,
+      "month": "2023-09",
+      "trace_events": 105,
+      "trace_sha256": "43fb89b03589e5615c0473414a3cf1fcde644c08d3ab28171205685b49dcd7f7"
+    },
+    {
+      "bars": 2112,
+      "candidates": 0,
+      "month": "2023-10",
+      "trace_events": 230,
+      "trace_sha256": "3b5551db29496a09c9127f3f6f69b54890a8920aa7f1dda34111c7cca8442d47"
+    },
+    {
+      "bars": 2108,
+      "candidates": 1,
+      "month": "2023-11",
+      "trace_events": 383,
+      "trace_sha256": "b19fb4fae09579f147ce5e19e709d9f796eec732d6226249c0ee4f9590c33467"
+    },
+    {
+      "bars": 1928,
+      "candidates": 2,
+      "month": "2023-12",
+      "trace_events": 329,
+      "trace_sha256": "93d7a10b5c9ed6b5b94565cd3e17a64286f9f99c7513709fb259c2d6bfd6e527"
+    },
+    {
+      "bars": 2112,
+      "candidates": 1,
+      "month": "2024-01",
+      "trace_events": 344,
+      "trace_sha256": "9194ab9061bcf50e4057598a137b2bbce9637e132acfd7f3988fc7e0bbe04941"
+    },
+    {
+      "bars": 2016,
+      "candidates": 1,
+      "month": "2024-02",
+      "trace_events": 337,
+      "trace_sha256": "e607be434cd69919438b7482019ce5667fe2d94c3f9a1c27ce8f618c40a32db4"
+    },
+    {
+      "bars": 2003,
+      "candidates": 1,
+      "month": "2024-03",
+      "trace_events": 349,
+      "trace_sha256": "55a619d1091debbb5a11c58dca0482adfbd35dfd6d8449fc70bfc4e7c43ce329"
+    },
+    {
+      "bars": 2112,
+      "candidates": 0,
+      "month": "2024-04",
+      "trace_events": 342,
+      "trace_sha256": "86d91d8d456cde7467de7960ac3b32c3b346cb1756326e6aafd9f8b98f957654"
+    },
+    {
+      "bars": 2208,
+      "candidates": 0,
+      "month": "2024-05",
+      "trace_events": 394,
+      "trace_sha256": "3c8db0350dd78b1dd855d304a9cd33d210c7c1e517b7935190f9a74cd29bf93c"
+    },
+    {
+      "bars": 1920,
+      "candidates": 2,
+      "month": "2024-06",
+      "trace_events": 343,
+      "trace_sha256": "783ccbbd0635bcfad684d51b8eea7a9df18924ae4b9b43e6d8bb5d97d6cb1177"
+    },
+    {
+      "bars": 2208,
+      "candidates": 0,
+      "month": "2024-07",
+      "trace_events": 399,
+      "trace_sha256": "1a90eba9a543059956a440d9372404655bc1a6948c795fddb81c9cc4a583bca0"
+    },
+    {
+      "bars": 2112,
+      "candidates": 0,
+      "month": "2024-08",
+      "trace_events": 395,
+      "trace_sha256": "332d833029bffb9088a0958539ae328d6f3aea54b68ad685f8b0191aa2061091"
+    },
+    {
+      "bars": 2016,
+      "candidates": 1,
+      "month": "2024-09",
+      "trace_events": 390,
+      "trace_sha256": "2f0d68e0bba7c4b4003cff67f4f05ae1adaae98af92ad502b65ffa2c14d46fb8"
+    },
+    {
+      "bars": 2208,
+      "candidates": 1,
+      "month": "2024-10",
+      "trace_events": 413,
+      "trace_sha256": "53b3a65c4d17d0502e092846b061941b3d2ca00c5f54a06a23b344ea5618c4c3"
+    },
+    {
+      "bars": 2012,
+      "candidates": 1,
+      "month": "2024-11",
+      "trace_events": 391,
+      "trace_sha256": "794961241867545344e4002d486c8566245d3113a55376445a9bf20925f794d6"
+    },
+    {
+      "bars": 2017,
+      "candidates": 0,
+      "month": "2024-12",
+      "trace_events": 343,
+      "trace_sha256": "50f4a0e40983988954f67ba865b5a63a0efcfd7f09aac1c3899add217843bdf8"
+    },
+    {
+      "bars": 2105,
+      "candidates": 0,
+      "month": "2025-01",
+      "trace_events": 409,
+      "trace_sha256": "88e9787b4116ffce8ca95ddbd330db4ec02f1a71c193b189e8ff68425ffcd146"
+    },
+    {
+      "bars": 1920,
+      "candidates": 1,
+      "month": "2025-02",
+      "trace_events": 345,
+      "trace_sha256": "353e68a84eafd9dd0659cf9686f9f1510c0e81e6faa730fc07bd8f797bb927c9"
+    },
+    {
+      "bars": 2004,
+      "candidates": 0,
+      "month": "2025-03",
+      "trace_events": 336,
+      "trace_sha256": "3af2f14b68ab837a4a08a28f723199466c08f78c08b79681243c4d397321e817"
+    },
+    {
+      "bars": 2112,
+      "candidates": 1,
+      "month": "2025-04",
+      "trace_events": 361,
+      "trace_sha256": "954965a52184573040ff890aadb4231aa99b7597cbf25a6672a2bcbc24684f57"
+    },
+    {
+      "bars": 2072,
+      "candidates": 0,
+      "month": "2025-05",
+      "trace_events": 377,
+      "trace_sha256": "272b5407933689c269a26f77e21ac641b17a19456f645e3c9c9db5f3c1430b3b"
+    },
+    {
+      "bars": 2016,
+      "candidates": 1,
+      "month": "2025-06",
+      "trace_events": 345,
+      "trace_sha256": "7ef3e18e4a6390380a5a4ba3f3f3482d75b23e0ee9eedea2a4a00bcc7adac30e"
+    },
+    {
+      "bars": 2155,
+      "candidates": 0,
+      "month": "2025-07",
+      "trace_events": 365,
+      "trace_sha256": "266bae7ecdfeea4f4281a585c9a3f2f75f7ff95a0a2e8845ba709c757674ba78"
+    },
+    {
+      "bars": 2016,
+      "candidates": 0,
+      "month": "2025-08",
+      "trace_events": 375,
+      "trace_sha256": "e23a8ed517ee9ad28d74bef9a094cc40c81ba5d85ff81901e2904e66de3cbadd"
+    },
+    {
+      "bars": 2111,
+      "candidates": 0,
+      "month": "2025-09",
+      "trace_events": 332,
+      "trace_sha256": "18a505d92d92766227c61283faa8e04da5591fb522cf49446ce0987943b66775"
+    },
+    {
+      "bars": 2204,
+      "candidates": 0,
+      "month": "2025-10",
+      "trace_events": 380,
+      "trace_sha256": "d4db67c2218913d688466ef3684ad0b2da6caaed7daee1ebe33de9f51fd40b30"
+    },
+    {
+      "bars": 1920,
+      "candidates": 1,
+      "month": "2025-11",
+      "trace_events": 341,
+      "trace_sha256": "6bf64f27fa49fa8da94b0670f1b2471256874031c48022769405ba53f2392f6b"
+    },
+    {
+      "bars": 2110,
+      "candidates": 0,
+      "month": "2025-12",
+      "trace_events": 327,
+      "trace_sha256": "c5a23d13fb551b79c7f1d8f70bd0a16cd9b0435a9fdedcca11d0d5da69e9bf4e"
+    },
+    {
+      "bars": 2016,
+      "candidates": 2,
+      "month": "2026-01",
+      "trace_events": 367,
+      "trace_sha256": "a8b4d5a4eda5949c1a03c662c4b5d9134f330456d09fa421eb93ea2dec3d5549"
+    },
+    {
+      "bars": 1919,
+      "candidates": 1,
+      "month": "2026-02",
+      "trace_events": 326,
+      "trace_sha256": "f205e9bccca9f394d8e9b94cd8becd3c660a52c4f2c0463b18ff048119139d17"
+    },
+    {
+      "bars": 2101,
+      "candidates": 1,
+      "month": "2026-03",
+      "trace_events": 353,
+      "trace_sha256": "2995630253d4bf2b443a5c055067ee49c0b4c11e01598ace5b003d2dfe5a9aae"
+    },
+    {
+      "bars": 2112,
+      "candidates": 0,
+      "month": "2026-04",
+      "trace_events": 355,
+      "trace_sha256": "a940bceaeb125b939246b720531eac2cb5f669b7189986a53b3ee7fe5f7692e4"
+    },
+    {
+      "bars": 2016,
+      "candidates": 0,
+      "month": "2026-05",
+      "trace_events": 357,
+      "trace_sha256": "778249fa56a7097c76378be705b20117ccea2ecc47706580ade56fd09385f62d"
+    },
+    {
+      "bars": 2112,
+      "candidates": 0,
+      "month": "2026-06",
+      "trace_events": 336,
+      "trace_sha256": "893dbdcfc1b5194b20d2afb4ec4a7f7176666dd8bee570b0a2800b29a6efdcaf"
+    },
+    {
+      "bars": 2208,
+      "candidates": 1,
+      "month": "2026-07",
+      "trace_events": 411,
+      "trace_sha256": "64c8d97265a7838f2f1a34e51a0d68850ccd1a677973bb7c30abbd79b2f85233"
+    },
+    {
+      "bars": 2016,
+      "candidates": 1,
+      "month": "2026-08",
+      "trace_events": 339,
+      "trace_sha256": "f23dd19ba724d86dbb01890ee7c56a2ccd29cd1a0d8de690b7a98755eb91eb6e"
+    },
+    {
+      "bars": 2112,
+      "candidates": 0,
+      "month": "2026-09",
+      "trace_events": 386,
+      "trace_sha256": "ef9366784371d5f1738226c93471f49e0bdf3800e2779f9b1f394b1e8c92a6a9"
+    },
+    {
+      "bars": 2109,
+      "candidates": 0,
+      "month": "2026-10",
+      "trace_events": 358,
+      "trace_sha256": "4af349aa7e78676cb1c292619af1959967f4f366783a783b19834501a8c4acef"
+    }
+  ],
+  "retest_attempts": {
+    "all_attempts": 17817,
+    "depth:BEYOND_ZONE": 5568,
+    "depth:DEEP_30_50": 1038,
+    "depth:DEEP_50_100": 2154,
+    "depth:EDGE_0_30": 1312,
+    "depth:NO_TOUCH": 7745,
+    "first_reason:DIRECTION_OR_CLOSE": 499,
+    "first_reason:DOJI": 147,
+    "first_reason:NO_TOUCH_OR_DEPTH": 16505,
+    "first_reason:RETEST_VALID": 655,
+    "first_reason:WICK": 11,
+    "structural_cross": 2893
+  },
+  "schema": 1,
+  "source_manifest_sha256": "5c569750880a8cfba320d24f6ab0394f0adac08ccc10cc8b9a3f5fad2de5a54e",
+  "status": "DIAGNOSTIC_PARITY_ONLY",
+  "terminal_setup_depths": {
+    "CONSUMED": {
+      "ever_depth:BEYOND_ZONE": 75,
+      "ever_depth:DEEP_30_50": 71,
+      "ever_depth:DEEP_50_100": 117,
+      "ever_depth:EDGE_0_30": 655,
+      "ever_depth:NO_TOUCH": 94,
+      "ever_shape_plus_depth:BEYOND_ZONE": 18,
+      "ever_shape_plus_depth:DEEP_30_50": 31,
+      "ever_shape_plus_depth:DEEP_50_100": 40,
+      "ever_shape_plus_depth:EDGE_0_30": 655,
+      "ever_shape_plus_depth:NO_TOUCH": 31,
+      "setups": 655
+    },
+    "EXPIRED": {
+      "ever_depth:BEYOND_ZONE": 792,
+      "ever_depth:DEEP_30_50": 545,
+      "ever_depth:DEEP_50_100": 830,
+      "ever_depth:EDGE_0_30": 363,
+      "ever_depth:NO_TOUCH": 2264,
+      "ever_shape_plus_depth:BEYOND_ZONE": 327,
+      "ever_shape_plus_depth:DEEP_30_50": 321,
+      "ever_shape_plus_depth:DEEP_50_100": 453,
+      "ever_shape_plus_depth:NO_TOUCH": 1943,
+      "setups": 2523
+    },
+    "INVALIDATED": {
+      "ever_depth:BEYOND_ZONE": 2893,
+      "ever_depth:DEEP_30_50": 247,
+      "ever_depth:DEEP_50_100": 566,
+      "ever_depth:EDGE_0_30": 143,
+      "ever_depth:NO_TOUCH": 451,
+      "ever_shape_plus_depth:BEYOND_ZONE": 113,
+      "ever_shape_plus_depth:DEEP_30_50": 89,
+      "ever_shape_plus_depth:DEEP_50_100": 145,
+      "ever_shape_plus_depth:NO_TOUCH": 189,
+      "setups": 2893
+    },
+    "SUPERSEDED": {
+      "ever_depth:BEYOND_ZONE": 357,
+      "ever_depth:DEEP_30_50": 54,
+      "ever_depth:DEEP_50_100": 200,
+      "ever_depth:EDGE_0_30": 26,
+      "ever_depth:NO_TOUCH": 122,
+      "ever_shape_plus_depth:BEYOND_ZONE": 26,
+      "ever_shape_plus_depth:DEEP_30_50": 22,
+      "ever_shape_plus_depth:DEEP_50_100": 51,
+      "ever_shape_plus_depth:NO_TOUCH": 77,
+      "setups": 634
+    },
+    "UNKNOWN": {
+      "ever_depth:BEYOND_ZONE": 11,
+      "ever_depth:DEEP_30_50": 3,
+      "ever_depth:DEEP_50_100": 9,
+      "ever_depth:EDGE_0_30": 5,
+      "ever_depth:NO_TOUCH": 16,
+      "ever_shape_plus_depth:BEYOND_ZONE": 3,
+      "ever_shape_plus_depth:DEEP_30_50": 1,
+      "ever_shape_plus_depth:DEEP_50_100": 3,
+      "ever_shape_plus_depth:NO_TOUCH": 7,
+      "setups": 55
+    }
+  },
+  "yearly": {
+    "2023": {
+      "gate:PASS": 15,
+      "gate:TREND_OR_RESET": 64
+    },
+    "2024": {
+      "gate:PASS": 36,
+      "gate:PATTERN_OR_CANDLE_REJECTED": 5,
+      "gate:TREND_OR_RESET": 168
+    },
+    "2025": {
+      "gate:PASS": 28,
+      "gate:PATTERN_OR_CANDLE_REJECTED": 5,
+      "gate:TREND_OR_RESET": 153
+    },
+    "2026": {
+      "gate:PASS": 37,
+      "gate:PATTERN_OR_CANDLE_REJECTED": 2,
+      "gate:TREND_OR_RESET": 142
+    }
+  }
+}

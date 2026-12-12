@@ -1,0 +1,1592 @@
+{
+  "active_at_end": 0,
+  "archive_sha256": "d3221893b2fb6ab4bfc64cabd1dbcfb93d1aa968bdba0cc564322bcb368852a0",
+  "baseline_commit": "bd05344db1436098b5ef09652d26468d2e82e71e",
+  "candidate_news_mask_count": 0,
+  "candidate_terminal": {
+    "LOSS_STREAK_LIMIT": 5,
+    "NO_ENTRY_STALE_QUOTE": 1,
+    "QUOTE_INVALID_SPREAD": 5,
+    "RESOLVED_MODELED": 5,
+    "SESSION_BLOCK": 6
+  },
+  "candidate_timeline": [
+    {
+      "classification": "CHoCH",
+      "direction": "SHORT",
+      "month": "2023-09",
+      "news_mask": false,
+      "score": "83930222379644529271/1357500000000000000",
+      "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+      "terminal": "RESOLVED_MODELED",
+      "timeline": [
+        {
+          "status": "RESERVED_MODELED",
+          "time": "2023-09-27T09:45:00+00:00"
+        },
+        {
+          "status": "ENTRY_MODELED",
+          "time": "2023-09-27T09:45:06.317000+00:00"
+        },
+        {
+          "status": "RESOLVED_MODELED",
+          "time": "2023-09-27T09:54:59.541000+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "CHoCH",
+      "direction": "LONG",
+      "month": "2023-11",
+      "news_mask": false,
+      "score": "187143121826528148499/2883000000000000000",
+      "setup_id": "algin-setup-612ca811ac904e6168d10e54171473b8d69df9b4",
+      "terminal": "SESSION_BLOCK",
+      "timeline": [
+        {
+          "status": "SESSION_BLOCK",
+          "time": "2023-11-20T23:30:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "BREAK_UNCLASSIFIED",
+      "direction": "LONG",
+      "month": "2023-12",
+      "news_mask": false,
+      "score": "139256126831163928699/1878000000000000000",
+      "setup_id": "algin-setup-700342584950aeb34e8d0f1f41e0d1f1db16e896",
+      "terminal": "SESSION_BLOCK",
+      "timeline": [
+        {
+          "status": "SESSION_BLOCK",
+          "time": "2023-12-27T23:30:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "CHoCH",
+      "direction": "SHORT",
+      "month": "2023-12",
+      "news_mask": false,
+      "score": "24671151019412651311/390000000000000000",
+      "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+      "terminal": "RESOLVED_MODELED",
+      "timeline": [
+        {
+          "status": "RESERVED_MODELED",
+          "time": "2023-12-29T20:45:00+00:00"
+        },
+        {
+          "status": "ENTRY_MODELED",
+          "time": "2023-12-29T20:45:01.714000+00:00"
+        },
+        {
+          "status": "RESOLVED_MODELED",
+          "time": "2024-01-02T10:12:56.650000+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "BREAK_UNCLASSIFIED",
+      "direction": "SHORT",
+      "month": "2024-01",
+      "news_mask": false,
+      "score": "3302556835295341579/45550000000000000",
+      "setup_id": "algin-setup-a8a61ad8d01703f930df5e8e62e62db62ba6f97a",
+      "terminal": "NO_ENTRY_STALE_QUOTE",
+      "timeline": [
+        {
+          "status": "RESERVED_MODELED",
+          "time": "2024-01-26T00:30:00+00:00"
+        },
+        {
+          "status": "NO_ENTRY_STALE_QUOTE",
+          "time": "2024-01-26T00:30:21.001000+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "CHoCH",
+      "direction": "SHORT",
+      "month": "2024-02",
+      "news_mask": false,
+      "score": "428512606781179649137/6792000000000000000",
+      "setup_id": "algin-setup-86a00a7489baaebba2ede93173f377acb71be1c7",
+      "terminal": "QUOTE_INVALID_SPREAD",
+      "timeline": [
+        {
+          "status": "QUOTE_INVALID_SPREAD",
+          "time": "2024-02-09T10:15:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "CHoCH",
+      "direction": "LONG",
+      "month": "2024-03",
+      "news_mask": false,
+      "score": "49869782645476134527/822000000000000000",
+      "setup_id": "algin-setup-b40dc092f7ad8a02be8dcec73cb3e7bdbc857ffb",
+      "terminal": "SESSION_BLOCK",
+      "timeline": [
+        {
+          "status": "SESSION_BLOCK",
+          "time": "2024-03-13T23:45:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "BREAK_UNCLASSIFIED",
+      "direction": "LONG",
+      "month": "2024-06",
+      "news_mask": false,
+      "score": "56684124968462114447/935250000000000000",
+      "setup_id": "algin-setup-3acd6f442cb8d69b40c2ac82e7998fb118b36fee",
+      "terminal": "QUOTE_INVALID_SPREAD",
+      "timeline": [
+        {
+          "status": "QUOTE_INVALID_SPREAD",
+          "time": "2024-06-12T10:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "CHoCH",
+      "direction": "SHORT",
+      "month": "2024-06",
+      "news_mask": false,
+      "score": "649964964053326658231/10278000000000000000",
+      "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+      "terminal": "RESOLVED_MODELED",
+      "timeline": [
+        {
+          "status": "RESERVED_MODELED",
+          "time": "2024-06-26T19:15:00+00:00"
+        },
+        {
+          "status": "ENTRY_MODELED",
+          "time": "2024-06-26T19:15:01.022000+00:00"
+        },
+        {
+          "status": "RESOLVED_MODELED",
+          "time": "2024-06-26T21:01:27.354000+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "CHoCH",
+      "direction": "LONG",
+      "month": "2024-09",
+      "news_mask": false,
+      "score": "995871777134283647689/16020000000000000000",
+      "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+      "terminal": "RESOLVED_MODELED",
+      "timeline": [
+        {
+          "status": "RESERVED_MODELED",
+          "time": "2024-09-02T18:30:00+00:00"
+        },
+        {
+          "status": "ENTRY_MODELED",
+          "time": "2024-09-02T18:30:05.964000+00:00"
+        },
+        {
+          "status": "RESOLVED_MODELED",
+          "time": "2024-09-02T21:00:00.465000+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "BREAK_UNCLASSIFIED",
+      "direction": "SHORT",
+      "month": "2024-10",
+      "news_mask": false,
+      "score": "195124428900481611553/2883000000000000000",
+      "setup_id": "algin-setup-7f843ebcf402f1d4adda4214ee5ef82120e142a6",
+      "terminal": "SESSION_BLOCK",
+      "timeline": [
+        {
+          "status": "SESSION_BLOCK",
+          "time": "2024-10-01T23:15:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "BOS",
+      "direction": "LONG",
+      "month": "2024-11",
+      "news_mask": false,
+      "score": "69548940334719993497/1146000000000000000",
+      "setup_id": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+      "terminal": "RESOLVED_MODELED",
+      "timeline": [
+        {
+          "status": "RESERVED_MODELED",
+          "time": "2024-11-04T12:30:00+00:00"
+        },
+        {
+          "status": "ENTRY_MODELED",
+          "time": "2024-11-04T12:30:01.671000+00:00"
+        },
+        {
+          "status": "RESOLVED_MODELED",
+          "time": "2024-11-04T13:23:56.761000+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "BREAK_UNCLASSIFIED",
+      "direction": "SHORT",
+      "month": "2025-02",
+      "news_mask": false,
+      "score": "589685339600092967/9234375000000000",
+      "setup_id": "algin-setup-c4362880708c07b183852e668256654ff95ec9a7",
+      "terminal": "LOSS_STREAK_LIMIT",
+      "timeline": [
+        {
+          "status": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "BREAK_UNCLASSIFIED",
+      "direction": "LONG",
+      "month": "2025-04",
+      "news_mask": false,
+      "score": "425239719939709141621/5898000000000000000",
+      "setup_id": "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a",
+      "terminal": "SESSION_BLOCK",
+      "timeline": [
+        {
+          "status": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "BREAK_UNCLASSIFIED",
+      "direction": "LONG",
+      "month": "2025-06",
+      "news_mask": false,
+      "score": "270500176804521560443/3892500000000000000",
+      "setup_id": "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68",
+      "terminal": "SESSION_BLOCK",
+      "timeline": [
+        {
+          "status": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "BREAK_UNCLASSIFIED",
+      "direction": "SHORT",
+      "month": "2025-11",
+      "news_mask": false,
+      "score": "102328165067366590079/1702500000000000000",
+      "setup_id": "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1",
+      "terminal": "LOSS_STREAK_LIMIT",
+      "timeline": [
+        {
+          "status": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "BREAK_UNCLASSIFIED",
+      "direction": "SHORT",
+      "month": "2026-01",
+      "news_mask": false,
+      "score": "974147595335539165843/15930000000000000000",
+      "setup_id": "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9",
+      "terminal": "LOSS_STREAK_LIMIT",
+      "timeline": [
+        {
+          "status": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "CHoCH",
+      "direction": "LONG",
+      "month": "2026-01",
+      "news_mask": false,
+      "score": "43761145655391771517/611250000000000000",
+      "setup_id": "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43",
+      "terminal": "LOSS_STREAK_LIMIT",
+      "timeline": [
+        {
+          "status": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "CHoCH",
+      "direction": "LONG",
+      "month": "2026-02",
+      "news_mask": false,
+      "score": "285534419688023578097/4311000000000000000",
+      "setup_id": "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444",
+      "terminal": "LOSS_STREAK_LIMIT",
+      "timeline": [
+        {
+          "status": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "CHoCH",
+      "direction": "SHORT",
+      "month": "2026-03",
+      "news_mask": false,
+      "score": "1283762029374076309793/21246000000000000000",
+      "setup_id": "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72",
+      "terminal": "QUOTE_INVALID_SPREAD",
+      "timeline": [
+        {
+          "status": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "BREAK_UNCLASSIFIED",
+      "direction": "SHORT",
+      "month": "2026-07",
+      "news_mask": false,
+      "score": "23463544806360891709/369375000000000000",
+      "setup_id": "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199",
+      "terminal": "QUOTE_INVALID_SPREAD",
+      "timeline": [
+        {
+          "status": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "classification": "BREAK_UNCLASSIFIED",
+      "direction": "LONG",
+      "month": "2026-08",
+      "news_mask": false,
+      "score": "13730738363716673283/218000000000000000",
+      "setup_id": "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11",
+      "terminal": "QUOTE_INVALID_SPREAD",
+      "timeline": [
+        {
+          "status": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        }
+      ]
+    }
+  ],
+  "checkpoint_sha256": "a3b84adda8aaee0db31bd6d47b9c861ccfd0865b461abb06eaef49d9162f60c4",
+  "classifications": {
+    "BREAKOUT": {
+      "BOS": 2134,
+      "BREAK_UNCLASSIFIED": 2706,
+      "CHoCH": 1920
+    },
+    "CONSUMED": {
+      "BOS": 198,
+      "BREAK_UNCLASSIFIED": 267,
+      "CHoCH": 190
+    },
+    "EXPIRED": {
+      "BOS": 773,
+      "BREAK_UNCLASSIFIED": 1026,
+      "CHoCH": 724
+    },
+    "INVALIDATED": {
+      "BOS": 928,
+      "BREAK_UNCLASSIFIED": 1135,
+      "CHoCH": 830
+    },
+    "QUALIFIED": {
+      "BOS": 1,
+      "BREAK_UNCLASSIFIED": 11,
+      "CHoCH": 10
+    },
+    "SUPERSEDED": {
+      "BOS": 216,
+      "BREAK_UNCLASSIFIED": 255,
+      "CHoCH": 163
+    },
+    "UNKNOWN": {
+      "BOS": 19,
+      "BREAK_UNCLASSIFIED": 23,
+      "CHoCH": 13
+    }
+  },
+  "consumed_and_unknown": {
+    "ACCEPT": 22,
+    "GRADE_C": 80,
+    "GRADE_D": 14,
+    "PATTERN_OR_CANDLE_REJECTED": 12,
+    "TREND_OR_RESET": 527,
+    "UNKNOWN:M15_DISCONTINUITY": 43,
+    "UNKNOWN:UNUSABLE_M15": 12
+  },
+  "expiry_final_depth": {
+    "BEYOND_ZONE": 307,
+    "DEEP_30_50": 96,
+    "DEEP_50_100": 228,
+    "NO_TOUCH": 1809
+  },
+  "expiry_final_reason": {
+    "DIRECTION_OR_CLOSE": 68,
+    "DOJI": 14,
+    "NO_TOUCH_OR_DEPTH": 2440,
+    "WICK": 1
+  },
+  "invalidation": {
+    "STRUCTURE_CROSS": 2893
+  },
+  "limits": [
+    "terminal bars only, not all retest attempts",
+    "first reasons are not independent causal effects",
+    "arithmetic score diagnostic is not a counterfactual fill",
+    "no unseen holdout or broker certification"
+  ],
+  "monthly": {
+    "2023-01": {
+      "BREAKOUT": 57,
+      "CONSUMED": 9,
+      "EXPIRED": 15,
+      "INVALIDATED": 24,
+      "SUPERSEDED": 7,
+      "UNKNOWN": 2,
+      "WARMUP": 1328,
+      "bars": 2084,
+      "ticks": 2319302,
+      "zero_ticks": 1757985
+    },
+    "2023-02": {
+      "BREAKOUT": 2,
+      "INVALIDATED": 1,
+      "UNKNOWN": 1,
+      "WARMUP": 1104,
+      "bars": 1920,
+      "ticks": 1924722,
+      "zero_ticks": 1569857
+    },
+    "2023-03": {
+      "BREAKOUT": 6,
+      "CONSUMED": 2,
+      "EXPIRED": 2,
+      "INVALIDATED": 2,
+      "WARMUP": 1514,
+      "bars": 2200,
+      "ticks": 2344858,
+      "zero_ticks": 1840896
+    },
+    "2023-04": {
+      "BREAKOUT": 2,
+      "UNKNOWN": 2,
+      "WARMUP": 1179,
+      "bars": 1920,
+      "ticks": 1243397,
+      "zero_ticks": 1006017
+    },
+    "2023-05": {
+      "WARMUP": 1054,
+      "bars": 2208,
+      "ticks": 1482119,
+      "zero_ticks": 1245197
+    },
+    "2023-06": {
+      "BREAKOUT": 1,
+      "UNKNOWN": 1,
+      "WARMUP": 1607,
+      "bars": 2112,
+      "ticks": 1396008,
+      "zero_ticks": 1111422
+    },
+    "2023-07": {
+      "BREAKOUT": 2,
+      "CONSUMED": 1,
+      "INVALIDATED": 1,
+      "WARMUP": 1723,
+      "bars": 2010,
+      "ticks": 1447607,
+      "zero_ticks": 1000045
+    },
+    "2023-08": {
+      "BREAKOUT": 17,
+      "CONSUMED": 3,
+      "EXPIRED": 2,
+      "INVALIDATED": 9,
+      "SUPERSEDED": 1,
+      "UNKNOWN": 2,
+      "WARMUP": 1819,
+      "bars": 2207,
+      "ticks": 1754322,
+      "zero_ticks": 1293629
+    },
+    "2023-09": {
+      "BREAKOUT": 52,
+      "CANDIDATE": 1,
+      "CONSUMED": 6,
+      "EXPIRED": 17,
+      "INVALIDATED": 23,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 4,
+      "UNKNOWN": 2,
+      "WARMUP": 1352,
+      "bars": 2016,
+      "ticks": 1466652,
+      "zero_ticks": 1066451
+    },
+    "2023-10": {
+      "BREAKOUT": 115,
+      "CONSUMED": 9,
+      "EXPIRED": 37,
+      "INVALIDATED": 55,
+      "SUPERSEDED": 13,
+      "UNKNOWN": 1,
+      "WARMUP": 973,
+      "bars": 2112,
+      "ticks": 1806035,
+      "zero_ticks": 610456
+    },
+    "2023-11": {
+      "BREAKOUT": 191,
+      "CANDIDATE": 1,
+      "CONSUMED": 25,
+      "EXPIRED": 68,
+      "INVALIDATED": 83,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 14,
+      "UNKNOWN": 1,
+      "WARMUP": 196,
+      "bars": 2108,
+      "ticks": 1304933,
+      "zero_ticks": 12444
+    },
+    "2023-12": {
+      "BREAKOUT": 164,
+      "CANDIDATE": 2,
+      "CONSUMED": 24,
+      "EXPIRED": 50,
+      "INVALIDATED": 68,
+      "QUALIFIED": 2,
+      "SUPERSEDED": 21,
+      "WARMUP": 204,
+      "bars": 1928,
+      "ticks": 2807176,
+      "zero_ticks": 1202373
+    },
+    "2024-01": {
+      "BREAKOUT": 171,
+      "CANDIDATE": 1,
+      "CONSUMED": 24,
+      "EXPIRED": 67,
+      "INVALIDATED": 64,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 15,
+      "UNKNOWN": 2,
+      "WARMUP": 245,
+      "bars": 2112,
+      "ticks": 5704161,
+      "zero_ticks": 1944282
+    },
+    "2024-02": {
+      "BREAKOUT": 168,
+      "CANDIDATE": 1,
+      "CONSUMED": 20,
+      "EXPIRED": 56,
+      "INVALIDATED": 82,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 10,
+      "WARMUP": 196,
+      "bars": 2016,
+      "ticks": 3389038,
+      "zero_ticks": 737097
+    },
+    "2024-03": {
+      "BREAKOUT": 174,
+      "CANDIDATE": 1,
+      "CONSUMED": 14,
+      "EXPIRED": 68,
+      "INVALIDATED": 66,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 24,
+      "UNKNOWN": 2,
+      "WARMUP": 245,
+      "bars": 2003,
+      "ticks": 1761989,
+      "zero_ticks": 198682
+    },
+    "2024-04": {
+      "BREAKOUT": 171,
+      "CONSUMED": 24,
+      "EXPIRED": 69,
+      "INVALIDATED": 63,
+      "SUPERSEDED": 15,
+      "WARMUP": 245,
+      "bars": 2112,
+      "ticks": 1268347,
+      "zero_ticks": 58800
+    },
+    "2024-05": {
+      "BREAKOUT": 197,
+      "CONSUMED": 15,
+      "EXPIRED": 86,
+      "INVALIDATED": 75,
+      "SUPERSEDED": 19,
+      "UNKNOWN": 2,
+      "WARMUP": 196,
+      "bars": 2208,
+      "ticks": 871325,
+      "zero_ticks": 315091
+    },
+    "2024-06": {
+      "BREAKOUT": 171,
+      "CANDIDATE": 2,
+      "CONSUMED": 15,
+      "EXPIRED": 71,
+      "INVALIDATED": 63,
+      "QUALIFIED": 2,
+      "SUPERSEDED": 21,
+      "WARMUP": 196,
+      "bars": 1920,
+      "ticks": 812930,
+      "zero_ticks": 427165
+    },
+    "2024-07": {
+      "BREAKOUT": 199,
+      "CONSUMED": 15,
+      "EXPIRED": 67,
+      "INVALIDATED": 95,
+      "SUPERSEDED": 22,
+      "UNKNOWN": 1,
+      "WARMUP": 245,
+      "bars": 2208,
+      "ticks": 1055075,
+      "zero_ticks": 764
+    },
+    "2024-08": {
+      "BREAKOUT": 198,
+      "CONSUMED": 8,
+      "EXPIRED": 67,
+      "INVALIDATED": 107,
+      "SUPERSEDED": 13,
+      "UNKNOWN": 2,
+      "WARMUP": 196,
+      "bars": 2112,
+      "ticks": 1096042,
+      "zero_ticks": 578
+    },
+    "2024-09": {
+      "BREAKOUT": 194,
+      "CANDIDATE": 1,
+      "CONSUMED": 19,
+      "EXPIRED": 69,
+      "INVALIDATED": 78,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 28,
+      "UNKNOWN": 1,
+      "WARMUP": 245,
+      "bars": 2016,
+      "ticks": 1067725,
+      "zero_ticks": 16
+    },
+    "2024-10": {
+      "BREAKOUT": 206,
+      "CANDIDATE": 1,
+      "CONSUMED": 22,
+      "EXPIRED": 76,
+      "INVALIDATED": 93,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 15,
+      "WARMUP": 196,
+      "bars": 2208,
+      "ticks": 1073478,
+      "zero_ticks": 174
+    },
+    "2024-11": {
+      "BREAKOUT": 195,
+      "CANDIDATE": 1,
+      "CONSUMED": 21,
+      "EXPIRED": 64,
+      "INVALIDATED": 82,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 25,
+      "UNKNOWN": 3,
+      "WARMUP": 196,
+      "bars": 2012,
+      "ticks": 1214783,
+      "zero_ticks": 44
+    },
+    "2024-12": {
+      "BREAKOUT": 172,
+      "CONSUMED": 12,
+      "EXPIRED": 66,
+      "INVALIDATED": 82,
+      "SUPERSEDED": 10,
+      "UNKNOWN": 1,
+      "WARMUP": 294,
+      "bars": 2017,
+      "ticks": 1095535,
+      "zero_ticks": 89
+    },
+    "2025-01": {
+      "BREAKOUT": 204,
+      "CONSUMED": 20,
+      "EXPIRED": 70,
+      "INVALIDATED": 88,
+      "SUPERSEDED": 24,
+      "UNKNOWN": 3,
+      "WARMUP": 310,
+      "bars": 2105,
+      "ticks": 1191724,
+      "zero_ticks": 117
+    },
+    "2025-02": {
+      "BREAKOUT": 172,
+      "CANDIDATE": 1,
+      "CONSUMED": 12,
+      "EXPIRED": 67,
+      "INVALIDATED": 76,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 17,
+      "WARMUP": 196,
+      "bars": 1920,
+      "ticks": 1134021,
+      "zero_ticks": 19709
+    },
+    "2025-03": {
+      "BREAKOUT": 168,
+      "CONSUMED": 13,
+      "EXPIRED": 64,
+      "INVALIDATED": 69,
+      "SUPERSEDED": 21,
+      "UNKNOWN": 1,
+      "WARMUP": 245,
+      "bars": 2004,
+      "ticks": 1610630,
+      "zero_ticks": 62485
+    },
+    "2025-04": {
+      "BREAKOUT": 180,
+      "CANDIDATE": 1,
+      "CONSUMED": 14,
+      "EXPIRED": 81,
+      "INVALIDATED": 72,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 13,
+      "WARMUP": 196,
+      "bars": 2112,
+      "ticks": 3184492,
+      "zero_ticks": 363
+    },
+    "2025-05": {
+      "BREAKOUT": 189,
+      "CONSUMED": 13,
+      "EXPIRED": 71,
+      "INVALIDATED": 90,
+      "SUPERSEDED": 13,
+      "UNKNOWN": 1,
+      "WARMUP": 294,
+      "bars": 2072,
+      "ticks": 2291339,
+      "zero_ticks": 122
+    },
+    "2025-06": {
+      "BREAKOUT": 172,
+      "CANDIDATE": 1,
+      "CONSUMED": 16,
+      "EXPIRED": 67,
+      "INVALIDATED": 77,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 10,
+      "UNKNOWN": 2,
+      "WARMUP": 245,
+      "bars": 2016,
+      "ticks": 2141449,
+      "zero_ticks": 43
+    },
+    "2025-07": {
+      "BREAKOUT": 182,
+      "CONSUMED": 20,
+      "EXPIRED": 74,
+      "INVALIDATED": 75,
+      "SUPERSEDED": 14,
+      "WARMUP": 299,
+      "bars": 2155,
+      "ticks": 1861980,
+      "zero_ticks": 69
+    },
+    "2025-08": {
+      "BREAKOUT": 188,
+      "CONSUMED": 19,
+      "EXPIRED": 73,
+      "INVALIDATED": 76,
+      "SUPERSEDED": 18,
+      "UNKNOWN": 1,
+      "WARMUP": 196,
+      "bars": 2016,
+      "ticks": 1546576,
+      "zero_ticks": 21297
+    },
+    "2025-09": {
+      "BREAKOUT": 166,
+      "CONSUMED": 13,
+      "EXPIRED": 58,
+      "INVALIDATED": 76,
+      "SUPERSEDED": 18,
+      "UNKNOWN": 1,
+      "WARMUP": 294,
+      "bars": 2111,
+      "ticks": 1279764,
+      "zero_ticks": 159739
+    },
+    "2025-10": {
+      "BREAKOUT": 190,
+      "CONSUMED": 14,
+      "EXPIRED": 80,
+      "INVALIDATED": 82,
+      "SUPERSEDED": 12,
+      "UNKNOWN": 2,
+      "WARMUP": 196,
+      "bars": 2204,
+      "ticks": 1277598,
+      "zero_ticks": 170794
+    },
+    "2025-11": {
+      "BREAKOUT": 170,
+      "CANDIDATE": 1,
+      "CONSUMED": 15,
+      "EXPIRED": 63,
+      "INVALIDATED": 71,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 20,
+      "UNKNOWN": 1,
+      "WARMUP": 196,
+      "bars": 1920,
+      "ticks": 1121792,
+      "zero_ticks": 100869
+    },
+    "2025-12": {
+      "BREAKOUT": 163,
+      "CONSUMED": 17,
+      "EXPIRED": 64,
+      "INVALIDATED": 67,
+      "SUPERSEDED": 14,
+      "UNKNOWN": 2,
+      "WARMUP": 451,
+      "bars": 2110,
+      "ticks": 1544246,
+      "zero_ticks": 73375
+    },
+    "2026-01": {
+      "BREAKOUT": 183,
+      "CANDIDATE": 2,
+      "CONSUMED": 18,
+      "EXPIRED": 56,
+      "INVALIDATED": 90,
+      "QUALIFIED": 2,
+      "SUPERSEDED": 17,
+      "UNKNOWN": 1,
+      "WARMUP": 294,
+      "bars": 2016,
+      "ticks": 2729174,
+      "zero_ticks": 85910
+    },
+    "2026-02": {
+      "BREAKOUT": 162,
+      "CANDIDATE": 1,
+      "CONSUMED": 19,
+      "EXPIRED": 66,
+      "INVALIDATED": 66,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 10,
+      "UNKNOWN": 2,
+      "WARMUP": 245,
+      "bars": 1919,
+      "ticks": 2578784,
+      "zero_ticks": 64726
+    },
+    "2026-03": {
+      "BREAKOUT": 176,
+      "CANDIDATE": 1,
+      "CONSUMED": 18,
+      "EXPIRED": 71,
+      "INVALIDATED": 73,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 13,
+      "UNKNOWN": 1,
+      "WARMUP": 245,
+      "bars": 2101,
+      "ticks": 4136098,
+      "zero_ticks": 527915
+    },
+    "2026-04": {
+      "BREAKOUT": 178,
+      "CONSUMED": 17,
+      "EXPIRED": 65,
+      "INVALIDATED": 82,
+      "SUPERSEDED": 11,
+      "UNKNOWN": 2,
+      "WARMUP": 196,
+      "bars": 2112,
+      "ticks": 2408124,
+      "zero_ticks": 6426
+    },
+    "2026-05": {
+      "BREAKOUT": 178,
+      "CONSUMED": 19,
+      "EXPIRED": 66,
+      "INVALIDATED": 74,
+      "SUPERSEDED": 17,
+      "UNKNOWN": 3,
+      "WARMUP": 196,
+      "bars": 2016,
+      "ticks": 1951949,
+      "zero_ticks": 3768
+    },
+    "2026-06": {
+      "BREAKOUT": 168,
+      "CONSUMED": 16,
+      "EXPIRED": 69,
+      "INVALIDATED": 71,
+      "SUPERSEDED": 11,
+      "UNKNOWN": 1,
+      "WARMUP": 294,
+      "bars": 2112,
+      "ticks": 5099372,
+      "zero_ticks": 2774672
+    },
+    "2026-07": {
+      "BREAKOUT": 205,
+      "CANDIDATE": 1,
+      "CONSUMED": 16,
+      "EXPIRED": 79,
+      "INVALIDATED": 83,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 27,
+      "WARMUP": 196,
+      "bars": 2208,
+      "ticks": 7312709,
+      "zero_ticks": 5011163
+    },
+    "2026-08": {
+      "BREAKOUT": 169,
+      "CANDIDATE": 1,
+      "CONSUMED": 18,
+      "EXPIRED": 51,
+      "INVALIDATED": 78,
+      "QUALIFIED": 1,
+      "SUPERSEDED": 20,
+      "UNKNOWN": 2,
+      "WARMUP": 245,
+      "bars": 2016,
+      "ticks": 4997717,
+      "zero_ticks": 3101649
+    },
+    "2026-09": {
+      "BREAKOUT": 193,
+      "CONSUMED": 17,
+      "EXPIRED": 72,
+      "INVALIDATED": 84,
+      "SUPERSEDED": 19,
+      "UNKNOWN": 1,
+      "WARMUP": 196,
+      "bars": 2112,
+      "ticks": 5443254,
+      "zero_ticks": 2958677
+    },
+    "2026-10": {
+      "BREAKOUT": 179,
+      "CONSUMED": 23,
+      "EXPIRED": 79,
+      "INVALIDATED": 57,
+      "SUPERSEDED": 18,
+      "UNKNOWN": 2,
+      "WARMUP": 245,
+      "bars": 2109,
+      "ticks": 6485085,
+      "zero_ticks": 3481944
+    }
+  },
+  "months": [
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "penalty_grade_counts": {
+    "B:1": 22,
+    "C:1": 51,
+    "C:17/20": 27,
+    "C:7224999999999999/10000000000000000": 2,
+    "D:1": 1,
+    "D:17/20": 8,
+    "D:6141249999999999/10000000000000000": 1,
+    "D:7224999999999999/10000000000000000": 4
+  },
+  "profile": "RESEARCH_OFF",
+  "quote_quality": {
+    "RAW_GAP_ENDED": 376,
+    "RAW_GAP_OVER_20S": 376,
+    "ZERO_SL_TOUCH": 0,
+    "ZERO_SPREAD_OBSERVED": 26447,
+    "ZERO_TP_TOUCH": 79
+  },
+  "run_id": 48918343745,
+  "scanner_manifest": [
+    {
+      "month": "2023-01",
+      "scanner_events": 114,
+      "scanner_sha256": "d16fedff2c078f0296d10524f15764825097c519119d23c5bbb243a7dc67a7ad"
+    },
+    {
+      "month": "2023-02",
+      "scanner_events": 4,
+      "scanner_sha256": "26155de52cd513db1d169b99084ae15804194ec0f6d476b14c5b6dc2df905e7a"
+    },
+    {
+      "month": "2023-03",
+      "scanner_events": 12,
+      "scanner_sha256": "a015addcc2ecf9357fc4ce48e88862d76bcb61c46d05751d743b0919be1f60c0"
+    },
+    {
+      "month": "2023-04",
+      "scanner_events": 4,
+      "scanner_sha256": "342ecca4a6fc371928f129471947ebf7e1b385616069416c184637995f1d6474"
+    },
+    {
+      "month": "2023-05",
+      "scanner_events": 0,
+      "scanner_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "month": "2023-06",
+      "scanner_events": 2,
+      "scanner_sha256": "3e3b8d3d21ec44f821a81510eb48d5eb8072d56c13794e2dac2174189f62631c"
+    },
+    {
+      "month": "2023-07",
+      "scanner_events": 4,
+      "scanner_sha256": "37364daaf43cb640c170a9f0906a66c912437568b138eca2c230271bdd7d14b4"
+    },
+    {
+      "month": "2023-08",
+      "scanner_events": 34,
+      "scanner_sha256": "fba3b1d112d31dc727530fc9374239ff545dfba54599c5a75b969cb15701a38a"
+    },
+    {
+      "month": "2023-09",
+      "scanner_events": 105,
+      "scanner_sha256": "43fb89b03589e5615c0473414a3cf1fcde644c08d3ab28171205685b49dcd7f7"
+    },
+    {
+      "month": "2023-10",
+      "scanner_events": 230,
+      "scanner_sha256": "3b5551db29496a09c9127f3f6f69b54890a8920aa7f1dda34111c7cca8442d47"
+    },
+    {
+      "month": "2023-11",
+      "scanner_events": 383,
+      "scanner_sha256": "b19fb4fae09579f147ce5e19e709d9f796eec732d6226249c0ee4f9590c33467"
+    },
+    {
+      "month": "2023-12",
+      "scanner_events": 329,
+      "scanner_sha256": "93d7a10b5c9ed6b5b94565cd3e17a64286f9f99c7513709fb259c2d6bfd6e527"
+    },
+    {
+      "month": "2024-01",
+      "scanner_events": 344,
+      "scanner_sha256": "9194ab9061bcf50e4057598a137b2bbce9637e132acfd7f3988fc7e0bbe04941"
+    },
+    {
+      "month": "2024-02",
+      "scanner_events": 337,
+      "scanner_sha256": "e607be434cd69919438b7482019ce5667fe2d94c3f9a1c27ce8f618c40a32db4"
+    },
+    {
+      "month": "2024-03",
+      "scanner_events": 349,
+      "scanner_sha256": "55a619d1091debbb5a11c58dca0482adfbd35dfd6d8449fc70bfc4e7c43ce329"
+    },
+    {
+      "month": "2024-04",
+      "scanner_events": 342,
+      "scanner_sha256": "86d91d8d456cde7467de7960ac3b32c3b346cb1756326e6aafd9f8b98f957654"
+    },
+    {
+      "month": "2024-05",
+      "scanner_events": 394,
+      "scanner_sha256": "3c8db0350dd78b1dd855d304a9cd33d210c7c1e517b7935190f9a74cd29bf93c"
+    },
+    {
+      "month": "2024-06",
+      "scanner_events": 343,
+      "scanner_sha256": "783ccbbd0635bcfad684d51b8eea7a9df18924ae4b9b43e6d8bb5d97d6cb1177"
+    },
+    {
+      "month": "2024-07",
+      "scanner_events": 399,
+      "scanner_sha256": "1a90eba9a543059956a440d9372404655bc1a6948c795fddb81c9cc4a583bca0"
+    },
+    {
+      "month": "2024-08",
+      "scanner_events": 395,
+      "scanner_sha256": "332d833029bffb9088a0958539ae328d6f3aea54b68ad685f8b0191aa2061091"
+    },
+    {
+      "month": "2024-09",
+      "scanner_events": 390,
+      "scanner_sha256": "2f0d68e0bba7c4b4003cff67f4f05ae1adaae98af92ad502b65ffa2c14d46fb8"
+    },
+    {
+      "month": "2024-10",
+      "scanner_events": 413,
+      "scanner_sha256": "53b3a65c4d17d0502e092846b061941b3d2ca00c5f54a06a23b344ea5618c4c3"
+    },
+    {
+      "month": "2024-11",
+      "scanner_events": 391,
+      "scanner_sha256": "794961241867545344e4002d486c8566245d3113a55376445a9bf20925f794d6"
+    },
+    {
+      "month": "2024-12",
+      "scanner_events": 343,
+      "scanner_sha256": "50f4a0e40983988954f67ba865b5a63a0efcfd7f09aac1c3899add217843bdf8"
+    },
+    {
+      "month": "2025-01",
+      "scanner_events": 409,
+      "scanner_sha256": "88e9787b4116ffce8ca95ddbd330db4ec02f1a71c193b189e8ff68425ffcd146"
+    },
+    {
+      "month": "2025-02",
+      "scanner_events": 345,
+      "scanner_sha256": "353e68a84eafd9dd0659cf9686f9f1510c0e81e6faa730fc07bd8f797bb927c9"
+    },
+    {
+      "month": "2025-03",
+      "scanner_events": 336,
+      "scanner_sha256": "3af2f14b68ab837a4a08a28f723199466c08f78c08b79681243c4d397321e817"
+    },
+    {
+      "month": "2025-04",
+      "scanner_events": 361,
+      "scanner_sha256": "954965a52184573040ff890aadb4231aa99b7597cbf25a6672a2bcbc24684f57"
+    },
+    {
+      "month": "2025-05",
+      "scanner_events": 377,
+      "scanner_sha256": "272b5407933689c269a26f77e21ac641b17a19456f645e3c9c9db5f3c1430b3b"
+    },
+    {
+      "month": "2025-06",
+      "scanner_events": 345,
+      "scanner_sha256": "7ef3e18e4a6390380a5a4ba3f3f3482d75b23e0ee9eedea2a4a00bcc7adac30e"
+    },
+    {
+      "month": "2025-07",
+      "scanner_events": 365,
+      "scanner_sha256": "266bae7ecdfeea4f4281a585c9a3f2f75f7ff95a0a2e8845ba709c757674ba78"
+    },
+    {
+      "month": "2025-08",
+      "scanner_events": 375,
+      "scanner_sha256": "e23a8ed517ee9ad28d74bef9a094cc40c81ba5d85ff81901e2904e66de3cbadd"
+    },
+    {
+      "month": "2025-09",
+      "scanner_events": 332,
+      "scanner_sha256": "18a505d92d92766227c61283faa8e04da5591fb522cf49446ce0987943b66775"
+    },
+    {
+      "month": "2025-10",
+      "scanner_events": 380,
+      "scanner_sha256": "d4db67c2218913d688466ef3684ad0b2da6caaed7daee1ebe33de9f51fd40b30"
+    },
+    {
+      "month": "2025-11",
+      "scanner_events": 341,
+      "scanner_sha256": "6bf64f27fa49fa8da94b0670f1b2471256874031c48022769405ba53f2392f6b"
+    },
+    {
+      "month": "2025-12",
+      "scanner_events": 327,
+      "scanner_sha256": "c5a23d13fb551b79c7f1d8f70bd0a16cd9b0435a9fdedcca11d0d5da69e9bf4e"
+    },
+    {
+      "month": "2026-01",
+      "scanner_events": 367,
+      "scanner_sha256": "a8b4d5a4eda5949c1a03c662c4b5d9134f330456d09fa421eb93ea2dec3d5549"
+    },
+    {
+      "month": "2026-02",
+      "scanner_events": 326,
+      "scanner_sha256": "f205e9bccca9f394d8e9b94cd8becd3c660a52c4f2c0463b18ff048119139d17"
+    },
+    {
+      "month": "2026-03",
+      "scanner_events": 353,
+      "scanner_sha256": "2995630253d4bf2b443a5c055067ee49c0b4c11e01598ace5b003d2dfe5a9aae"
+    },
+    {
+      "month": "2026-04",
+      "scanner_events": 355,
+      "scanner_sha256": "a940bceaeb125b939246b720531eac2cb5f669b7189986a53b3ee7fe5f7692e4"
+    },
+    {
+      "month": "2026-05",
+      "scanner_events": 357,
+      "scanner_sha256": "778249fa56a7097c76378be705b20117ccea2ecc47706580ade56fd09385f62d"
+    },
+    {
+      "month": "2026-06",
+      "scanner_events": 336,
+      "scanner_sha256": "893dbdcfc1b5194b20d2afb4ec4a7f7176666dd8bee570b0a2800b29a6efdcaf"
+    },
+    {
+      "month": "2026-07",
+      "scanner_events": 411,
+      "scanner_sha256": "64c8d97265a7838f2f1a34e51a0d68850ccd1a677973bb7c30abbd79b2f85233"
+    },
+    {
+      "month": "2026-08",
+      "scanner_events": 339,
+      "scanner_sha256": "f23dd19ba724d86dbb01890ee7c56a2ccd29cd1a0d8de690b7a98755eb91eb6e"
+    },
+    {
+      "month": "2026-09",
+      "scanner_events": 386,
+      "scanner_sha256": "ef9366784371d5f1738226c93471f49e0bdf3800e2779f9b1f394b1e8c92a6a9"
+    },
+    {
+      "month": "2026-10",
+      "scanner_events": 358,
+      "scanner_sha256": "4af349aa7e78676cb1c292619af1959967f4f366783a783b19834501a8c4acef"
+    }
+  ],
+  "schema": 1,
+  "score_arithmetic_only_no_pattern": {
+    "B->B": 22,
+    "C->B": 6,
+    "C->C": 74,
+    "D->C": 13,
+    "D->D": 1
+  },
+  "score_means": {
+    "AB": {
+      "mean_metrics": {
+        "atr_normalized": 0.997515,
+        "candle_quality": 0.904545,
+        "ema_alignment": 0.058709,
+        "retest_quality": 0.832281,
+        "structure_quality": 0.509091,
+        "trend_strength": 0.587653
+      },
+      "n": 22,
+      "score_range": [
+        60.10464908509051,
+        74.15129224236631
+      ]
+    },
+    "ALL": {
+      "mean_metrics": {
+        "atr_normalized": 0.996957,
+        "candle_quality": 0.577586,
+        "ema_alignment": 0.035242,
+        "retest_quality": 0.834416,
+        "structure_quality": 0.45431,
+        "trend_strength": 0.345159
+      },
+      "n": 116,
+      "score_range": [
+        32.24206602661388,
+        74.15129224236631
+      ]
+    },
+    "CD": {
+      "mean_metrics": {
+        "atr_normalized": 0.996826,
+        "candle_quality": 0.501064,
+        "ema_alignment": 0.02975,
+        "retest_quality": 0.834915,
+        "structure_quality": 0.441489,
+        "trend_strength": 0.288405
+      },
+      "n": 94,
+      "score_range": [
+        32.24206602661388,
+        59.739336375662276
+      ]
+    }
+  },
+  "scores": {
+    "B": 22,
+    "C": 80,
+    "D": 14
+  },
+  "source_commit": "ea1e8a577a6e5afb3f9cedb300795da3125e4ca3",
+  "status": "DESCRIPTIVE_RESEARCH_ONLY",
+  "terminal_breakouts": {
+    "CONSUMED": 655,
+    "EXPIRED": 2523,
+    "INVALIDATED": 2893,
+    "SUPERSEDED": 634,
+    "UNKNOWN": 55
+  },
+  "totals": {
+    "BREAKOUT": 6760,
+    "CANDIDATE": 22,
+    "CONSUMED": 655,
+    "EXPIRED": 2523,
+    "INVALIDATED": 2893,
+    "QUALIFIED": 22,
+    "SUPERSEDED": 634,
+    "UNKNOWN": 55,
+    "WARMUP": 22218,
+    "bars": 95235,
+    "ticks": 105035436,
+    "zero_ticks": 36025386
+  },
+  "trace_kinds": {
+    "BREAKOUT": 6760,
+    "CANDIDATE": 22,
+    "CONSUMED": 655,
+    "DECISION": 33,
+    "EXPIRED": 2523,
+    "INVALIDATED": 2893,
+    "QUALIFIED": 22,
+    "QUOTE_QUALITY": 27199,
+    "SUPERSEDED": 634,
+    "UNKNOWN": 55
+  },
+  "trades": [
+    {
+      "direction": "SHORT",
+      "entry": "1.0553",
+      "entry_fee": "1.37398",
+      "entry_time": "2023-09-27T09:45:06.317000+00:00",
+      "exit": "1.0564",
+      "exit_fee": "1.37398",
+      "exit_kind": "SL",
+      "exit_time": "2023-09-27T09:54:59.541000+00:00",
+      "financing": "0",
+      "gross": "-41.1378",
+      "net": "-43.88576",
+      "quality": {
+        "ZERO_SPREAD_OBSERVED": 35
+      },
+      "reserved_risk": "50",
+      "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+      "units": "37398"
+    },
+    {
+      "direction": "SHORT",
+      "entry": "1.10421",
+      "entry_fee": "1.31356",
+      "entry_time": "2023-12-29T20:45:01.714000+00:00",
+      "exit": "1.10009",
+      "exit_fee": "1.31356",
+      "exit_kind": "TP",
+      "exit_time": "2024-01-02T10:12:56.650000+00:00",
+      "financing": "-2",
+      "gross": "129.18672",
+      "net": "124.5596",
+      "quality": {
+        "MAX_RAW_GAP_MS": 259277333,
+        "RAW_GAP_ENDED": 162,
+        "RAW_GAP_OVER_20S": 162,
+        "ZERO_PROTECTION_TOUCH": 79,
+        "ZERO_SPREAD_OBSERVED": 26408
+      },
+      "reserved_risk": "49.7805712",
+      "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+      "units": "31356"
+    },
+    {
+      "direction": "SHORT",
+      "entry": "1.06753",
+      "entry_fee": "1.45943",
+      "entry_time": "2024-06-26T19:15:01.022000+00:00",
+      "exit": "1.06846",
+      "exit_fee": "1.45943",
+      "exit_kind": "SL",
+      "exit_time": "2024-06-26T21:01:27.354000+00:00",
+      "financing": "-1",
+      "gross": "-42.72699",
+      "net": "-46.64585",
+      "quality": {
+        "MAX_RAW_GAP_MS": 102659,
+        "RAW_GAP_ENDED": 40,
+        "RAW_GAP_OVER_20S": 40,
+        "ZERO_SPREAD_OBSERVED": 4
+      },
+      "reserved_risk": "50.4033692",
+      "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+      "units": "45943"
+    },
+    {
+      "direction": "LONG",
+      "entry": "1.10714",
+      "entry_fee": "1.74467",
+      "entry_time": "2024-09-02T18:30:05.964000+00:00",
+      "exit": "1.10637",
+      "exit_fee": "1.74467",
+      "exit_kind": "SL",
+      "exit_time": "2024-09-02T21:00:00.465000+00:00",
+      "financing": "-1",
+      "gross": "-57.33959",
+      "net": "-61.82893",
+      "quality": {
+        "MAX_RAW_GAP_MS": 70450,
+        "RAW_GAP_ENDED": 174,
+        "RAW_GAP_OVER_20S": 174
+      },
+      "reserved_risk": "50.17013995",
+      "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+      "units": "74467"
+    },
+    {
+      "direction": "LONG",
+      "entry": "1.09096",
+      "entry_fee": "1.3759",
+      "entry_time": "2024-11-04T12:30:01.671000+00:00",
+      "exit": "1.08986",
+      "exit_fee": "1.3759",
+      "exit_kind": "SL",
+      "exit_time": "2024-11-04T13:23:56.761000+00:00",
+      "financing": "0",
+      "gross": "-41.349",
+      "net": "-44.1008",
+      "quality": {},
+      "reserved_risk": "49.8609953",
+      "setup_id": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+      "units": "37590"
+    }
+  ],
+  "verification_financial": {
+    "closed": 5,
+    "drawdown_certified": false,
+    "fees": "14.53508",
+    "final_nav": "9928.09826",
+    "financing": "-4",
+    "known_cash": "9928.09826",
+    "losses": 4,
+    "modeled_net": "-71.90174",
+    "observed_sample_drawdown_pct": "1.526377031576135475035408197",
+    "opened": 5,
+    "opening_cash": "10000",
+    "outstanding_risk": "0",
+    "performance_certified": false,
+    "unknown_nav_event_count": 16,
+    "wins": 1
+  },
+  "verification_sha256": "080a2ff87e0f43b702b6f4c67b7648b63d953bb50fc816c372888e8a1bdc0bd0",
+  "yearly": {
+    "2023": {
+      "BREAKOUT": 609,
+      "CANDIDATE": 4,
+      "CONSUMED": 79,
+      "EXPIRED": 191,
+      "INVALIDATED": 266,
+      "QUALIFIED": 4,
+      "SUPERSEDED": 60,
+      "UNKNOWN": 12,
+      "WARMUP": 14053,
+      "bars": 24825,
+      "ticks": 21297131,
+      "zero_ticks": 13716772
+    },
+    "2024": {
+      "BREAKOUT": 2216,
+      "CANDIDATE": 8,
+      "CONSUMED": 209,
+      "EXPIRED": 826,
+      "INVALIDATED": 950,
+      "QUALIFIED": 8,
+      "SUPERSEDED": 217,
+      "UNKNOWN": 14,
+      "WARMUP": 2695,
+      "bars": 24944,
+      "ticks": 20410428,
+      "zero_ticks": 3682782
+    },
+    "2025": {
+      "BREAKOUT": 2144,
+      "CANDIDATE": 4,
+      "CONSUMED": 186,
+      "EXPIRED": 832,
+      "INVALIDATED": 919,
+      "QUALIFIED": 4,
+      "SUPERSEDED": 194,
+      "UNKNOWN": 14,
+      "WARMUP": 3118,
+      "bars": 24745,
+      "ticks": 20185611,
+      "zero_ticks": 608982
+    },
+    "2026": {
+      "BREAKOUT": 1791,
+      "CANDIDATE": 6,
+      "CONSUMED": 181,
+      "EXPIRED": 674,
+      "INVALIDATED": 758,
+      "QUALIFIED": 6,
+      "SUPERSEDED": 163,
+      "UNKNOWN": 15,
+      "WARMUP": 2352,
+      "bars": 20721,
+      "ticks": 43142266,
+      "zero_ticks": 18016850
+    }
+  }
+}

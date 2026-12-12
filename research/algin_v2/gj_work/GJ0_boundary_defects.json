@@ -1,0 +1,58 @@
+{
+  "events": [
+    {
+      "bar": {
+        "close": "111231/100000",
+        "complete": true,
+        "high": "2781/2500",
+        "low": "5561/5000",
+        "open": "111227/100000",
+        "time": "2024-09-18T22:30:00Z"
+      },
+      "baseline_accepts_structural": true,
+      "exact": "1/5",
+      "first_denial": "TREND_OR_RESET",
+      "floating": 0.19999999999911183,
+      "gate": {
+        "bar_time": "2024-09-18T22:30:00Z",
+        "direction": "LONG",
+        "month": "2024-09",
+        "observed_flags": [
+          "DOJI",
+          "EMA_DIRECTION",
+          "PATTERN:Ranging (3+ qirinj pa drejtim)."
+        ],
+        "status": "TREND_OR_RESET"
+      },
+      "secondary_doji": true,
+      "setup_id": "algin-setup-22653e49aca536a521d7f00817853c9be595c65f"
+    },
+    {
+      "bar": {
+        "close": "116383/100000",
+        "complete": true,
+        "high": "58199/50000",
+        "low": "232741/200000",
+        "open": "46551/40000",
+        "time": "2026-09-09T06:45:00Z"
+      },
+      "baseline_accepts_structural": true,
+      "exact": "1/5",
+      "first_denial": "PATTERN_OR_CANDLE_REJECTED",
+      "floating": 0.19999999999967702,
+      "gate": {
+        "bar_time": "2026-09-09T06:45:00Z",
+        "direction": "LONG",
+        "month": "2026-09",
+        "observed_flags": [
+          "DOJI"
+        ],
+        "status": "PATTERN_OR_CANDLE_REJECTED"
+      },
+      "secondary_doji": true,
+      "setup_id": "algin-setup-85aee7882c991814df5556e4ca4da51370d27192"
+    }
+  ],
+  "source_archive_sha256": "d3221893b2fb6ab4bfc64cabd1dbcfb93d1aa968bdba0cc564322bcb368852a0",
+  "status": "CONFIRMED_NUMERIC_BOUNDARY_MISMATCH"
+}

@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "base_commit": "bd05344db1436098b5ef09652d26468d2e82e71e",
+  "files": [
+    {
+      "path": "main.py",
+      "blob_sha": "3899051c6130e39c2e61627c0caed256c3c6955f",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/main.py"
+    },
+    {
+      "path": "config.py",
+      "blob_sha": "e2567338f9f60d193478cfebf3787cb7fcfff468",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/config.py"
+    },
+    {
+      "path": "strategy/strategy.py",
+      "blob_sha": "ce8e99ca24cae14fc811fb455fa006726e1b52d7",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/strategy/strategy.py"
+    },
+    {
+      "path": "strategy/breakout_retest.py",
+      "blob_sha": "9fa6aa346ffd344f32d3f1757d82da85c695bdb8",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/strategy/breakout_retest.py"
+    },
+    {
+      "path": "strategy/retest_engine.py",
+      "blob_sha": "d181684d3bf4943c79fb067b0af7c03855b1032a",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/strategy/retest_engine.py"
+    },
+    {
+      "path": "strategy/structure_engine.py",
+      "blob_sha": "2a267d6aeb7c6f747599b16bd88002b32c76d465",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/strategy/structure_engine.py"
+    },
+    {
+      "path": "strategy/ema_engine.py",
+      "blob_sha": "6e985a3d6a0a41e6b9bb0f4b3df312b600017c2f",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/strategy/ema_engine.py"
+    },
+    {
+      "path": "strategy/atr_engine.py",
+      "blob_sha": "1f8f752f5184eebab6d25e38d8d21f6fcc958adb",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/strategy/atr_engine.py"
+    },
+    {
+      "path": "strategy/trend_engine.py",
+      "blob_sha": "deb4529bcb428ef15f14007f21f3396c88cde603",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/strategy/trend_engine.py"
+    },
+    {
+      "path": "strategy/candle_rules.py",
+      "blob_sha": "81d189348b5b7a406ab9bf59c080ae430d01bfdc",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/strategy/candle_rules.py"
+    },
+    {
+      "path": "strategy/pattern_filters.py",
+      "blob_sha": "42554a2ed58c0cb5b545ed2ec0467c697c704e71",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/strategy/pattern_filters.py"
+    },
+    {
+      "path": "risk/scoring_engine.py",
+      "blob_sha": "069a6c1c2154fd0a1af3809eb84c07e0c5fff5cd",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/risk/scoring_engine.py"
+    },
+    {
+      "path": "risk/risk_engine.py",
+      "blob_sha": "3c69496350095a07ff7c50b617c912e5be15abd5",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/risk/risk_engine.py"
+    },
+    {
+      "path": "risk/trade_plan.py",
+      "blob_sha": "fea4a3e5eec1818f7d37e0e5d211ea62d8e0ea00",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/risk/trade_plan.py"
+    },
+    {
+      "path": "data/candle_validation.py",
+      "blob_sha": "a81346bd1cebeeddc0742eba1122dbd21aaf091e",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/data/candle_validation.py"
+    },
+    {
+      "path": "data/market_sessions.py",
+      "blob_sha": "7c158593a1259d4d3a5386308679570c7c6233cc",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/data/market_sessions.py"
+    },
+    {
+      "path": "analytics/walk_forward.py",
+      "blob_sha": "ab29e6e313cedec9dc7efa7552a27e53a2f5c6cf",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/analytics/walk_forward.py"
+    },
+    {
+      "path": "analytics/historical_evidence_gate.py",
+      "blob_sha": "98bc160f4d6483245edc8cf6bbf1dc7cc2c4cc76",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/analytics/historical_evidence_gate.py"
+    },
+    {
+      "path": "analytics/strategy_replay.py",
+      "blob_sha": "1ffdc0716ebe3ecf8d142bcd635c797362e04620",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/analytics/strategy_replay.py"
+    },
+    {
+      "path": "analytics/conservative_backtest.py",
+      "blob_sha": "73518db3d4011dede1f7519cbb932987673b52f6",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/analytics/conservative_backtest.py"
+    },
+    {
+      "path": "research/algin_v2/g_work/signals.py",
+      "blob_sha": "8c23f719cdd31186ffffd5454def23bbc233d0f9",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/g_work/signals.py"
+    },
+    {
+      "path": "research/algin_v2/g_work/run.py",
+      "blob_sha": "4d4b8ca1a844e3f291c35331fa48fb01eb08cca5",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/g_work/run.py"
+    },
+    {
+      "path": "research/algin_v2/g_work/replay.py",
+      "blob_sha": "07200901a66d1d4f461077db4001749449313db0",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/g_work/replay.py"
+    },
+    {
+      "path": "research/algin_v2/g_work/event_replay.py",
+      "blob_sha": "da80d67a2377e9f1e9786173c3e2a06d7270e1a1",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/g_work/event_replay.py"
+    },
+    {
+      "path": "research/algin_v2/g_work/coverage.py",
+      "blob_sha": "c3d5a232ba924b330136d6b5214b59f994a1d1ee",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/g_work/coverage.py"
+    },
+    {
+      "path": "research/algin_v2/g_work/inputs.json",
+      "blob_sha": "a03056d4e3e8ac9384c8e5cbe920cfa2933c7085",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/g_work/inputs.json"
+    },
+    {
+      "path": "research/algin_v2/g_work/G_EVENT_evidence.json",
+      "blob_sha": "f8805cc500e8eab1fb5ab9ffec7b052681dbb167",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/g_work/G_EVENT_evidence.json"
+    },
+    {
+      "path": "research/algin_v2/g_work/G_coverage_evidence.json",
+      "blob_sha": "928a72cb551683b7bf53e3b64bf554a30cb99124",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/g_work/G_coverage_evidence.json"
+    },
+    {
+      "path": "research/algin_v2/g_work/G6_EVENT.md",
+      "blob_sha": "75569b7ccc1faea6f5113ed80305e26812aff153",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/g_work/G6_EVENT.md"
+    },
+    {
+      "path": "research/algin_v2/g_work/G_EVENT_RESULT.md",
+      "blob_sha": "ed1703e625127ea249912c4ef9db36e5bfcda01f",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/g_work/G_EVENT_RESULT.md"
+    },
+    {
+      "path": "research/algin_v2/g_work/G6_OANDA.md",
+      "blob_sha": "3aa55e4d2b183e362e89036e1426afa42f03c951",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/g_work/G6_OANDA.md"
+    },
+    {
+      "path": "research/algin_v2/g_work/G6_S5.md",
+      "blob_sha": "2243a09fb617bde96363f45bbdbe1a8212b54156",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/g_work/G6_S5.md"
+    },
+    {
+      "path": "research/algin_v2/dh_work/model.py",
+      "blob_sha": "122b123e58ba65dd8f6e309d58d44208afe44589",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/dh_work/model.py"
+    },
+    {
+      "path": "research/algin_v2/e_work/policy.py",
+      "blob_sha": "310a98cddbcc43aa6549666aeb1e6a822abf716d",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/e_work/policy.py"
+    },
+    {
+      "path": "research/algin_v2/f_work/model.py",
+      "blob_sha": "8d3ec4e37f41b33fdeee664f7b91e8af85af1430",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/f_work/model.py"
+    },
+    {
+      "path": "research/algin_v2/ee_work/model.py",
+      "blob_sha": "3dd2fab8b512e488f5198fe5f9e6992ff7741956",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/ee_work/model.py"
+    },
+    {
+      "path": "research/algin_v2/design/burime/D/D_Mbyllja_2026-12-09.md",
+      "blob_sha": "3bc2687cc5a1e8b74336d769ae255afe478ba0d8",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/burime/D/D_Mbyllja_2026-12-09.md"
+    },
+    {
+      "path": "research/algin_v2/design/burime/D/D_specifikimi_propozim_2026-12-09.md",
+      "blob_sha": "011519019cbaa91e33f5c89220ab3ac772d0e054",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/burime/D/D_specifikimi_propozim_2026-12-09.md"
+    },
+    {
+      "path": "research/algin_v2/design/burime/DH/DH_Raporti_2026-12-09.md",
+      "blob_sha": "c3ab43efdaf44e7530e01577757d806270d56f43",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/burime/DH/DH_Raporti_2026-12-09.md"
+    },
+    {
+      "path": "research/algin_v2/design/burime/E/E_Raporti_2026-12-09.md",
+      "blob_sha": "da335167747ded6337edd7dbd494e0d9a11b66a8",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/burime/E/E_Raporti_2026-12-09.md"
+    },
+    {
+      "path": "research/algin_v2/design/grupet/GJ.md",
+      "blob_sha": "336a89c0fbca3f4576b847aa47c73484990f5ff3",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/grupet/GJ.md"
+    },
+    {
+      "path": "research/algin_v2/design/grupet/D.md",
+      "blob_sha": "1b78dc4f15b935ef2b38a0119e3b09ede874b123",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/grupet/D.md"
+    },
+    {
+      "path": "research/algin_v2/design/grupet/DH.md",
+      "blob_sha": "a5fe28a66f7812d06d2b4060d9eb63d8b209048b",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/grupet/DH.md"
+    },
+    {
+      "path": "research/algin_v2/design/grupet/E.md",
+      "blob_sha": "e6170a2ec1170e27aa1828ba92234ae7d6f2c119",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/grupet/E.md"
+    },
+    {
+      "path": "research/algin_v2/design/grupet/Ë.md",
+      "blob_sha": "9bf1012fb98c827514b9f343cc7e4675601a7c24",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/grupet/%C3%8B.md"
+    },
+    {
+      "path": "research/algin_v2/design/grupet/F.md",
+      "blob_sha": "576e5d8bce7f05dd7095830b6f6a6e6e12a5e162",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/grupet/F.md"
+    },
+    {
+      "path": "research/algin_v2/design/grupet/G.md",
+      "blob_sha": "e99d37b4a83131f5bc2fc33aee1fdfe34489af2b",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/grupet/G.md"
+    },
+    {
+      "path": "research/algin_v2/design/grupet/B.md",
+      "blob_sha": "1b8c6df87f519c631f8488907c34affb12dc7d77",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/grupet/B.md"
+    },
+    {
+      "path": "research/algin_v2/design/grupet/C.md",
+      "blob_sha": "f24a68fa3a5d9a2f8a7d6b2abe2862b0fa7a2cc9",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/grupet/C.md"
+    },
+    {
+      "path": "research/algin_v2/design/grupet/Ç.md",
+      "blob_sha": "fe251438ac8d64aa34403c5da4240f70be4863a8",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/grupet/%C3%87.md"
+    },
+    {
+      "path": "research/algin_v2/design/grupet/J.md",
+      "blob_sha": "b5b3473800ff0719a18653eabca9bca1dde2fbde",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/grupet/J.md"
+    },
+    {
+      "path": "research/algin_v2/design/grupet/P.md",
+      "blob_sha": "2c0eacc468cb24a0d5abb784cdfb9aa6b168a407",
+      "url": "https://github.com/petabytedesigner/Algin/blob/bd05344db1436098b5ef09652d26468d2e82e71e/research/algin_v2/design/grupet/P.md"
+    }
+  ],
+  "read_only": true
+}
