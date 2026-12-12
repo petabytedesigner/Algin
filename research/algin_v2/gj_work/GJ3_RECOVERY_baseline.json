@@ -1,0 +1,2850 @@
+{
+  "horizon": "2026-10-31T22:00:00+00:00",
+  "independent_episodes": {
+    "S11_1": {
+      "closes": [
+        {
+          "closed_at": "2025-02-27T13:30:13.795000+00:00",
+          "net": "-45.65234",
+          "net_R": "-0.9130468",
+          "setup_id": "algin-setup-c4362880708c07b183852e668256654ff95ec9a7",
+          "streak": 1
+        }
+      ],
+      "decisions": {
+        "ENTRY_MODELED": 1,
+        "RESERVED_MODELED": 1,
+        "RESOLVED_MODELED": 1
+      },
+      "independent": true
+    },
+    "S11_2": {
+      "closes": [],
+      "decisions": {
+        "NO_ENTRY_PRICE_BOUND": 1,
+        "RESERVED_MODELED": 1
+      },
+      "independent": true
+    },
+    "S11_3": {
+      "closes": [
+        {
+          "closed_at": "2026-01-15T09:50:03.725000+00:00",
+          "net": "-43.97500",
+          "net_R": "-0.8795",
+          "setup_id": "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9",
+          "streak": 1
+        }
+      ],
+      "decisions": {
+        "ENTRY_MODELED": 1,
+        "RESERVED_MODELED": 1,
+        "RESOLVED_MODELED": 1
+      },
+      "independent": true
+    },
+    "S11_4": {
+      "closes": [
+        {
+          "closed_at": "2026-01-20T05:14:18.472000+00:00",
+          "net": "122.25155",
+          "net_R": "2.445031",
+          "setup_id": "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43",
+          "streak": 0
+        }
+      ],
+      "decisions": {
+        "ENTRY_MODELED": 1,
+        "RESERVED_MODELED": 1,
+        "RESOLVED_MODELED": 1
+      },
+      "independent": true
+    },
+    "S11_5": {
+      "closes": [
+        {
+          "closed_at": "2026-02-10T04:19:34.001000+00:00",
+          "net": "-44.16608",
+          "net_R": "-0.8833216",
+          "setup_id": "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444",
+          "streak": 1
+        }
+      ],
+      "decisions": {
+        "ENTRY_MODELED": 1,
+        "RESERVED_MODELED": 1,
+        "RESOLVED_MODELED": 1
+      },
+      "independent": true
+    }
+  },
+  "portfolios": {
+    "C1": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-44.19492",
+          "net_R": "-0.8838984",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "116.31450",
+          "net_R": "2.336616658629881492215795772",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.85430",
+          "net_R": "-0.9303761661654140130850193897",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-60.01696",
+          "net_R": "-1.197314152269494857696174599",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-11-04T13:23:56.761000+00:00",
+          "net": "-44.35352",
+          "net_R": "-0.8901638689922781572993456524",
+          "setup_id": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-11-04T13:23:56.761000+00:00",
+      "lock_duration_seconds": "62757363.239",
+      "post_lock_candidates": 10,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 5,
+        "QUOTE_INVALID_SPREAD": 3,
+        "SESSION_BLOCK": 2
+      },
+      "streak": 3
+    },
+    "C2": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.9520",
+          "net_R": "-0.87904",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "122.20256",
+          "net_R": "2.454840715914587796282219612",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.68880",
+          "net_R": "-0.9265258830794538213981455131",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.41801",
+          "net_R": "-1.224495476764128499967486618",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-11-04T13:23:56.761000+00:00",
+          "net": "-44.15264",
+          "net_R": "-0.8856971595820772393577575048",
+          "setup_id": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-11-04T13:23:56.761000+00:00",
+      "lock_duration_seconds": "62757363.239",
+      "post_lock_candidates": 10,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 5,
+        "QUOTE_INVALID_SPREAD": 3,
+        "SESSION_BLOCK": 2
+      },
+      "streak": 3
+    },
+    "C3": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "124.55960",
+          "net_R": "2.502172976271513734659597478",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.64585",
+          "net_R": "-0.9254510311584488284564913569",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.82893",
+          "net_R": "-1.232385041413463308467410404",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-11-04T13:23:56.761000+00:00",
+          "net": "-44.10080",
+          "net_R": "-0.8844749234277720083939038417",
+          "setup_id": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-11-04T13:23:56.761000+00:00",
+      "lock_duration_seconds": "62757363.239",
+      "post_lock_candidates": 10,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 5,
+        "QUOTE_INVALID_SPREAD": 3,
+        "SESSION_BLOCK": 2
+      },
+      "streak": 3
+    },
+    "M10": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "124.55960",
+          "net_R": "2.502172976271513734659597478",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.64585",
+          "net_R": "-0.9254510311584488284564913569",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.82893",
+          "net_R": "-1.232385041413463308467410404",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-11-04T13:23:56.761000+00:00",
+          "net": "-44.10080",
+          "net_R": "-0.8844749234277720083939038417",
+          "setup_id": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-11-04T13:23:56.761000+00:00",
+      "lock_duration_seconds": "62757363.239",
+      "post_lock_candidates": 10,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 5,
+        "QUOTE_INVALID_SPREAD": 3,
+        "SESSION_BLOCK": 2
+      },
+      "streak": 3
+    },
+    "M30": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "124.55960",
+          "net_R": "2.502172976271513734659597478",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.64585",
+          "net_R": "-0.9254510311584488284564913569",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.82893",
+          "net_R": "-1.232385041413463308467410404",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-11-04T13:23:56.761000+00:00",
+          "net": "-44.10080",
+          "net_R": "-0.8844749234277720083939038417",
+          "setup_id": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-11-04T13:23:56.761000+00:00",
+      "lock_duration_seconds": "62757363.239",
+      "post_lock_candidates": 10,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 5,
+        "QUOTE_INVALID_SPREAD": 3,
+        "SESSION_BLOCK": 2
+      },
+      "streak": 3
+    },
+    "N1": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "124.55960",
+          "net_R": "2.502172976271513734659597478",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.64585",
+          "net_R": "-0.9254510311584488284564913569",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.82893",
+          "net_R": "-1.232385041413463308467410404",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-11-04T13:23:56.761000+00:00",
+          "net": "-44.10080",
+          "net_R": "-0.8844749234277720083939038417",
+          "setup_id": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-11-04T13:23:56.761000+00:00",
+      "lock_duration_seconds": "62757363.239",
+      "post_lock_candidates": 10,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 5,
+        "QUOTE_INVALID_SPREAD": 3,
+        "SESSION_BLOCK": 2
+      },
+      "streak": 3
+    },
+    "S0": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "124.55960",
+          "net_R": "2.502172976271513734659597478",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.64585",
+          "net_R": "-0.9254510311584488284564913569",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.82893",
+          "net_R": "-1.232385041413463308467410404",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-11-04T13:23:56.761000+00:00",
+          "net": "-44.10080",
+          "net_R": "-0.8844749234277720083939038417",
+          "setup_id": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-11-04T13:23:56.761000+00:00",
+      "lock_duration_seconds": "62757363.239",
+      "post_lock_candidates": 10,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 5,
+        "QUOTE_INVALID_SPREAD": 3,
+        "SESSION_BLOCK": 2
+      },
+      "streak": 3
+    },
+    "S1": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "124.55960",
+          "net_R": "2.502172976271513734659597478",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-25T21:00:00.473000+00:00",
+          "net": "-52.49680",
+          "net_R": "-1.041533548912043760757167797",
+          "setup_id": "algin-setup-d4e7163c893d4fc62f06de5addbb3e31082628ad",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.79180",
+          "net_R": "-1.232363564255542899749205066",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-11-04T13:23:56.761000+00:00",
+          "net": "-44.07504",
+          "net_R": "-0.8844739379149265155236965333",
+          "setup_id": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-11-04T13:23:56.761000+00:00",
+      "lock_duration_seconds": "62757363.239",
+      "post_lock_candidates": 13,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-9b5c4bf7cac8bff3d0cbd64adc1e892d1e49f7b5": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-12-11T09:45:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-b131c3e864ea36a846036666a126bd27dd255544": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-19T12:45:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-f8889d11deb742296fdc60276811225beb4749e5": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-03-06T01:30:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 8,
+        "QUOTE_INVALID_SPREAD": 3,
+        "SESSION_BLOCK": 2
+      },
+      "streak": 3
+    },
+    "S14": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T09:46:41.364000+00:00",
+          "net": "82.54256",
+          "net_R": "1.658128020837173519616022405",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.44825",
+          "net_R": "-0.9253877470938143836135527614",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.56270",
+          "net_R": "-1.232214073434245925541656154",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-11-04T13:23:56.761000+00:00",
+          "net": "-43.91040",
+          "net_R": "-0.8843412737349806911098335059",
+          "setup_id": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-11-04T13:23:56.761000+00:00",
+      "lock_duration_seconds": "62757363.239",
+      "post_lock_candidates": 10,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 5,
+        "QUOTE_INVALID_SPREAD": 3,
+        "SESSION_BLOCK": 2
+      },
+      "streak": 3
+    },
+    "S2": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "124.55960",
+          "net_R": "2.502172976271513734659597478",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.64585",
+          "net_R": "-0.9254510311584488284564913569",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-08-28T14:21:05.094000+00:00",
+          "net": "-43.97180",
+          "net_R": "-0.8764536045508878433973752549",
+          "setup_id": "algin-setup-e9e52bc3870a7d35f06cf671be216cd858a9d7f5",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.54927",
+          "net_R": "-1.232210686895045382122119976",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-09-02T21:00:00.465000+00:00",
+      "lock_duration_seconds": "68173199.535",
+      "post_lock_candidates": 21,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-2622b76909c612111fcc7bdd06cc196afaf31e61": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-08-01T10:30:00+00:00"
+        },
+        "algin-setup-2f3c8cc316c4e64ecce4f655dc48c8003df0e77b": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-04-09T06:30:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-355ba291f44ea516b894a3dd64c75b371e731ca2": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-10-21T23:30:00+00:00"
+        },
+        "algin-setup-746e6f5e54569e858b1561ebb3df11458ab2c3d6": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-01-31T10:15:00+00:00"
+        },
+        "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-04T12:30:00+00:00"
+        },
+        "algin-setup-7d50735810f4c6d29ac1d5b6d38b7928be62333a": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-07T16:15:00+00:00"
+        },
+        "algin-setup-7f843ebcf402f1d4adda4214ee5ef82120e142a6": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2024-10-01T23:15:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-b56f5faf03747d27df3527a0d36784c591c087f5": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-05-20T06:45:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-dcbddc86e77708e336f48998d1992487ad12d9d5": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-01-17T21:00:00+00:00"
+        },
+        "algin-setup-e94c72181d9ec61b78f0d77a48913783dbe3b107": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-09-19T20:00:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-f81b31b8a1495b10cea87d9582386cc663b4d8d1": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-24T21:30:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 13,
+        "QUOTE_INVALID_SPREAD": 3,
+        "SESSION_BLOCK": 5
+      },
+      "streak": 3
+    },
+    "S4": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "124.55960",
+          "net_R": "2.502172976271513734659597478",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-03-14T04:30:43.315000+00:00",
+          "net": "-45.38408",
+          "net_R": "-0.9004175855767991001680895570",
+          "setup_id": "algin-setup-4592f810289a67461324a0b1ac3a11e847753c20",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.43305",
+          "net_R": "-0.9253953021880655691201486543",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.54137",
+          "net_R": "-1.232200476725028524310466358",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-09-02T21:00:00.465000+00:00",
+      "lock_duration_seconds": "68173199.535",
+      "post_lock_candidates": 13,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-4ce5d8539526b263b5c4ffe77f18faa1189f1632": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-04-01T12:00:00+00:00"
+        },
+        "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-04T12:30:00+00:00"
+        },
+        "algin-setup-7f843ebcf402f1d4adda4214ee5ef82120e142a6": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2024-10-01T23:15:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 7,
+        "QUOTE_INVALID_SPREAD": 3,
+        "SESSION_BLOCK": 3
+      },
+      "streak": 3
+    },
+    "S5": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "124.55960",
+          "net_R": "2.502172976271513734659597478",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.64585",
+          "net_R": "-0.9254510311584488284564913569",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.82893",
+          "net_R": "-1.232385041413463308467410404",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-11-04T13:23:56.761000+00:00",
+          "net": "-44.10080",
+          "net_R": "-0.8844749234277720083939038417",
+          "setup_id": "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-11-04T13:23:56.761000+00:00",
+      "lock_duration_seconds": "62757363.239",
+      "post_lock_candidates": 11,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-645572b9a3048ee5cc7d4426543b3a7f6a2da335": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-09-03T12:00:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 5,
+        "QUOTE_INVALID_SPREAD": 4,
+        "SESSION_BLOCK": 2
+      },
+      "streak": 3
+    },
+    "S6a": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2023-12-12T22:01:01.769000+00:00",
+          "net": "-44.58000",
+          "net_R": "-0.8955301019125308871506078661",
+          "setup_id": "algin-setup-9e1b510c7017910053f84510e5c778be349b3773",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "123.93230",
+          "net_R": "2.500769245186000588340801615",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-02-22T07:40:31.592000+00:00",
+          "net": "122.27962",
+          "net_R": "2.436949383720430400637856145",
+          "setup_id": "algin-setup-6e1dcfa82cdf097ef556bd2b6467dd39cd556b64",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-47.00875",
+          "net_R": "-0.9255744189614598520347352330",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-07-12T06:29:39.274000+00:00",
+          "net": "-44.26526",
+          "net_R": "-0.8756089334536480658140245381",
+          "setup_id": "algin-setup-cf2bbc25815fe4dbfebe73a029f646172b6c9b61",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-62.03591",
+          "net_R": "-1.232525339078199307390921456",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-09-02T21:00:00.465000+00:00",
+      "lock_duration_seconds": "68173199.535",
+      "post_lock_candidates": 24,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-2a6570c2b31a74e71f9ac6e16f8377bbe71b1cc1": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2025-09-09T16:00:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-476e9c02a34ef575dfad8d0b651cbb8032184bba": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2024-11-06T22:45:00+00:00"
+        },
+        "algin-setup-6b287a6169658d883431cecfa11c34a27555a13e": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-16T18:30:00+00:00"
+        },
+        "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-04T12:30:00+00:00"
+        },
+        "algin-setup-7e12a7c4ddbaef92a8e3ae693401f947ce6036c6": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-09-23T19:15:00+00:00"
+        },
+        "algin-setup-7f843ebcf402f1d4adda4214ee5ef82120e142a6": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2024-10-01T23:15:00+00:00"
+        },
+        "algin-setup-8157389644e534fb5bacb97ae35a65ffafba2d5c": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-04-02T10:45:00+00:00"
+        },
+        "algin-setup-98ebfc5375387c5945511019ef49b82ab41fc916": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-08-01T02:45:00+00:00"
+        },
+        "algin-setup-9ef1d17b343ab1b963ae7992177df8f32541299d": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-10-25T03:00:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-a656906ed389456cff7ed6aa6f470af1b8d16b4c": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-09-26T11:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-bca7380749b0818c186841ec9cae7d9b5085adbc": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-06T18:45:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-c7f22e63165f401bb279c36a0eb5e61563c797ac": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-11T22:00:00+00:00"
+        },
+        "algin-setup-ce7e5fcc873405b81091f3d49f1e8de76fda1726": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-10-03T04:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-e1db82c0540122cbeed2d4201017b7f1aa5a318f": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-18T17:30:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 15,
+        "QUOTE_INVALID_SPREAD": 4,
+        "SESSION_BLOCK": 5
+      },
+      "streak": 3
+    },
+    "S6b": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-03-16T12:43:08.838000+00:00",
+          "net": "-45.98456",
+          "net_R": "-0.9196912",
+          "setup_id": "algin-setup-356a48e93b6cbc2c811e61ad7feec45f2c5a578d",
+          "streak": 1
+        },
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.67632",
+          "net_R": "-0.8775618294600515508141506359",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 2
+        },
+        {
+          "closed_at": "2023-11-08T09:13:51.381000+00:00",
+          "net": "120.16068",
+          "net_R": "2.424955968610688672377136576",
+          "setup_id": "algin-setup-87d9816f212a996b24af18695645b72f037eee27",
+          "streak": 0
+        },
+        {
+          "closed_at": "2023-11-13T12:15:41.259000+00:00",
+          "net": "-46.89264",
+          "net_R": "-0.9350010654503975963391176180",
+          "setup_id": "algin-setup-817fbafea79b406b9d56bdf65d7f6f49b326963a",
+          "streak": 1
+        },
+        {
+          "closed_at": "2023-12-12T22:01:01.769000+00:00",
+          "net": "-44.70474",
+          "net_R": "-0.8955628819032979659027369022",
+          "setup_id": "algin-setup-9e1b510c7017910053f84510e5c778be349b3773",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "124.31770",
+          "net_R": "2.501638405259642341875412034",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-02-07T22:00:00.706000+00:00",
+          "net": "-44.76653",
+          "net_R": "-0.8897058688208441971355785071",
+          "setup_id": "algin-setup-69c2be5cbf90247c3afdc3f9f72279a03dd46bf8",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-02-22T07:40:31.592000+00:00",
+          "net": "122.05072",
+          "net_R": "2.436518149304517564771191399",
+          "setup_id": "algin-setup-6e1dcfa82cdf097ef556bd2b6467dd39cd556b64",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.92800",
+          "net_R": "-0.9255555456689116085982907097",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-07-12T06:29:39.274000+00:00",
+          "net": "-44.18729",
+          "net_R": "-0.8755527009038880491705521172",
+          "setup_id": "algin-setup-cf2bbc25815fe4dbfebe73a029f646172b6c9b61",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.92689",
+          "net_R": "-1.232450846051534384724216796",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-09-02T21:00:00.465000+00:00",
+      "lock_duration_seconds": "68173199.535",
+      "post_lock_candidates": 36,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-16dda749acbc75ac7eb3110e047f0cbcf0d08bba": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-10-19T16:15:00+00:00"
+        },
+        "algin-setup-238fcb0591e5567d0294d5f7a26ef321f9411e20": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-04-21T16:30:00+00:00"
+        },
+        "algin-setup-2a6570c2b31a74e71f9ac6e16f8377bbe71b1cc1": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2025-09-09T16:00:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-35b44dd47a664a787bffa018085de5437e10e54d": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-12-11T16:30:00+00:00"
+        },
+        "algin-setup-3ee836b072cc66bba5ba973d9579892618200b71": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-09-15T00:15:00+00:00"
+        },
+        "algin-setup-476e9c02a34ef575dfad8d0b651cbb8032184bba": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2024-11-06T22:45:00+00:00"
+        },
+        "algin-setup-683804a4407344e4ea955bfe7cc4f90007462bb2": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-07-16T16:15:00+00:00"
+        },
+        "algin-setup-6b287a6169658d883431cecfa11c34a27555a13e": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-16T18:30:00+00:00"
+        },
+        "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-04T12:30:00+00:00"
+        },
+        "algin-setup-7e12a7c4ddbaef92a8e3ae693401f947ce6036c6": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-09-23T19:15:00+00:00"
+        },
+        "algin-setup-7f843ebcf402f1d4adda4214ee5ef82120e142a6": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2024-10-01T23:15:00+00:00"
+        },
+        "algin-setup-81426015d823c67c905b962004b89fd03b7c3c4a": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-03T12:15:00+00:00"
+        },
+        "algin-setup-872b8e9e07c39f509fec6fe2c5c43e6403f4a238": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-09-24T09:15:00+00:00"
+        },
+        "algin-setup-98ebfc5375387c5945511019ef49b82ab41fc916": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-08-01T02:45:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-a656906ed389456cff7ed6aa6f470af1b8d16b4c": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-09-26T11:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-b252227df80870d259eecd74dc53903dc6964f6b": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-31T11:15:00+00:00"
+        },
+        "algin-setup-b8830ef0298e1d8f001aacd810a9ca889243cd22": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-06-15T13:30:00+00:00"
+        },
+        "algin-setup-bca7380749b0818c186841ec9cae7d9b5085adbc": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-06T18:45:00+00:00"
+        },
+        "algin-setup-c2f009b89f0ce93b620970b0afab57bbbba73df1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-04-17T01:00:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-c8134c13c52e252363942854e5a1c6a919446a65": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-06-12T08:45:00+00:00"
+        },
+        "algin-setup-ce7e5fcc873405b81091f3d49f1e8de76fda1726": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-10-03T04:45:00+00:00"
+        },
+        "algin-setup-cfa2fa1a2c6ee404b636b41198cccec512a65e75": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-12-24T13:30:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-d7c287d1058a37c3be3dcb131207770b3a65fca0": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-12T17:45:00+00:00"
+        },
+        "algin-setup-e1db82c0540122cbeed2d4201017b7f1aa5a318f": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-18T17:30:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-ecc62df8681c358da51e11b82e6cf7a04817ab59": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-01T14:45:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-ffa2d7004fa0dce756d79d27c9d1bf2f8d692a3b": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T09:30:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 23,
+        "QUOTE_INVALID_SPREAD": 9,
+        "SESSION_BLOCK": 4
+      },
+      "streak": 3
+    },
+    "S7": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-01-02T10:12:56.650000+00:00",
+          "net": "124.55960",
+          "net_R": "2.502172976271513734659597478",
+          "setup_id": "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e",
+          "streak": 0
+        },
+        {
+          "closed_at": "2024-06-26T21:01:27.354000+00:00",
+          "net": "-46.64585",
+          "net_R": "-0.9254510311584488284564913569",
+          "setup_id": "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556",
+          "streak": 1
+        },
+        {
+          "closed_at": "2024-09-02T21:00:00.465000+00:00",
+          "net": "-61.82893",
+          "net_R": "-1.232385041413463308467410404",
+          "setup_id": "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e",
+          "streak": 2
+        },
+        {
+          "closed_at": "2024-10-03T06:39:25.266000+00:00",
+          "net": "-42.42981",
+          "net_R": "-0.8509619542231640931563995474",
+          "setup_id": "algin-setup-ce7e5fcc873405b81091f3d49f1e8de76fda1726",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2024-10-03T06:39:25.266000+00:00",
+      "lock_duration_seconds": "65546434.734",
+      "post_lock_candidates": 16,
+      "post_lock_detail": {
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-238fcb0591e5567d0294d5f7a26ef321f9411e20": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-04-21T16:30:00+00:00"
+        },
+        "algin-setup-2a6570c2b31a74e71f9ac6e16f8377bbe71b1cc1": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2025-09-09T16:00:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-6b287a6169658d883431cecfa11c34a27555a13e": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-16T18:30:00+00:00"
+        },
+        "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-04T12:30:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-bca7380749b0818c186841ec9cae7d9b5085adbc": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-06T18:45:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-ee97c56c838afdb3383a169f4eb7345e97f3137c": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-06-12T04:45:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 10,
+        "QUOTE_INVALID_SPREAD": 4,
+        "SESSION_BLOCK": 2
+      },
+      "streak": 3
+    },
+    "S9a": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-26T20:02:35.990000+00:00",
+          "net": "-45.31629",
+          "net_R": "-0.9063258",
+          "setup_id": "algin-setup-45fd1eac9f7d9f153f78166a45414f35d2614f83",
+          "streak": 1
+        },
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.67968",
+          "net_R": "-0.8775704235810421343864073407",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 2
+        },
+        {
+          "closed_at": "2023-11-07T15:49:15.870000+00:00",
+          "net": "-43.70530",
+          "net_R": "-0.8819550444678812223225379921",
+          "setup_id": "algin-setup-4e372822c5a010d0b8bcbdfbb11d444589a7d588",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2023-11-07T15:49:15.870000+00:00",
+      "lock_duration_seconds": "94111844.13",
+      "post_lock_candidates": 93,
+      "post_lock_detail": {
+        "algin-setup-0347ba2a7b6873f774327a7b306473096a636658": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-03-30T12:15:00+00:00"
+        },
+        "algin-setup-06a2eefc572fcfd65c61e24c83a5afe6786bccd0": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-05-01T04:15:00+00:00"
+        },
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-0ca0deb874b469c06aeb203b8992acb5a794b77e": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-09-05T11:30:00+00:00"
+        },
+        "algin-setup-0d132214bd25bb453fa6294b10ced80e9ca7e5fd": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-03-19T01:00:00+00:00"
+        },
+        "algin-setup-0ea790a6e5b8baf00b13d019635ead7f560d79af": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-07-05T01:15:00+00:00"
+        },
+        "algin-setup-11a2da9ef96fd46c031de4aefdd3792e30b863bc": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-01-30T11:15:00+00:00"
+        },
+        "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-06-26T19:15:00+00:00"
+        },
+        "algin-setup-19fa2b43b7c2d655b6b877804e759ff136a2a6cb": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-29T20:30:00+00:00"
+        },
+        "algin-setup-20a6d1740948a0e2d5df94d14e5bcfeb6bec5f3f": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-07-01T15:00:00+00:00"
+        },
+        "algin-setup-2158f07df82a43bd136f7ce6317e489c722090a6": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2023-11-29T01:15:00+00:00"
+        },
+        "algin-setup-26561fd69269a28863e4e50b7d09900506cde7ac": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2025-03-03T15:15:00+00:00"
+        },
+        "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2023-12-29T20:45:00+00:00"
+        },
+        "algin-setup-2d39aa95414de6fcd93c72e15b08d3e544ef7f86": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-09-09T11:30:00+00:00"
+        },
+        "algin-setup-32d4cec59368111ccf83693948264a0df81d9733": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T04:30:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-3858a0fe1f895d98daf3ae894e539f560c0275a6": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2023-11-17T18:45:00+00:00"
+        },
+        "algin-setup-38d428dfcc5aac383ad47e93c09d488d7d93aebd": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-09-23T14:30:00+00:00"
+        },
+        "algin-setup-3acd6f442cb8d69b40c2ac82e7998fb118b36fee": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2024-06-12T10:00:00+00:00"
+        },
+        "algin-setup-3b52c636d2d53063bce94d4f60f69c62238734f6": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-04-18T03:00:00+00:00"
+        },
+        "algin-setup-3e520efadf8a24b690cf56710eb1f02e9088f650": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2023-12-26T20:00:00+00:00"
+        },
+        "algin-setup-44d2f5f8f1f9aaf1cf9eafe20ca79c55f277bad6": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-07-28T15:45:00+00:00"
+        },
+        "algin-setup-4b591d00e823f192e67f7d34757ffe56a7f3d8fa": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-09-16T23:30:00+00:00"
+        },
+        "algin-setup-4e6bce1a54c51e809b52455052cf34d9317b830e": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-07-28T10:30:00+00:00"
+        },
+        "algin-setup-4e887a9463d164f3dd741c74ba594f507ede2078": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-03-08T00:00:00+00:00"
+        },
+        "algin-setup-513856707f5d622a19066b49dc0c076e271fa938": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-07-08T12:15:00+00:00"
+        },
+        "algin-setup-520b95f952babcfc12a8e186fa68caf7cc1ffb32": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-09-16T16:30:00+00:00"
+        },
+        "algin-setup-55473bddf434106388dbfd0fabd52106e49b17a3": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-03-13T04:45:00+00:00"
+        },
+        "algin-setup-5796ff8b4bebbe306b9bde66a8cecb9301b8b223": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-04-01T05:45:00+00:00"
+        },
+        "algin-setup-59e4f9d78f6fcc744cd57676ebf6e8188d9b7a75": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-03-05T12:45:00+00:00"
+        },
+        "algin-setup-5f94d434662466daec74e074401401e87916246b": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-07-29T12:00:00+00:00"
+        },
+        "algin-setup-612ca811ac904e6168d10e54171473b8d69df9b4": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2023-11-20T23:30:00+00:00"
+        },
+        "algin-setup-676cb631582192a10191e912c497e92b59d0eafb": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-03-23T18:45:00+00:00"
+        },
+        "algin-setup-6e8ca19e6a61f422e20ed5634b68ce843c4dcead": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-09-18T10:30:00+00:00"
+        },
+        "algin-setup-6f99dddcd5d951efcec8d5eddab1bd48d9cd6c4b": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-25T15:30:00+00:00"
+        },
+        "algin-setup-700342584950aeb34e8d0f1f41e0d1f1db16e896": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2023-12-27T23:30:00+00:00"
+        },
+        "algin-setup-711fb87719bac4450cee572b9b3a15330fc06a08": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-06-24T07:15:00+00:00"
+        },
+        "algin-setup-735a1062e04ad163267029aae6e6a593a214851c": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-14T07:45:00+00:00"
+        },
+        "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-04T12:30:00+00:00"
+        },
+        "algin-setup-77815b49b84cc9dd1e7d92cf740bbde9a16bfa29": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-08-06T23:00:00+00:00"
+        },
+        "algin-setup-793956aea5e73aa24a07fe9fc982331b19074033": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-03-22T19:15:00+00:00"
+        },
+        "algin-setup-7bc0cf0ef5364f3c6185dd64ac71adf1647d9c3b": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-07-15T17:00:00+00:00"
+        },
+        "algin-setup-7e7c2f74172ce34f711422b52ce6bfeb4ebd4b40": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2023-11-14T18:00:00+00:00"
+        },
+        "algin-setup-7e927a0b2c499358ccad058dee03393529f6b7fb": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-22T05:45:00+00:00"
+        },
+        "algin-setup-7f280adb867ebb3f7cc348521fecaa0189d86ac6": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-10-26T20:15:00+00:00"
+        },
+        "algin-setup-7f843ebcf402f1d4adda4214ee5ef82120e142a6": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2024-10-01T23:15:00+00:00"
+        },
+        "algin-setup-8136524cc8093b3f1c3ca5312eea5cb610b5c569": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-12T07:15:00+00:00"
+        },
+        "algin-setup-84e62d2d64307cf7c79dc5b04a899c24a487c1e1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-03-10T06:45:00+00:00"
+        },
+        "algin-setup-86a00a7489baaebba2ede93173f377acb71be1c7": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2024-02-09T10:15:00+00:00"
+        },
+        "algin-setup-8862845494f4cfa818908ac6913f0cf1cfec7827": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-02-28T07:30:00+00:00"
+        },
+        "algin-setup-8e0f9c8323ae6efd72df2f2283803e20421af6af": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2025-12-11T17:00:00+00:00"
+        },
+        "algin-setup-902e2c2cff56fd54a79104de004f56e5671db283": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-05-13T09:15:00+00:00"
+        },
+        "algin-setup-92770a6f9568dc4f1dfa30eb4a2c055802ea9017": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-08-19T19:30:00+00:00"
+        },
+        "algin-setup-94c0eace2cb90c1e3aa4a7640a0f6c48f961e41a": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-08-28T17:15:00+00:00"
+        },
+        "algin-setup-99b2698c1d52d6353c81b63bfae6c609369aa72f": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-06-19T18:45:00+00:00"
+        },
+        "algin-setup-9a747e2969ec659911886f007eeb00a8597690e5": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-06-17T17:45:00+00:00"
+        },
+        "algin-setup-9d43c4dde140980eaf810362cb46b682a4c6c12f": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-10-12T15:45:00+00:00"
+        },
+        "algin-setup-9d4fc8f5a11ee30c90a647f0081e95cad259bd8a": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-30T19:00:00+00:00"
+        },
+        "algin-setup-9f470b88d673cd0f838bdd7ce2467dbe753c3954": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-08-08T09:30:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-a31baa604d4a1cf65e386acb30224d9c0f8004e8": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-07-29T06:45:00+00:00"
+        },
+        "algin-setup-a437abafad07fdecd03fd21bf5ece8a0b8201140": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2026-01-21T23:30:00+00:00"
+        },
+        "algin-setup-a639abc0e077af809c2a635a77506d7a1d3ee910": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-10-02T01:00:00+00:00"
+        },
+        "algin-setup-a8a61ad8d01703f930df5e8e62e62db62ba6f97a": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-01-26T00:30:00+00:00"
+        },
+        "algin-setup-a94829af07c780ac4f799cdc9ed83650f3708d26": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-08-28T05:00:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-af11b4a317ddf663f5664d571cb90e417d3fde7b": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-01-30T00:15:00+00:00"
+        },
+        "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-09-02T18:30:00+00:00"
+        },
+        "algin-setup-b40dc092f7ad8a02be8dcec73cb3e7bdbc857ffb": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2024-03-13T23:45:00+00:00"
+        },
+        "algin-setup-b4f1d4c27c6b74e334a88c86b7ed9156d3577056": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2023-12-12T10:15:00+00:00"
+        },
+        "algin-setup-b5fed380d6058df41c053ec8cb7b73190352979a": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-06T02:45:00+00:00"
+        },
+        "algin-setup-b6c0e9c6364c3aea03e726144b2e8e0cfbb572b0": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-26T01:45:00+00:00"
+        },
+        "algin-setup-b8c458da1507b15ec642d705294a7aba6df2e27f": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2026-03-31T23:30:00+00:00"
+        },
+        "algin-setup-ba77f16e271bbdeac0d7b32dd0d1ca44efc929e1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2023-12-28T19:15:00+00:00"
+        },
+        "algin-setup-bc46694be07b2123b98447213dc2e6d2ac8a49e4": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-04-10T13:15:00+00:00"
+        },
+        "algin-setup-bdf2205d3dd11000a34afe8c6da6ce4d20b96b4b": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-09-23T12:45:00+00:00"
+        },
+        "algin-setup-be586ae7ed6462c13a65291ed545f601a9ec6a0a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-10-27T23:15:00+00:00"
+        },
+        "algin-setup-c24eaffe9d64465130bea4181cac60151db01662": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-03-25T20:15:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d3c007eef9ee1f32d1489d5b25e27dd94d84a8e5": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-12-11T07:45:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-db66ec038c35bc25c4bce86524a0d807deab1785": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-19T23:30:00+00:00"
+        },
+        "algin-setup-de90e4e0183f3841bbcfedc3742dbd6acbf43d80": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-08-20T00:00:00+00:00"
+        },
+        "algin-setup-e2cec14ee32dd9a19977b0a755af32381be4e714": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-09-24T19:00:00+00:00"
+        },
+        "algin-setup-e5dca99242c33f4edb3cd0b97ff8f58b21d4c588": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-09-02T23:15:00+00:00"
+        },
+        "algin-setup-e6ee6d2af3b3823c465f3c40169fff9649cb261f": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2024-01-09T11:45:00+00:00"
+        },
+        "algin-setup-e9ea7c80c982bbb2b4a5b479e4bda68f552a1f2f": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-06-26T10:15:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-f6ed9d215250960f4fd3fde5e7339f4ad3c89315": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-24T01:30:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fd03cebce4228a8551f1578407e5a972895c0818": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2023-12-04T15:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 66,
+        "QUOTE_INVALID_SPREAD": 14,
+        "SESSION_BLOCK": 13
+      },
+      "streak": 3
+    },
+    "S9b": {
+      "automatic_reset": false,
+      "closed": [
+        {
+          "closed_at": "2023-09-27T09:54:59.541000+00:00",
+          "net": "-43.88576",
+          "net_R": "-0.8777152",
+          "setup_id": "algin-setup-9c1f7a62931a0a9b6564997b5fdfb347977216cc",
+          "streak": 1
+        },
+        {
+          "closed_at": "2023-10-31T20:32:27.890000+00:00",
+          "net": "-44.77248",
+          "net_R": "-0.8993966706432649370644425229",
+          "setup_id": "algin-setup-74c90c90453b84d25dec1a30aa18c406ccf02a4c",
+          "streak": 2
+        },
+        {
+          "closed_at": "2023-11-17T10:43:43.160000+00:00",
+          "net": "-45.81888",
+          "net_R": "-0.9245747167132293498877391147",
+          "setup_id": "algin-setup-3d374bbbb48906a5528e8bc2397281823b1c4530",
+          "streak": 3
+        }
+      ],
+      "lock_at": "2023-11-17T10:43:43.160000+00:00",
+      "lock_duration_seconds": "93266176.84",
+      "post_lock_candidates": 67,
+      "post_lock_detail": {
+        "algin-setup-062a952929bcc10fafdde4944368931ea256e837": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-01-19T05:45:00+00:00"
+        },
+        "algin-setup-082da3e4f24b3ca21d301ae5ae64a3ea9c3f8dbd": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-12-11T20:00:00+00:00"
+        },
+        "algin-setup-09f2f24d4834dec179973b104d6ec79b43efc444": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-02-10T03:45:00+00:00"
+        },
+        "algin-setup-0b8c25657ec37f85553be35a8f978eda65b11ed4": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2024-06-06T05:15:00+00:00"
+        },
+        "algin-setup-0ede68528199f82fd3c26bc5e465890564ed90e6": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-28T01:45:00+00:00"
+        },
+        "algin-setup-10c9f64d2bf176272a67d130b5fb025cb39a3b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-10-15T10:30:00+00:00"
+        },
+        "algin-setup-13816fbd07df7af15e429e55bf9caa4a6f9b7cc1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-12-15T17:30:00+00:00"
+        },
+        "algin-setup-16c1c6ca28447e62d64d015a08ebb9c973a52556": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-06-26T19:15:00+00:00"
+        },
+        "algin-setup-1769189555dc430a08f434183c1cd58f5dd25ef6": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-04-19T16:00:00+00:00"
+        },
+        "algin-setup-2282e4a385b536732899f8c45edbbfbceddfcbbd": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-03T19:00:00+00:00"
+        },
+        "algin-setup-24f9440c33d27b502a1ee25a049bb6e67c7452e9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-03-14T01:45:00+00:00"
+        },
+        "algin-setup-2c1dfd2b12dc7e01269d7df29ed70e0200b0a73e": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2023-12-29T20:45:00+00:00"
+        },
+        "algin-setup-33933d7a8b98e1e3fce5ed5c2a5395f9fcd32ad9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-15T05:00:00+00:00"
+        },
+        "algin-setup-3715970720c98f03bd907e968e43ca4f0078f990": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2024-06-12T17:45:00+00:00"
+        },
+        "algin-setup-3acd6f442cb8d69b40c2ac82e7998fb118b36fee": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2024-06-12T10:00:00+00:00"
+        },
+        "algin-setup-3d402dac7fb4258a45f1287992ef4b364046dd34": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2024-06-10T16:00:00+00:00"
+        },
+        "algin-setup-4319759a9b3b20faba1fecdab205b1eab200f393": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-10-30T04:45:00+00:00"
+        },
+        "algin-setup-471a9fa88195ced8e3ed45205b6f48ef50025ef8": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-04-03T15:45:00+00:00"
+        },
+        "algin-setup-4e4ac50db4394be3f37bbb01514af2148c59f61a": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-14T02:15:00+00:00"
+        },
+        "algin-setup-4efeaf1eb0dadb7a19c6f29c8629093db008d95f": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-05-19T13:00:00+00:00"
+        },
+        "algin-setup-50967752cfc0c772b8f4963704d9212c6af724bf": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-05T21:00:00+00:00"
+        },
+        "algin-setup-5909ce357e0ad46333dbd306256c55503c8b6ac9": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-12-30T13:45:00+00:00"
+        },
+        "algin-setup-5ae33ae11cea94b712dcc23274bb33e2be909914": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-04-09T03:45:00+00:00"
+        },
+        "algin-setup-5d1f6a9cf0740d3827ba2a1b31da22d1b832bae6": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-01-15T00:30:00+00:00"
+        },
+        "algin-setup-612ca811ac904e6168d10e54171473b8d69df9b4": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2023-11-20T23:30:00+00:00"
+        },
+        "algin-setup-67037ddb0d922a156cd568e52ee6e63bcce9cf53": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-04-02T18:45:00+00:00"
+        },
+        "algin-setup-6c4c87428f7a239e9d9895cb96d06f7a39fb7d45": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-12-08T18:00:00+00:00"
+        },
+        "algin-setup-6ea418505227c5ac1f0bd8bc93e27b7c3175de02": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-10-25T04:15:00+00:00"
+        },
+        "algin-setup-700342584950aeb34e8d0f1f41e0d1f1db16e896": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2023-12-27T23:30:00+00:00"
+        },
+        "algin-setup-73aa5bcb20ed868bb6482bf09bf5884db3a680d8": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-01-03T14:15:00+00:00"
+        },
+        "algin-setup-748e2f36ffbb1db9d16884d7516bb41c98594477": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-04T12:30:00+00:00"
+        },
+        "algin-setup-76d5e4acce438ac89756a13be39ee9d6e8676893": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2024-06-03T12:30:00+00:00"
+        },
+        "algin-setup-777f111e32c78746b986b4dc3e5c1c3aae59590d": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2023-12-04T20:15:00+00:00"
+        },
+        "algin-setup-7f843ebcf402f1d4adda4214ee5ef82120e142a6": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2024-10-01T23:15:00+00:00"
+        },
+        "algin-setup-86a00a7489baaebba2ede93173f377acb71be1c7": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2024-02-09T10:15:00+00:00"
+        },
+        "algin-setup-8eae2dc0fc4b9ebb9d4c124e94526e4720b38aae": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-12T15:45:00+00:00"
+        },
+        "algin-setup-9472fb7471676ec4bfcda3e54de0f50687e7234c": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-03-22T20:30:00+00:00"
+        },
+        "algin-setup-94b0fb03e88ddf3b5a42be6e2b5f2c41436daef2": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-07-30T02:15:00+00:00"
+        },
+        "algin-setup-964c7d0b497f5ec35d4e6784685d3877c3d0b661": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-07-21T17:30:00+00:00"
+        },
+        "algin-setup-a2e188a95b2c0aad0cfe7343f21063b82ec65b68": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-06-04T23:15:00+00:00"
+        },
+        "algin-setup-a58f7f9e65d3ec6645210910bb4fd5b460233c27": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-04-16T05:15:00+00:00"
+        },
+        "algin-setup-a8a61ad8d01703f930df5e8e62e62db62ba6f97a": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-01-26T00:30:00+00:00"
+        },
+        "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-08-06T00:00:00+00:00"
+        },
+        "algin-setup-b0d7867446f40ed5424cc12442814196de3aa36e": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-09-02T18:30:00+00:00"
+        },
+        "algin-setup-b40dc092f7ad8a02be8dcec73cb3e7bdbc857ffb": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2024-03-13T23:45:00+00:00"
+        },
+        "algin-setup-bb2c74ea17ae700e3e0ba505ade1fa18beebe96b": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-03-06T05:15:00+00:00"
+        },
+        "algin-setup-be0909f09276d1e20ec62721ec58545ea40d4cc6": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-12-19T00:30:00+00:00"
+        },
+        "algin-setup-c4362880708c07b183852e668256654ff95ec9a7": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-02-27T00:45:00+00:00"
+        },
+        "algin-setup-c53878ac4e17221fc3f2d08623416ef9eda3e347": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-10-22T19:30:00+00:00"
+        },
+        "algin-setup-cdf6203e88f463283f13e6c4029327c6eb03ca9a": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-04-23T20:30:00+00:00"
+        },
+        "algin-setup-d0e2b662d6c8f982e5c8a5afd2b1201c2936dbd1": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-28T08:45:00+00:00"
+        },
+        "algin-setup-d316664a9c3f4fa246e4b281bb062d61e8a6f13d": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2024-06-20T23:30:00+00:00"
+        },
+        "algin-setup-d48aebc70017716a446d23065672cb068d2422b0": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2026-03-19T23:00:00+00:00"
+        },
+        "algin-setup-d574fcc5740fda257a185991f6434486e8e1c504": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-11-01T02:15:00+00:00"
+        },
+        "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-03-11T15:45:00+00:00"
+        },
+        "algin-setup-d9901414253bf41ec9a86af5f37b08dfd9e2a128": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-04-04T17:30:00+00:00"
+        },
+        "algin-setup-e2b20799dc40d6ef161677f950cd299a4ad40767": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2023-12-14T19:00:00+00:00"
+        },
+        "algin-setup-e3c36d53e365a2268267b7e5e885725985918225": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-10-30T16:15:00+00:00"
+        },
+        "algin-setup-e53da6b4ddbd7548e44e9915c12e7f556092a0e4": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2024-08-13T21:30:00+00:00"
+        },
+        "algin-setup-e6b24a2baed929ffad449faf09bf1688f12f47e8": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-08-07T10:15:00+00:00"
+        },
+        "algin-setup-e700f4b5e3d40f0cf05d5fb42f587044158dcd57": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2024-03-06T20:15:00+00:00"
+        },
+        "algin-setup-ea2299bed3eb4fd97df5f72533808a53c6e78b43": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2026-01-20T03:15:00+00:00"
+        },
+        "algin-setup-f4228dd08d9b6bdebba11fbffe51719b7f6d9944": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-11-21T19:45:00+00:00"
+        },
+        "algin-setup-f5c35f4e18293d1c12d6b6a510f1c44c9a78648a": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-06-04T19:15:00+00:00"
+        },
+        "algin-setup-f6339364e1bf48ecb640b54de0b659693d1eab10": {
+          "first": "LOSS_STREAK_LIMIT",
+          "last": "LOSS_STREAK_LIMIT",
+          "time": "2025-04-08T17:00:00+00:00"
+        },
+        "algin-setup-fc35ade64379924eec4c7800c63ab30ba977373a": {
+          "first": "SESSION_BLOCK",
+          "last": "SESSION_BLOCK",
+          "time": "2025-04-10T22:45:00+00:00"
+        },
+        "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199": {
+          "first": "QUOTE_INVALID_SPREAD",
+          "last": "QUOTE_INVALID_SPREAD",
+          "time": "2026-07-10T14:00:00+00:00"
+        }
+      },
+      "post_lock_terminal": {
+        "LOSS_STREAK_LIMIT": 44,
+        "QUOTE_INVALID_SPREAD": 14,
+        "SESSION_BLOCK": 9
+      },
+      "streak": 3
+    }
+  },
+  "risk_policy_threshold": 3,
+  "scope": "HISTORICAL_RESEARCH_ONLY_NO_RESET"
+}

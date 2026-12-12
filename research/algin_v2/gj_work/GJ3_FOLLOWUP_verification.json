@@ -1,0 +1,88 @@
+{
+  "bars": 95235,
+  "baseline_parity": true,
+  "closed_by_year": {
+    "S0": {
+      "2023": 1,
+      "2024": 4
+    },
+    "S12": {
+      "2023": 1,
+      "2024": 4
+    },
+    "S3": {
+      "2023": 1,
+      "2024": 4
+    }
+  },
+  "gradual_qualified": [],
+  "matured": 249,
+  "months": 46,
+  "s3_full_payload_equal": true,
+  "s3_lost_ids": [],
+  "s3_new_ids": [],
+  "scenario_years": {
+    "S0": {
+      "2023": 4,
+      "2024": 8,
+      "2025": 4,
+      "2026": 6
+    },
+    "S12": {
+      "2023": 4,
+      "2024": 8,
+      "2025": 4,
+      "2026": 6
+    },
+    "S3": {
+      "2023": 4,
+      "2024": 8,
+      "2025": 4,
+      "2026": 6
+    }
+  },
+  "ticks": 105035436,
+  "unmatured_horizon_arms": [],
+  "waits": [
+    {
+      "elapsed_ms": 793,
+      "resolution": "WAIT_READY",
+      "resolution_time": "2024-02-09T10:15:00.793000+00:00",
+      "setup_id": "algin-setup-86a00a7489baaebba2ede93173f377acb71be1c7",
+      "started": "2024-02-09T10:15:00+00:00",
+      "terminal": "NO_ENTRY_UNUSABLE_QUOTE"
+    },
+    {
+      "elapsed_ms": 8509,
+      "resolution": "WAIT_READY",
+      "resolution_time": "2024-06-12T10:00:08.509000+00:00",
+      "setup_id": "algin-setup-3acd6f442cb8d69b40c2ac82e7998fb118b36fee",
+      "started": "2024-06-12T10:00:00+00:00",
+      "terminal": "NO_ENTRY_UNUSABLE_QUOTE"
+    },
+    {
+      "elapsed_ms": 2,
+      "resolution": "WAIT_READY",
+      "resolution_time": "2026-03-11T15:45:00.002000+00:00",
+      "setup_id": "algin-setup-d65bf360c6b8cccc07b6616f79e58cfaf2193a72",
+      "started": "2026-03-11T15:45:00+00:00",
+      "terminal": "LOSS_STREAK_LIMIT"
+    },
+    {
+      "elapsed_ms": 57,
+      "resolution": "WAIT_READY",
+      "resolution_time": "2026-07-10T14:00:00.057000+00:00",
+      "setup_id": "algin-setup-fffb84f216468b7bd5a926a3340ea065081d7199",
+      "started": "2026-07-10T14:00:00+00:00",
+      "terminal": "LOSS_STREAK_LIMIT"
+    },
+    {
+      "elapsed_ms": 368,
+      "resolution": "WAIT_READY",
+      "resolution_time": "2026-08-06T00:00:00.368000+00:00",
+      "setup_id": "algin-setup-ab7afcbd5824d1dc9959d415eeca784cb43b3a11",
+      "started": "2026-08-06T00:00:00+00:00",
+      "terminal": "LOSS_STREAK_LIMIT"
+    }
+  ]
+}
