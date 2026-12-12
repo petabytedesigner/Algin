@@ -1,0 +1,57 @@
+name: ALGIN v2 GJ.0 forensic audit
+on:
+  push:
+    branches: [research/algin-v2-gj-audit-2026-12-12]
+    paths:
+      - 'research/algin_v2/gj_work/*.py'
+      - '.github/workflows/algin-v2-group-gj-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  PYTHONTZPATH: ''
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - name: Install pinned research dependencies
+        run: |
+          python -m pip install -r research/algin_v2/g_work/requirements.txt
+          python -m pip check
+      - name: Check forensic observer boundaries
+        run: python -m unittest research.algin_v2.gj_work.test_audit -v
+      - name: Fetch immutable G evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/gj-audit"
+          gh api repos/petabytedesigner/Algin/actions/artifacts/16592925646/zip > "$RUNNER_TEMP/gj-audit/checkpoints.zip"
+          gh api repos/petabytedesigner/Algin/actions/artifacts/16593090122/zip > "$RUNNER_TEMP/gj-audit/verification.zip"
+      - name: Reconcile G traces
+        run: |
+          python -m research.algin_v2.gj_work.audit_trace --archive "$RUNNER_TEMP/gj-audit/checkpoints.zip" --verification "$RUNNER_TEMP/gj-audit/verification.zip" --output "$RUNNER_TEMP/gj-audit/trace.json"
+          cmp "$RUNNER_TEMP/gj-audit/trace.json" research/algin_v2/gj_work/GJ0_trace_evidence.json
+      - name: Compile verified aggregator and observe all original M15 states
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          g++ -O3 -std=c++17 'research/algin_v2/design/burime/Ç/aggregate.cpp' -o "$RUNNER_TEMP/gj-aggregate"
+          python -m research.algin_v2.gj_work.scan_diagnostics --archive "$RUNNER_TEMP/gj-audit/checkpoints.zip" --aggregator "$RUNNER_TEMP/gj-aggregate" --output "$RUNNER_TEMP/gj-audit/scan.json"
+      - name: Upload forensic reports (no raw market data)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: algin-v2-gj0-diagnostics
+          path: |
+            ${{ runner.temp }}/gj-audit/trace.json
+            ${{ runner.temp }}/gj-audit/scan.json
+          if-no-files-found: warn
+          retention-days: 90
