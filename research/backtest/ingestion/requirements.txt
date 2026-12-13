@@ -1,0 +1,7 @@
+# Separate from ALGIN runtime; Python 3.11.18 on GitHub Actions.
+pyarrow==19.0.1
+numpy==1.26.4
+pytest==8.3.5
+iniconfig==2.0.0
+packaging==24.2
+pluggy==1.5.0
