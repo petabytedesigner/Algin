@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "project": "ALGIN new isolated backtester",
+  "baseline_commit": "7cff8f064e6be755baa5b176106f536412ac1805",
+  "baseline_tree": "0e3804efcbc8521f2451d3c4bd91fbebab1e0260",
+  "baseline_tag": "ALGIN_RUNTIME_REFERENCE_2026_12_13",
+  "audited_at": "2026-12-13",
+  "digest_kind": "Git blob SHA from pinned tree; dataset SHA-256 required separately",
+  "reference_sources": [
+    {
+      "path": "analytics/conservative_backtest.py",
+      "git_blob_sha": "73518db3d4011dede1f7519cbb932987673b52f6"
+    },
+    {
+      "path": "analytics/historical_calendar.py",
+      "git_blob_sha": "518ff60392bcda906680cafbda72277c3dae3b36"
+    },
+    {
+      "path": "analytics/historical_candidate_price_paths.py",
+      "git_blob_sha": "c1c5fd0f42e790e949a4921ab75543420385591c"
+    },
+    {
+      "path": "analytics/historical_evidence_gate.py",
+      "git_blob_sha": "98bc160f4d6483245edc8cf6bbf1dc7cc2c4cc76"
+    },
+    {
+      "path": "analytics/historical_nav.py",
+      "git_blob_sha": "200f35f764c3b8af7264636ca976ce4b2512051e"
+    },
+    {
+      "path": "analytics/historical_news_source_probe.py",
+      "git_blob_sha": "ffe59c5cbee579a985d6d47a5ca7b2582606df25"
+    },
+    {
+      "path": "analytics/historical_official_bea_probe.py",
+      "git_blob_sha": "36d8323b7e18b23fb2d90ea5a4c0456e9b720354"
+    },
+    {
+      "path": "analytics/historical_official_bls_probe.py",
+      "git_blob_sha": "65522b57d78e027bee6965ad69d8386a61423a36"
+    },
+    {
+      "path": "analytics/historical_official_fomc_probe.py",
+      "git_blob_sha": "82f08f3692fd9813ddee8c2bab194bebff7ece54"
+    },
+    {
+      "path": "analytics/historical_planned_execution.py",
+      "git_blob_sha": "820c077233feb752719a47b61db376acb905e20e"
+    },
+    {
+      "path": "analytics/historical_quote_execution.py",
+      "git_blob_sha": "ebbcf80dc17a0940cb9e25487a28de14f7e07f62"
+    },
+    {
+      "path": "analytics/historical_realized_ledger.py",
+      "git_blob_sha": "087f1d17a48578c222f710528a75c7a9b4a1a9f0"
+    },
+    {
+      "path": "analytics/historical_sequence.py",
+      "git_blob_sha": "dae95a1b666be645e2e120937bfdd8f87b33115d"
+    },
+    {
+      "path": "analytics/historical_signal_diagnostic.py",
+      "git_blob_sha": "bb09575e8bd96a3394c0c084ab83a9b192e5c873"
+    },
+    {
+      "path": "analytics/historical_tick_csv.py",
+      "git_blob_sha": "2b31d50064ba31559d00e35db179e5e9dc48432f"
+    },
+    {
+      "path": "analytics/performance.py",
+      "git_blob_sha": "505162a9b449dd3592eec02e8f60a678161a1520"
+    },
+    {
+      "path": "analytics/strategy_replay.py",
+      "git_blob_sha": "1ffdc0716ebe3ecf8d142bcd635c797362e04620"
+    },
+    {
+      "path": "analytics/walk_forward.py",
+      "git_blob_sha": "ab29e6e313cedec9dc7efa7552a27e53a2f5c6cf"
+    },
+    {
+      "path": "broker/__init__.py",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "broker/account_instruments.py",
+      "git_blob_sha": "f64d6a1a422111eebbea6fcaaf4e4404fc6457f6"
+    },
+    {
+      "path": "broker/account_reconciler.py",
+      "git_blob_sha": "32e8aa6bee5fc2970f63ee5d6aed43233dc229e9"
+    },
+    {
+      "path": "broker/execution_result.py",
+      "git_blob_sha": "f25be3dab217a5342bcc278a1769ebddcf8bed1e"
+    },
+    {
+      "path": "broker/execution_validation.py",
+      "git_blob_sha": "7760ec6aea47babaa5b4521d1747d68bea2a7269"
+    },
+    {
+      "path": "broker/financial_ledger.py",
+      "git_blob_sha": "d29e0abf84abd51d342c80514218cafe0e6ac220"
+    },
+    {
+      "path": "broker/oanda_v20_contract.py",
+      "git_blob_sha": "a406fbf6e9801b7306b2f27f91ba02c212925056"
+    },
+    {
+      "path": "broker/order_engine.py",
+      "git_blob_sha": "cae3ffb0035df5fedced0f5edd668cb3d3c1babd"
+    },
+    {
+      "path": "broker/practice_close_audit.py",
+      "git_blob_sha": "d634096c5d2dad8b7f257a63ed095b0e17cf17e1"
+    },
+    {
+      "path": "broker/practice_demo_adapter.py",
+      "git_blob_sha": "9ef31cae286d0f12b8cb0c65f3d151ebda392ec7"
+    },
+    {
+      "path": "broker/practice_one_shot_runner.py",
+      "git_blob_sha": "a811ec895994e5b79adcaa9666630da648849507"
+    },
+    {
+      "path": "broker/practice_readonly_probe.py",
+      "git_blob_sha": "8f475cd1cb3a4a0e8e677b36b8d039d0ace3ad3b"
+    },
+    {
+      "path": "broker/practice_transport.py",
+      "git_blob_sha": "82ce912da7f3bf15c7968a79a3f0fe6eeb9344b0"
+    },
+    {
+      "path": "broker/risk_data.py",
+      "git_blob_sha": "cfd88a816e7555630dd8b15d8ed954977dc31b6a"
+    },
+    {
+      "path": "config.py",
+      "git_blob_sha": "e2567338f9f60d193478cfebf3787cb7fcfff468"
+    },
+    {
+      "path": "data/candle_gate.py",
+      "git_blob_sha": "1dcd0f2f8388eb67427452e5ab2fce5f10bafd2c"
+    },
+    {
+      "path": "data/candle_validation.py",
+      "git_blob_sha": "a81346bd1cebeeddc0742eba1122dbd21aaf091e"
+    },
+    {
+      "path": "data/data_handler.py",
+      "git_blob_sha": "67a0c2008a9911f6d11a3a03a819fb1e0e9f4388"
+    },
+    {
+      "path": "data/economic_calendar_fmp.py",
+      "git_blob_sha": "3af6fa530678a6b4995734d0fbcadaffe2dc16d1"
+    },
+    {
+      "path": "data/economic_calendar_showmytrades.py",
+      "git_blob_sha": "2dc865b77aaf5900551d3b9604e2b04578b3ca7b"
+    },
+    {
+      "path": "data/historical_oanda.py",
+      "git_blob_sha": "d54fab30039243118a2e056454f58e62f952f386"
+    },
+    {
+      "path": "data/historical_research_attestation.py",
+      "git_blob_sha": "7eb10c4c117870f188f75640839f894a9383faa1"
+    },
+    {
+      "path": "data/market_sessions.py",
+      "git_blob_sha": "7c158593a1259d4d3a5386308679570c7c6233cc"
+    },
+    {
+      "path": "data/news_filter.py",
+      "git_blob_sha": "67b4ca76d6de854641d2a3192dfb24fda702fbfe"
+    },
+    {
+      "path": "execution/oanda_patch.py",
+      "git_blob_sha": "48e70b2ea2dfaa415d11a069479426ec6c6dc1f5"
+    },
+    {
+      "path": "execution/offline_management_engine.py",
+      "git_blob_sha": "0fb9977e0b3b8c5d35d19e27b20667448c0618eb"
+    },
+    {
+      "path": "execution/order_validation.py",
+      "git_blob_sha": "28f45456b6c917c1f78e9cf7fc1ce7872f568a17"
+    },
+    {
+      "path": "execution/partial_close_engine.py",
+      "git_blob_sha": "50ac07eb647ee1100bd935b503fea71a7f8a3cb8"
+    },
+    {
+      "path": "execution/safety_check.py",
+      "git_blob_sha": "5c88515326ede10f81fbc747cce298ee7ac97fd3"
+    },
+    {
+      "path": "execution/trade_coordinator.py",
+      "git_blob_sha": "f2b9a909530ad8af8c19245ce916b9d1e23e659b"
+    },
+    {
+      "path": "execution/trade_executor.py",
+      "git_blob_sha": "214e02b6af246b6759569118e12e7752de7b65f9"
+    },
+    {
+      "path": "execution/trade_management.py",
+      "git_blob_sha": "365f821e0a00e3f6a646603710f85d54bc6dde55"
+    },
+    {
+      "path": "main.py",
+      "git_blob_sha": "3899051c6130e39c2e61627c0caed256c3c6955f"
+    },
+    {
+      "path": "operations/__init__.py",
+      "git_blob_sha": "4bf2a5e2954f734a1ca1359895f58d67283913c2"
+    },
+    {
+      "path": "operations/audit_archive.py",
+      "git_blob_sha": "61b0bba9b7bbf2d7a8e99c9683175a23a173b357"
+    },
+    {
+      "path": "operations/forward_journal.py",
+      "git_blob_sha": "f312f6adb84b034c435b1435e871bdc21b7bb14a"
+    },
+    {
+      "path": "operations/forward_performance.py",
+      "git_blob_sha": "6fe3086cf214911c7d68b0f0ed355e22183309d9"
+    },
+    {
+      "path": "operations/forward_supervisor.py",
+      "git_blob_sha": "ec0e320bb630e27bf0b2f05a73c80ec4eddfb5db"
+    },
+    {
+      "path": "operations/practice_ci_probe.py",
+      "git_blob_sha": "31c4b5feacd2c2b1f2820aa0d749052ada7e1c35"
+    },
+    {
+      "path": "operations/release_readiness.py",
+      "git_blob_sha": "9fe5fcfbc48e934d79225c31888c8b4bf2ae9875"
+    },
+    {
+      "path": "operations/runtime_audit.py",
+      "git_blob_sha": "a38d6f027ebef95fa0c03e6e3eb0695daa3ec7a6"
+    },
+    {
+      "path": "requirements.txt",
+      "git_blob_sha": "f384eabe6bb9a59dd52087f4c2b229598badb391"
+    },
+    {
+      "path": "risk/cooldown_engine.py",
+      "git_blob_sha": "331990f5a9dddeff33254114c3d56c44f70c6e51"
+    },
+    {
+      "path": "risk/exposure_engine.py",
+      "git_blob_sha": "e80d95a65e4c6fe834820f5cd066b0441e5f6555"
+    },
+    {
+      "path": "risk/reconciled_account.py",
+      "git_blob_sha": "3a46e9b305fd5fafedba7e02c4cf122b11e4214e"
+    },
+    {
+      "path": "risk/risk_engine.py",
+      "git_blob_sha": "3c69496350095a07ff7c50b617c912e5be15abd5"
+    },
+    {
+      "path": "risk/scoring_engine.py",
+      "git_blob_sha": "069a6c1c2154fd0a1af3809eb84c07e0c5fff5cd"
+    },
+    {
+      "path": "risk/trade_lifecycle.py",
+      "git_blob_sha": "df1b0723380a30bf965aa0daf0901fb53b30ac73"
+    },
+    {
+      "path": "risk/trade_plan.py",
+      "git_blob_sha": "fea4a3e5eec1818f7d37e0e5d211ea62d8e0ea00"
+    },
+    {
+      "path": "storage/__init__.py",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "storage/decision_trace.py",
+      "git_blob_sha": "28c7ee7481eece825868a29d387d2f5c1dfeca20"
+    },
+    {
+      "path": "storage/event_log.py",
+      "git_blob_sha": "4aa1bc0b5e94734a4351b65e25ace4b7b01744bc"
+    },
+    {
+      "path": "storage/heartbeat.py",
+      "git_blob_sha": "49834041695fb6f3a04ee6eb504611579bbd1428"
+    },
+    {
+      "path": "storage/intent_journal.py",
+      "git_blob_sha": "df20c1a40c92f9fe4d67cb16ea53201cda5bac8e"
+    },
+    {
+      "path": "storage/lifecycle_state.py",
+      "git_blob_sha": "f2036e062f9e6d15976f5e3d1cf5a4dfe7b18dd1"
+    },
+    {
+      "path": "strategy/atr_engine.py",
+      "git_blob_sha": "1f8f752f5184eebab6d25e38d8d21f6fcc958adb"
+    },
+    {
+      "path": "strategy/breakout_retest.py",
+      "git_blob_sha": "9fa6aa346ffd344f32d3f1757d82da85c695bdb8"
+    },
+    {
+      "path": "strategy/candle_rules.py",
+      "git_blob_sha": "81d189348b5b7a406ab9bf59c080ae430d01bfdc"
+    },
+    {
+      "path": "strategy/ema_engine.py",
+      "git_blob_sha": "6e985a3d6a0a41e6b9bb0f4b3df312b600017c2f"
+    },
+    {
+      "path": "strategy/pattern_filters.py",
+      "git_blob_sha": "42554a2ed58c0cb5b545ed2ec0467c697c704e71"
+    },
+    {
+      "path": "strategy/retest_engine.py",
+      "git_blob_sha": "d181684d3bf4943c79fb067b0af7c03855b1032a"
+    },
+    {
+      "path": "strategy/strategy.py",
+      "git_blob_sha": "ce8e99ca24cae14fc811fb455fa006726e1b52d7"
+    },
+    {
+      "path": "strategy/structure_engine.py",
+      "git_blob_sha": "2a267d6aeb7c6f747599b16bd88002b32c76d465"
+    },
+    {
+      "path": "strategy/trend_engine.py",
+      "git_blob_sha": "deb4529bcb428ef15f14007f21f3396c88cde603"
+    },
+    {
+      "path": "utils/common.py",
+      "git_blob_sha": "cdd858ab6ecf9be94434dc30cf81018345e24aea"
+    },
+    {
+      "path": "utils/indicators.py",
+      "git_blob_sha": "5783c64363436fef90e81bd5c62baf6473d251cf"
+    },
+    {
+      "path": "utils/pip_conversion.py",
+      "git_blob_sha": "b36fe4fe174893e8af3d19763812467b42a06f84"
+    },
+    {
+      "path": "utils/read_retry.py",
+      "git_blob_sha": "06bf3ca2e2f783da7fc13721dabecd8064d87a26"
+    },
+    {
+      "path": "utils/time_tools.py",
+      "git_blob_sha": "b8e6894d5739af35d4ad3cd2fe0e00b241ee74e0"
+    },
+    {
+      "path": "utils/trend_tools.py",
+      "git_blob_sha": "49e64eead6684b437204f42342be64db88e5d301"
+    }
+  ],
+  "broker_order_writes": false,
+  "legacy_replays_used_as_engine": false,
+  "news_data_enabled": false,
+  "execution_environment": "GITHUB_ACTIONS_ONLY",
+  "phase": "A_STATIC_AUDIT",
+  "historical_data_status": "NOT_ACQUIRED",
+  "baseline_performance_status": "NOT_RUN",
+  "holdout_status": "EUR_USD_2023_2026_ALREADY_EXPOSED; FINAL_HOLDOUT_NOT_FROZEN"
+}

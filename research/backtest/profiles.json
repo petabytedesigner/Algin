@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "units": {
+    "risk": "percent of research capital",
+    "margin": "fraction of available margin",
+    "pip_distance": "instrument pips"
+  },
+  "strategy": {
+    "granularity": "M15",
+    "lookback_bars": 200,
+    "minimum_bars": 50,
+    "recent_contiguous_bars": 10,
+    "ema_fast": 20,
+    "ema_slow": 50,
+    "atr_period": 14,
+    "atr_method": "simple mean of last 14 true ranges",
+    "grade_thresholds": {
+      "A": 80,
+      "B": 60,
+      "C": 40,
+      "D": 0
+    },
+    "max_retest_bars": 4,
+    "zone_atr": 0.2,
+    "max_retest_depth": 0.3,
+    "break_buffer_atr": 0.05,
+    "overextension_atr": 1.5,
+    "minimum_stop_pips": 3,
+    "atr_stop_multiple": 1.5,
+    "reward_risk_ratio": 3,
+    "news_data": false
+  },
+  "profiles": {
+    "R0_REFERENCE": {
+      "status": "FROZEN",
+      "risk_grade_a_pct": 1,
+      "risk_grade_b_pct": 0.5,
+      "max_total_risk_pct": 1,
+      "max_instrument_risk_pct": 1,
+      "max_currency_risk_pct": 1,
+      "max_active_trades": 3,
+      "max_grade_a": 2,
+      "max_grade_b": 3,
+      "max_daily_realized_loss_pct": 2,
+      "max_drawdown_pct": 5,
+      "max_consecutive_losses": 3,
+      "loss_streak_policy": "LOCK",
+      "max_margin_fraction": 0.5,
+      "max_spread_pips": 2.5,
+      "entry_price_bound_pips": 2,
+      "signal_max_age_minutes": 45,
+      "quote_max_age_seconds": 20,
+      "cooldown_minutes": 30,
+      "sessions_enabled": true,
+      "duplicate_instrument_block": true,
+      "news_filter": false,
+      "avf": "OFF"
+    },
+    "R1_RESEARCH": {
+      "status": "PROPOSED_FOR_TESTING",
+      "risk_grade_a_pct": 0.75,
+      "risk_grade_b_pct": 0.5,
+      "max_total_risk_pct": 3,
+      "max_instrument_risk_pct": 0.75,
+      "max_currency_risk_pct": 2,
+      "max_active_trades": 4,
+      "max_grade_a": 4,
+      "max_grade_b": 3,
+      "max_daily_realized_loss_pct": 4,
+      "max_drawdown_pct": 10,
+      "loss_streak_policy": "SEPARATE_EXPERIMENT_NOT_APPROVED",
+      "max_consecutive_losses_reference": 3,
+      "max_margin_fraction": 0.5,
+      "max_spread_pips": 2.5,
+      "entry_price_bound_pips": 2,
+      "signal_max_age_minutes": 45,
+      "quote_max_age_seconds": 20,
+      "cooldown_minutes": 30,
+      "sessions_enabled": true,
+      "duplicate_instrument_block": true,
+      "news_filter": false,
+      "avf": "OFF",
+      "max_b_by_a": {
+        "0": 3,
+        "1": 3,
+        "2": 2,
+        "3": 1,
+        "4": 0
+      }
+    }
+  },
+  "research_scenarios": {
+    "SIGNAL_ONLY": {
+      "portfolio_caps": false,
+      "unit_risk_R": 1,
+      "label": "DIAGNOSTIC_ONLY; NOT PORTFOLIO NAV"
+    },
+    "AVF": {
+      "status": "NOT_RUN",
+      "range_reference": "closed bar high-low divided by ATR through prior bar",
+      "thresholds": [
+        2,
+        2.5,
+        3,
+        3.5
+      ],
+      "cooldown_minutes": [
+        15,
+        30,
+        45,
+        60
+      ]
+    },
+    "spread_absolute_pips": [
+      1.5,
+      2,
+      2.5
+    ],
+    "relative_spread_pct": [
+      8,
+      10,
+      12,
+      15
+    ],
+    "entry_bound_pips": [
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "cooldown_minutes": [
+      0,
+      15,
+      30,
+      60
+    ],
+    "currency_cap_pct": [
+      2,
+      2.25,
+      2.5,
+      3
+    ],
+    "atr_stop_multiple": [
+      1.3,
+      1.5,
+      1.7,
+      2
+    ],
+    "minimum_stop_pips": [
+      3,
+      5,
+      6,
+      8
+    ],
+    "signal_age_minutes": [
+      15,
+      20,
+      30,
+      45
+    ],
+    "retest_expiry_bars": [
+      4,
+      6,
+      8
+    ]
+  },
+  "undecided": [
+    "synthetic account currency and initial capital for financial replay (proposed USD 10000, not approved)",
+    "verified historical financing/commission and tradeability proxy",
+    "actual entry/exit slippage assumptions distinct from price bound",
+    "daily reset boundary and TTL reconciliation",
+    "supervised recovery and hard loss lock variants",
+    "protected dataset retention and redistribution permission",
+    "truly independent final holdout",
+    "management HOLD vs BE_PARTIAL (must be reported separately)"
+  ]
+}
