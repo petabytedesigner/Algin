@@ -1,0 +1,25 @@
+name: ALGIN new backtest B — verify pilot receipt
+on:
+  push:
+    branches: [research/algin-backtest-v1-2026-12-13]
+    paths:
+      - 'research/backtest/evidence/verify_b_pilot.py'
+      - '.github/workflows/algin-backtest-b-evidence.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'petabytedesigner/Algin' && github.ref == 'refs/heads/research/algin-backtest-v1-2026-12-13'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Download pinned sanitized receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/petabytedesigner/Algin/actions/artifacts/16692130350/zip > "$RUNNER_TEMP/pilot.zip"
+      - name: Verify archive digest, page receipts and aggregate counts
+        run: python3 research/backtest/evidence/verify_b_pilot.py "$RUNNER_TEMP/pilot.zip"
