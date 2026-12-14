@@ -1,0 +1,206 @@
+{
+  "status": "BOUNDED_BATCH_VERIFIED_ARCHIVED_COVERAGE_UNCERTIFIED",
+  "source": "OANDA_PRACTICE_V20_GET",
+  "failed_initial_catalog_run": 49403420699,
+  "first_run_catalog_error": "CATALOG_HTTP_307",
+  "first_run_data_change": false,
+  "corrected_catalog": "explicit filtered instruments query, no redirect",
+  "successful_run": 49403732784,
+  "tests_passed": 57,
+  "data_commit": "4b280f583faca9dd3d406386daad14709f1ecdad",
+  "data_changes": "15 new files, 3 immutable shards, no modifications to pilot",
+  "main_unchanged": true,
+  "shards": [
+    {
+      "backtest_permitted": false,
+      "broker_writes": false,
+      "data_certified": false,
+      "from": "2016-01-01T00:00:00Z",
+      "granularities": {
+        "M15": {
+          "bytes": 1111017,
+          "logical_sha256": "b683b2200f749e0d9faff6ef6841e7b5c26f68503f4233521bbd7012a1ed3e80",
+          "missing_nominal_open": 188,
+          "missing_outside_observed": 88,
+          "pages": 9,
+          "receipt_sha256": "acc555ba80c752544dcf55aa45418fe02ac99cdde0721eb05558051d83e3d52b",
+          "rows": 24860,
+          "sha256": "9f5c9adc3916cc1573cc8d295689d0be42974a228ca4f317eeb6d0aff16a4033",
+          "status": "ACQUIRED_UNCERTIFIED"
+        },
+        "M5": {
+          "bytes": 2842387,
+          "logical_sha256": "47958ecbe27101fdee5289fd9bb20f7d8968d32d4f5af9772c1166ccd35322d0",
+          "missing_nominal_open": 707,
+          "missing_outside_observed": 264,
+          "pages": 27,
+          "receipt_sha256": "1949ecf0e16b55925ab8675e2cf9cc06d84268d737cbc3f146a0d2fcfe43a2e5",
+          "rows": 74437,
+          "sha256": "d81747a91454ca142af835a8c9fb13a7daf6eceb198967975f99ae068708f201",
+          "status": "ACQUIRED_UNCERTIFIED"
+        }
+      },
+      "group_counts": {
+        "direct_without_any_m5": 0,
+        "full_exact": 24723,
+        "full_group": 24723,
+        "full_mismatch": 0,
+        "m5_group_without_direct_m15": 0,
+        "missing_m5_inside_partial": 143,
+        "partial_group": 137,
+        "partial_missing_nominal_closed": 0,
+        "partial_missing_nominal_open": 143,
+        "partial_observed_exact": 137,
+        "partial_observed_mismatch": 0,
+        "partial_source_rows": 268
+      },
+      "holiday_and_tradeability_verified": false,
+      "instrument": "EUR_USD",
+      "mode": "NEW_SHARD",
+      "news_used": false,
+      "price": "MBA",
+      "provenance": {
+        "code_sha": "0e3357d597edf9b8f50863f2c4d6fb48285fb9d6",
+        "kind": "DIRECT_GET",
+        "pilot_data_commit": null,
+        "workflow_run_id": "49403732784"
+      },
+      "raw_page_hashes_recomputed_on_restore": false,
+      "schema_version": 1,
+      "smooth": false,
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "OBSERVED_PARITY_COVERAGE_UNCERTIFIED",
+      "synthetic_candles": 0,
+      "to_exclusive": "2017-01-01T00:00:00Z",
+      "year": 2016
+    },
+    {
+      "backtest_permitted": false,
+      "broker_writes": false,
+      "data_certified": false,
+      "from": "2019-01-01T00:00:00Z",
+      "granularities": {
+        "M15": {
+          "bytes": 1003559,
+          "logical_sha256": "967147810e0c96e871a9c83d1f9477f8c54417ad0fa0a3cbf94457f3dda36142",
+          "missing_nominal_open": 219,
+          "missing_outside_observed": 96,
+          "pages": 9,
+          "receipt_sha256": "9d66792d54eaef419961f469af4d2b899b0606cd9b7e351f8d3132ce58353a67",
+          "rows": 24838,
+          "sha256": "8b36668acbdb61dda7026c47883a071ec40c8c09f602febb1fe5169569997764",
+          "status": "ACQUIRED_UNCERTIFIED"
+        },
+        "M5": {
+          "bytes": 2509795,
+          "logical_sha256": "7c48f919fa8bb54e44113c41e0ed167c411527877eb70325d22cc4c51fac58a2",
+          "missing_nominal_open": 1186,
+          "missing_outside_observed": 288,
+          "pages": 27,
+          "receipt_sha256": "fa328b12e670310d1c3c30c52d57c073eac3356938b8dbcacda08059704318dd",
+          "rows": 73983,
+          "sha256": "702d0b77772ed515c91d858c7d6a4f1c7ad9d203ced2508eb16a50a604192da2",
+          "status": "ACQUIRED_UNCERTIFIED"
+        }
+      },
+      "group_counts": {
+        "direct_without_any_m5": 0,
+        "full_exact": 24375,
+        "full_group": 24375,
+        "full_mismatch": 0,
+        "m5_group_without_direct_m15": 0,
+        "missing_m5_inside_partial": 531,
+        "partial_group": 463,
+        "partial_missing_nominal_closed": 2,
+        "partial_missing_nominal_open": 529,
+        "partial_observed_exact": 463,
+        "partial_observed_mismatch": 0,
+        "partial_source_rows": 858
+      },
+      "holiday_and_tradeability_verified": false,
+      "instrument": "EUR_USD",
+      "mode": "NEW_SHARD",
+      "news_used": false,
+      "price": "MBA",
+      "provenance": {
+        "code_sha": "0e3357d597edf9b8f50863f2c4d6fb48285fb9d6",
+        "kind": "VERIFIED_PILOT_REUSE",
+        "pilot_data_commit": "7064daa50e914f731c70a02a097b8eb0ff86b875",
+        "workflow_run_id": "49403732784"
+      },
+      "raw_page_hashes_recomputed_on_restore": false,
+      "schema_version": 1,
+      "smooth": false,
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "OBSERVED_PARITY_COVERAGE_UNCERTIFIED",
+      "synthetic_candles": 0,
+      "to_exclusive": "2020-01-01T00:00:00Z",
+      "year": 2019
+    },
+    {
+      "backtest_permitted": false,
+      "broker_writes": false,
+      "data_certified": false,
+      "from": "2016-01-01T00:00:00Z",
+      "granularities": {
+        "M15": {
+          "bytes": 1209138,
+          "logical_sha256": "a7d6e5f0742580901e56282964b37eaf494cc22ffe49cf845b5a25b5f412fbd6",
+          "missing_nominal_open": 192,
+          "missing_outside_observed": 88,
+          "pages": 9,
+          "receipt_sha256": "cc293fcce5c52d593669f6bcb4020bd588452cf96c58caafbba1004b5fd1a296",
+          "rows": 24856,
+          "sha256": "0250fdbe8298876d6481fb8d10f5fcfcb678d84c4f56d698fb5ba45157dddd5c",
+          "status": "ACQUIRED_UNCERTIFIED"
+        },
+        "M5": {
+          "bytes": 3140707,
+          "logical_sha256": "2b004a5e658eedaef7af5f9c7aae19b5a8e16152d4c605cf2d13efe632b57791",
+          "missing_nominal_open": 790,
+          "missing_outside_observed": 264,
+          "pages": 27,
+          "receipt_sha256": "4de158a0c6f75ef9abad81f3a57b99dd4272c1f2627b80f08ac8c869d66e70b1",
+          "rows": 74354,
+          "sha256": "182a0b302495af40d97c837f2bddbbf6497c465170d40b16aa230ace9a26b8a0",
+          "status": "ACQUIRED_UNCERTIFIED"
+        }
+      },
+      "group_counts": {
+        "direct_without_any_m5": 0,
+        "full_exact": 24663,
+        "full_group": 24663,
+        "full_mismatch": 0,
+        "m5_group_without_direct_m15": 0,
+        "missing_m5_inside_partial": 214,
+        "partial_group": 193,
+        "partial_missing_nominal_closed": 0,
+        "partial_missing_nominal_open": 214,
+        "partial_observed_exact": 193,
+        "partial_observed_mismatch": 0,
+        "partial_source_rows": 365
+      },
+      "holiday_and_tradeability_verified": false,
+      "instrument": "GBP_USD",
+      "mode": "NEW_SHARD",
+      "news_used": false,
+      "price": "MBA",
+      "provenance": {
+        "code_sha": "0e3357d597edf9b8f50863f2c4d6fb48285fb9d6",
+        "kind": "DIRECT_GET",
+        "pilot_data_commit": null,
+        "workflow_run_id": "49403732784"
+      },
+      "raw_page_hashes_recomputed_on_restore": false,
+      "schema_version": 1,
+      "smooth": false,
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "OBSERVED_PARITY_COVERAGE_UNCERTIFIED",
+      "synthetic_candles": 0,
+      "to_exclusive": "2017-01-01T00:00:00Z",
+      "year": 2016
+    }
+  ],
+  "data_certified": false,
+  "backtest_permitted": false
+}
