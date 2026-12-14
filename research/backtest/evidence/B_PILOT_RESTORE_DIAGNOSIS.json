@@ -1,0 +1,211 @@
+{
+  "backtest_permitted": false,
+  "broker_writes": false,
+  "data_certified": false,
+  "data_commit": "7064daa50e914f731c70a02a097b8eb0ff86b875",
+  "group_diagnostics": {
+    "counts": {
+      "direct_without_any_m5": 0,
+      "full_exact": 24375,
+      "full_group": 24375,
+      "full_mismatch": 0,
+      "m5_group_without_direct_m15": 0,
+      "missing_m5_inside_partial": 531,
+      "partial_group": 463,
+      "partial_missing_nominal_closed": 2,
+      "partial_missing_nominal_open": 529,
+      "partial_observed_exact": 463,
+      "partial_observed_mismatch": 0,
+      "partial_source_rows": 858
+    },
+    "direct_groups_by_m5_count": {
+      "0": 0,
+      "1": 68,
+      "2": 395,
+      "3": 24375
+    },
+    "missing_positions": {
+      "first": 128,
+      "last": 190,
+      "middle": 213
+    },
+    "partial_group_ny_hours": {
+      "10": 1,
+      "11": 0,
+      "12": 2,
+      "13": 9,
+      "14": 7,
+      "15": 14,
+      "16": 28,
+      "17": 209,
+      "18": 65,
+      "19": 25,
+      "20": 9,
+      "21": 8,
+      "22": 10,
+      "23": 28,
+      "00": 26,
+      "01": 16,
+      "02": 1,
+      "03": 1,
+      "04": 0,
+      "05": 0,
+      "06": 0,
+      "07": 2,
+      "08": 2,
+      "09": 0
+    },
+    "partial_mismatch_by_field": {
+      "ask_close": 0,
+      "ask_high": 0,
+      "ask_low": 0,
+      "ask_open": 0,
+      "bid_close": 0,
+      "bid_high": 0,
+      "bid_low": 0,
+      "bid_open": 0,
+      "mid_close": 0,
+      "mid_high": 0,
+      "mid_low": 0,
+      "mid_open": 0,
+      "volume": 0
+    },
+    "partial_volume_comparison": {
+      "direct_gt_observed": 0,
+      "direct_lt_observed": 0,
+      "equal": 463
+    }
+  },
+  "missing_nominal_open": {
+    "M15": {
+      "holiday_and_tradeability_verified": false,
+      "internal_missing_nominal_open": 123,
+      "internal_missing_ny_hours": {
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 7,
+        "16": 5,
+        "17": 16,
+        "18": 10,
+        "19": 7,
+        "20": 6,
+        "21": 4,
+        "22": 4,
+        "23": 4,
+        "00": 4,
+        "01": 4,
+        "02": 4,
+        "03": 4,
+        "04": 4,
+        "05": 4,
+        "06": 4,
+        "07": 4,
+        "08": 4,
+        "09": 4
+      },
+      "internal_missing_ny_weekdays": {
+        "0": 2,
+        "1": 30,
+        "2": 69,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 22
+      },
+      "longest_nominal_open_missing_run_slots": 96,
+      "outside_observed_missing_nominal_open": 96,
+      "run_length_histogram": {
+        "1": 6,
+        "13+": 2,
+        "2-4": 2,
+        "5-12": 3
+      }
+    },
+    "M5": {
+      "holiday_and_tradeability_verified": false,
+      "internal_missing_nominal_open": 898,
+      "internal_missing_ny_hours": {
+        "10": 13,
+        "11": 12,
+        "12": 14,
+        "13": 24,
+        "14": 20,
+        "15": 41,
+        "16": 45,
+        "17": 291,
+        "18": 99,
+        "19": 49,
+        "20": 30,
+        "21": 22,
+        "22": 22,
+        "23": 46,
+        "00": 39,
+        "01": 28,
+        "02": 13,
+        "03": 13,
+        "04": 12,
+        "05": 12,
+        "06": 12,
+        "07": 15,
+        "08": 14,
+        "09": 12
+      },
+      "internal_missing_ny_weekdays": {
+        "0": 119,
+        "1": 173,
+        "2": 287,
+        "3": 128,
+        "4": 20,
+        "5": 0,
+        "6": 171
+      },
+      "longest_nominal_open_missing_run_slots": 288,
+      "outside_observed_missing_nominal_open": 288,
+      "run_length_histogram": {
+        "1": 384,
+        "13+": 5,
+        "2-4": 62,
+        "5-12": 5
+      }
+    }
+  },
+  "oanda_calls": 0,
+  "partial_exact_is_evidence_compatible_with_no_quote_updates_not_proof": true,
+  "prior_comparison_reproduced": true,
+  "private_data_writes": false,
+  "status": "RESTORE_VERIFIED_COVERAGE_UNCERTIFIED",
+  "synthetic_candles": 0,
+  "verified": {
+    "M15": {
+      "coverage_verified": true,
+      "pages": {
+        "pages": 9,
+        "raw_response_hash_recomputed": false,
+        "rows": 24838
+      },
+      "pin": {
+        "bytes": 1003559,
+        "logical_sha256": "967147810e0c96e871a9c83d1f9477f8c54417ad0fa0a3cbf94457f3dda36142",
+        "rows": 24838,
+        "sha256": "8b36668acbdb61dda7026c47883a071ec40c8c09f602febb1fe5169569997764"
+      }
+    },
+    "M5": {
+      "coverage_verified": true,
+      "pages": {
+        "pages": 27,
+        "raw_response_hash_recomputed": false,
+        "rows": 73983
+      },
+      "pin": {
+        "bytes": 2509795,
+        "logical_sha256": "7c48f919fa8bb54e44113c41e0ed167c411527877eb70325d22cc4c51fac58a2",
+        "rows": 73983,
+        "sha256": "702d0b77772ed515c91d858c7d6a4f1c7ad9d203ced2508eb16a50a604192da2"
+      }
+    }
+  }
+}
