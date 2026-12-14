@@ -8,7 +8,7 @@
     "M15",
     "M5"
   ],
-  "request_id": "bulk-v1-001-earliest-and-pilot-reuse",
+  "request_id": "bulk-v1-002-explicit-catalog-query",
   "shards": [
     {
       "instrument": "EUR_USD",
