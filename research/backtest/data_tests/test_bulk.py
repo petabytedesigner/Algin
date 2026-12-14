@@ -113,3 +113,11 @@ def test_catalog_redirect_never_followed_or_exposes_account():
     with pytest.raises(IngestError,match="^CATALOG_HTTP_307_OTHER_ORIGIN$"):
         bulk.verify_catalog("fake","test",client)
     assert client.calls==1
+
+
+def test_full_grid_only_for_large_batch():
+    grid=[{"instrument":i,"year":y} for i in INSTRUMENTS for y in range(2016,2027)]
+    assert len(grid)==88 and bulk_gate.matrix(req(grid),None)==grid
+    for subset in (grid[:12],grid[:-1]):
+        with pytest.raises(ValueError,match="FULL_GRID_REQUIRED"):
+            bulk_gate.matrix(req(subset),None)
