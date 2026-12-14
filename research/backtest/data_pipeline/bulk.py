@@ -7,6 +7,7 @@ import shutil
 import sys
 from pathlib import Path
 from urllib.request import Request, ProxyHandler, build_opener
+from urllib.parse import urlencode, urlsplit, urljoin
 from urllib.error import HTTPError
 from .oanda_mba import (INSTRUMENTS, ENDPOINT, MAX_RESPONSE_BYTES, MAX_SLOTS, MAX_ATTEMPTS,
     NoRedirect, IngestError, acquire, request_page, parse_time, canonical_json,
@@ -106,7 +107,7 @@ def validate_shard(root,pair,year):
 def verify_catalog(token,account,opener=None):
     require(isinstance(token,str) and token and token.isascii() and not any(c.isspace() for c in token)
             and isinstance(account,str) and re.fullmatch(r"[A-Za-z0-9-]{1,128}",account),"MISSING_OR_INVALID_AUTH")
-    req=Request(ENDPOINT+"/"+account+"/instruments",method="GET",
+    req=Request(ENDPOINT+"/"+account+"/instruments?"+urlencode({"instruments":",".join(INSTRUMENTS)}),method="GET",
                 headers={"Authorization":"Bearer "+token,"Accept":"application/json"})
     client=opener or build_opener(ProxyHandler({}),NoRedirect())
     try:
@@ -120,8 +121,25 @@ def verify_catalog(token,account,opener=None):
         require(len(names)==len(obj["instruments"]) and len(names)==len(set(names))
                 and set(INSTRUMENTS)<=set(names),"BASELINE_INSTRUMENT_UNAVAILABLE")
     except HTTPError as e:
+        # Never follow an authentication-bearing redirect. Classify without exposing URL/account.
+        suffix=""
+        if e.code in (301,302,303,307,308):
+            location=e.headers.get("Location","") if e.headers else ""
+            try:
+                origin=urlsplit(req.full_url)
+                target=urlsplit(urljoin(req.full_url,location))
+                if not location:
+                    suffix="_NO_LOCATION"
+                elif target.scheme != "https" or target.netloc != origin.netloc:
+                    suffix="_OTHER_ORIGIN"
+                elif target.path.rstrip("/") == origin.path.rstrip("/") and target.query==origin.query:
+                    suffix="_SAME_RESOURCE"
+                else:
+                    suffix="_OTHER_RESOURCE"
+            except ValueError:
+                suffix="_INVALID_LOCATION"
         e.close()
-        raise IngestError("CATALOG_HTTP_"+str(e.code)) from None
+        raise IngestError("CATALOG_HTTP_"+str(e.code)+suffix) from None
     except IngestError:
         raise
     except Exception:
