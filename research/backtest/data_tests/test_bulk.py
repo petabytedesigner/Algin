@@ -35,7 +35,10 @@ def test_catalog_fixed_get_and_all_baseline():
         def __init__(self,names): self.names=names
         def open(self,r,timeout):
             assert r.get_method()=="GET"
-            assert r.full_url=="https://api-fxpractice.oanda.com/v3/accounts/test/instruments"
+            from urllib.parse import urlsplit, parse_qs
+            u=urlsplit(r.full_url)
+            assert u.scheme=="https" and u.netloc=="api-fxpractice.oanda.com" and u.path=="/v3/accounts/test/instruments"
+            assert parse_qs(u.query)=={"instruments":[",".join(INSTRUMENTS)]}
             return Response(self.names)
     assert bulk.verify_catalog("fake","test",Client(INSTRUMENTS))
     with pytest.raises(IngestError,match="BASELINE_INSTRUMENT_UNAVAILABLE"):
@@ -96,3 +99,17 @@ def test_reject_partial_or_foreign_shard(monkeypatch,tmp_path):
     with pytest.raises(IngestError,match="SHARD_INCOMPLETE_OR_UNEXPECTED"):
         bulk.run(pair,year)
     assert not calls
+
+
+def test_catalog_redirect_never_followed_or_exposes_account():
+    from urllib.error import HTTPError
+    from io import BytesIO
+    class Client:
+        calls=0
+        def open(self,r,timeout):
+            self.calls+=1
+            raise HTTPError(r.full_url,307,"private",{"Location":"https://other.example/private"},BytesIO(b"private"))
+    client=Client()
+    with pytest.raises(IngestError,match="^CATALOG_HTTP_307_OTHER_ORIGIN$"):
+        bulk.verify_catalog("fake","test",client)
+    assert client.calls==1
