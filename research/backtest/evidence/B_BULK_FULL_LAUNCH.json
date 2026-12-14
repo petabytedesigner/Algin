@@ -1,0 +1,74 @@
+{
+  "status": "FULL_GRID_RUNNING_NOT_COMPLETE",
+  "workflow_run_id": 49404535527,
+  "request_commit": "6ca726e9550ecd493aa501babfae05c61771b933",
+  "authorized_shards": 88,
+  "synthetic_tests_passed": 58,
+  "initial_verified_shards": 3,
+  "verified_cross_run_resume": {
+    "backtest_permitted": false,
+    "broker_writes": false,
+    "data_certified": false,
+    "from": "2016-01-01T00:00:00Z",
+    "granularities": {
+      "M15": {
+        "bytes": 1111017,
+        "logical_sha256": "b683b2200f749e0d9faff6ef6841e7b5c26f68503f4233521bbd7012a1ed3e80",
+        "missing_nominal_open": 188,
+        "missing_outside_observed": 88,
+        "pages": 9,
+        "receipt_sha256": "acc555ba80c752544dcf55aa45418fe02ac99cdde0721eb05558051d83e3d52b",
+        "rows": 24860,
+        "sha256": "9f5c9adc3916cc1573cc8d295689d0be42974a228ca4f317eeb6d0aff16a4033",
+        "status": "ACQUIRED_UNCERTIFIED"
+      },
+      "M5": {
+        "bytes": 2842387,
+        "logical_sha256": "47958ecbe27101fdee5289fd9bb20f7d8968d32d4f5af9772c1166ccd35322d0",
+        "missing_nominal_open": 707,
+        "missing_outside_observed": 264,
+        "pages": 27,
+        "receipt_sha256": "1949ecf0e16b55925ab8675e2cf9cc06d84268d737cbc3f146a0d2fcfe43a2e5",
+        "rows": 74437,
+        "sha256": "d81747a91454ca142af835a8c9fb13a7daf6eceb198967975f99ae068708f201",
+        "status": "ACQUIRED_UNCERTIFIED"
+      }
+    },
+    "group_counts": {
+      "direct_without_any_m5": 0,
+      "full_exact": 24723,
+      "full_group": 24723,
+      "full_mismatch": 0,
+      "m5_group_without_direct_m15": 0,
+      "missing_m5_inside_partial": 143,
+      "partial_group": 137,
+      "partial_missing_nominal_closed": 0,
+      "partial_missing_nominal_open": 143,
+      "partial_observed_exact": 137,
+      "partial_observed_mismatch": 0,
+      "partial_source_rows": 268
+    },
+    "holiday_and_tradeability_verified": false,
+    "instrument": "EUR_USD",
+    "mode": "REUSED_VERIFIED",
+    "news_used": false,
+    "price": "MBA",
+    "provenance": {
+      "code_sha": "0e3357d597edf9b8f50863f2c4d6fb48285fb9d6",
+      "kind": "DIRECT_GET",
+      "pilot_data_commit": null,
+      "workflow_run_id": "49403732784"
+    },
+    "raw_page_hashes_recomputed_on_restore": false,
+    "schema_version": 1,
+    "smooth": false,
+    "source": "OANDA_PRACTICE_V20_GET",
+    "status": "OBSERVED_PARITY_COVERAGE_UNCERTIFIED",
+    "synthetic_candles": 0,
+    "to_exclusive": "2017-01-01T00:00:00Z",
+    "year": 2016
+  },
+  "source": "OANDA_PRACTICE_V20_GET",
+  "data_certified": false,
+  "backtest_permitted": false
+}
