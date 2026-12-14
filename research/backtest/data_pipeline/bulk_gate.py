@@ -22,7 +22,7 @@ def matrix(raw,prior):
     if prior is not None and json.loads(prior)["request_id"]==req["request_id"]:
         raise ValueError("BULK_ID_REUSED")
     shards=req["shards"]
-    if not isinstance(shards,list) or not 1<=len(shards)<=11:
+    if not isinstance(shards,list) or not 1<=len(shards)<=88:
         raise ValueError("INVALID_BATCH_SIZE")
     seen=set()
     for shard in shards:
@@ -33,6 +33,9 @@ def matrix(raw,prior):
         if key in seen:
             raise ValueError("DUPLICATE_SHARD")
         seen.add(key)
+    # Small targeted batches or the exact frozen full baseline grid only.
+    if len(shards)>11 and seen!={(instrument,year) for instrument in INSTRUMENTS for year in range(2016,2027)}:
+        raise ValueError("FULL_GRID_REQUIRED")
     return shards
 
 def main():
