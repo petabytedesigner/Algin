@@ -1,0 +1,55 @@
+{
+  "backtest_permitted": false,
+  "broker_writes": false,
+  "by_kind": {
+    "M15_GAP": {
+      "attempts": 13,
+      "changed_overlap": 0,
+      "changed_windows": 0,
+      "expected_rows": 22,
+      "identical_windows": 13,
+      "missing_from_reprobe": 0,
+      "new_in_reprobe": 0,
+      "returned_rows": 22,
+      "windows": 13
+    },
+    "M5_PARTIAL_SAMPLE": {
+      "attempts": 12,
+      "changed_overlap": 0,
+      "changed_windows": 0,
+      "expected_rows": 23,
+      "identical_windows": 12,
+      "missing_from_reprobe": 0,
+      "new_in_reprobe": 0,
+      "returned_rows": 23,
+      "windows": 12
+    }
+  },
+  "data_certified": false,
+  "data_commit": "7064daa50e914f731c70a02a097b8eb0ff86b875",
+  "holiday_and_tradeability_verified": false,
+  "m15_nominal_open_missing_slots_by_ny_date": {
+    "2018-12-31": 20,
+    "2019-01-01": 68,
+    "2019-02-18": 1,
+    "2019-05-27": 1,
+    "2019-07-07": 1,
+    "2019-09-29": 1,
+    "2019-10-20": 13,
+    "2019-11-05": 2,
+    "2019-12-08": 6,
+    "2019-12-22": 1,
+    "2019-12-24": 28,
+    "2019-12-25": 69,
+    "2019-12-31": 8
+  },
+  "snapshot_writes": false,
+  "status": "REPROBE_MATCHED",
+  "windows": 25,
+  "workflow_run_id": 49399119523,
+  "workflow_job_id": 152043726220,
+  "algin_commit": "eda786e646c3638dc8644f6d17744b818ad020cc",
+  "synthetic_tests_passed": 50,
+  "scope": "EUR_USD 2019 direct OANDA M15/M5 pilot only",
+  "interpretation": "All 13 M15 nominal-open missing runs (including boundary gaps) and 12 deterministically sampled partial M5 groups reproduced exactly in narrow GET requests. No new, missing, or changed rows versus the pinned snapshot. This supports source-consistent absence, but does not prove holiday schedules, tradeability, or intrabar paths. No imputation. Not a dataset certificate or backtest authorization."
+}
