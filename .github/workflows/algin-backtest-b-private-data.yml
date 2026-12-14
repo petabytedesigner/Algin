@@ -1,0 +1,112 @@
+name: ALGIN private Data — M5 and M15 pilot
+on:
+  push:
+    branches: [research/algin-backtest-v1-2026-12-13]
+    paths:
+      - 'research/backtest/data_pipeline/**'
+      - 'research/backtest/data_tests/**'
+      - 'research/backtest/requests/pilot-2019.json'
+      - '.github/workflows/algin-backtest-b-private-data.yml'
+permissions:
+  contents: read
+concurrency:
+  group: algin-private-data-pilot
+  cancel-in-progress: false
+jobs:
+  unit:
+    if: github.repository == 'petabytedesigner/Algin' && github.ref == 'refs/heads/research/algin-backtest-v1-2026-12-13'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      requested: ${{ steps.gate.outputs.requested }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - run: python -m pip install --no-deps -r research/backtest/data_pipeline/requirements.txt
+      - name: Synthetic tests only
+        working-directory: research/backtest
+        run: python -m pytest -q data_tests
+      - name: Check newly authorized request (no secrets)
+        id: gate
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: python -m research.backtest.data_pipeline.request_gate
+  real-pilot:
+    needs: unit
+    if: github.repository == 'petabytedesigner/Algin' && github.ref == 'refs/heads/research/algin-backtest-v1-2026-12-13' && needs.unit.outputs.requested == 'true' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - run: python -m pip install --no-deps -r research/backtest/data_pipeline/requirements.txt
+      - name: Verify destination and check out private storage outside public workspace
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GH_PROMPT_DISABLED: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$GH_TOKEN" || { echo "BLOCKED: DATA_REPO_TOKEN_MISSING"; exit 3; }
+          test "$(gh api repos/petabytedesigner/Data --jq 'select(.id == 1495404540 and .private == true and .full_name == "petabytedesigner/Data" and .permissions.push == true) | .id')" = 1495404540
+          dest="$RUNNER_TEMP/algin-data-private"
+          test ! -e "$dest" && test ! -L "$dest"
+          gh auth setup-git --hostname github.com
+          git clone --quiet --no-tags --single-branch --branch main https://github.com/petabytedesigner/Data.git "$dest"
+          test "$(git -C "$dest" config --get remote.origin.url)" = https://github.com/petabytedesigner/Data.git
+          test ! -e "$dest/snapshots/pilot/EUR_USD/2019" && test ! -L "$dest/snapshots/pilot/EUR_USD/2019"
+          for part in snapshots snapshots/pilot snapshots/pilot/EUR_USD; do
+            test ! -L "$dest/$part"
+          done
+          echo "DATA_REPO_PRIVATE_VERIFIED=true" >> "$GITHUB_ENV"
+      - name: OANDA Practice GET-only EUR_USD M15 and M5 for 2019
+        env:
+          OANDA_API_TOKEN: ${{ secrets.OANDA }}
+          OANDA_ACCOUNT_ID: ${{ secrets.OANDA_ACCOUNT_ID }}
+          OANDA_STORAGE_AUTHORIZED: 'true'
+        run: |
+          umask 077
+          python -m research.backtest.data_pipeline.pilot --staging "$RUNNER_TEMP/algin-oanda-staging" --out "$RUNNER_TEMP/algin-data-private/snapshots/pilot/EUR_USD/2019"
+      - name: Recheck destination and publish only immutable snapshot to Data
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GH_PROMPT_DISABLED: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(gh api repos/petabytedesigner/Data --jq 'select(.id == 1495404540 and .private == true and .full_name == "petabytedesigner/Data" and .permissions.push == true) | .id')" = 1495404540
+          dest="$RUNNER_TEMP/algin-data-private"
+          test "$(git -C "$dest" config --get remote.origin.url)" = https://github.com/petabytedesigner/Data.git
+          cd "$dest"
+          git add -- snapshots/pilot/EUR_USD/2019/M15.parquet snapshots/pilot/EUR_USD/2019/M5.parquet snapshots/pilot/EUR_USD/2019/M15.receipt.json snapshots/pilot/EUR_USD/2019/M5.receipt.json snapshots/pilot/EUR_USD/2019/comparison.json
+          test "$(git diff --cached --name-only | wc -l)" -eq 5
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Record private uncertified EUR_USD 2019 M5/M15 pilot"
+          git push --quiet origin HEAD:refs/heads/main
+      - name: Enforce aggregation parity gate (never certify coverage)
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"algin-data-private/snapshots/pilot/EUR_USD/2019/comparison.json"
+          r=json.loads(p.read_text())
+          if r["comparison"]["status"]!="EXACT_MATCH":
+              raise SystemExit("PARITY_NOT_PROVEN: private data quarantined")
+          print("EXACT_MATCH; market coverage remains uncertified")
+          PY
+      - name: Remove runner-only staging and private checkout
+        if: always()
+        run: |
+          rm -rf -- "$RUNNER_TEMP/algin-oanda-staging" "$RUNNER_TEMP/algin-data-private"
