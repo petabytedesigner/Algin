@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED_UNIVERSE_NOT_TRADE_AUTHORIZATION",
+  "history": {
+    "from": "2016-01-01T00:00:00Z",
+    "cutoff": "last_complete_candle_in_2026_at_frozen_run",
+    "development": "2016–2021",
+    "validation": "2022–2024",
+    "final_proposed": "2025–2026",
+    "holdout_note": "EUR_USD 2023–2026 previously accessed; independent final holdout not frozen"
+  },
+  "data": {
+    "native": [
+      "M5",
+      "M15"
+    ],
+    "derived_candidate": [
+      "M30",
+      "H1",
+      "H2",
+      "H4"
+    ],
+    "M1": "OUT_OF_INITIAL_SCOPE",
+    "price": "MBA",
+    "smooth": false,
+    "source": "OANDA_PRACTICE",
+    "news": false
+  },
+  "instrument_groups": [
+    {
+      "group": "FX_BASELINE",
+      "candidates": [
+        "EUR_USD",
+        "GBP_USD",
+        "USD_JPY",
+        "USD_CAD",
+        "AUD_USD",
+        "NZD_USD",
+        "GBP_JPY",
+        "EUR_JPY"
+      ]
+    },
+    {
+      "group": "FX_ADDITIONAL",
+      "candidates": [
+        "USD_CHF",
+        "EUR_GBP",
+        "AUD_JPY",
+        "CAD_JPY",
+        "EUR_CHF",
+        "EUR_AUD",
+        "GBP_CAD"
+      ]
+    },
+    {
+      "group": "INDICES",
+      "candidates": [
+        "NAS100",
+        "SPX500",
+        "US30",
+        "GER40",
+        "UK100",
+        "JP225",
+        "EU50",
+        "FRA40"
+      ]
+    },
+    {
+      "group": "METALS",
+      "candidates": [
+        "XAU/USD",
+        "XAG/USD"
+      ]
+    },
+    {
+      "group": "ENERGY",
+      "candidates": [
+        "WTI",
+        "Brent"
+      ]
+    },
+    {
+      "group": "CRYPTO",
+      "candidates": [
+        "BTC/USD",
+        "ETH/USD"
+      ]
+    }
+  ],
+  "non_fx_api_symbols": "UNVERIFIED; map exact names using account instrument catalog",
+  "pilot": {
+    "instrument": "EUR_USD",
+    "year": 2019,
+    "granularities": [
+      "M15",
+      "M5"
+    ],
+    "market_coverage_certification": false
+  },
+  "full_harvest": "BLOCKED_PENDING_REAL_PILOT_STORAGE_AUTHORIZATION_CATALOG_AND_VALIDATION"
+}
