@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "owner_confirmed_storage": true,
+  "source": "OANDA_PRACTICE_V20_GET",
+  "destination": "petabytedesigner/Data",
+  "cutoff_exclusive": "2026-12-14T00:00:00Z",
+  "granularities": [
+    "M15",
+    "M5"
+  ],
+  "request_id": "bulk-v1-001-earliest-and-pilot-reuse",
+  "shards": [
+    {
+      "instrument": "EUR_USD",
+      "year": 2016
+    },
+    {
+      "instrument": "EUR_USD",
+      "year": 2019
+    },
+    {
+      "instrument": "GBP_USD",
+      "year": 2016
+    }
+  ]
+}
