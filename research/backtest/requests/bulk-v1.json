@@ -8,7 +8,7 @@
     "M15",
     "M5"
   ],
-  "request_id": "bulk-v1-002-explicit-catalog-query",
+  "request_id": "bulk-v1-003-complete-baseline-grid",
   "shards": [
     {
       "instrument": "EUR_USD",
@@ -16,11 +16,351 @@
     },
     {
       "instrument": "EUR_USD",
+      "year": 2017
+    },
+    {
+      "instrument": "EUR_USD",
+      "year": 2018
+    },
+    {
+      "instrument": "EUR_USD",
       "year": 2019
+    },
+    {
+      "instrument": "EUR_USD",
+      "year": 2020
+    },
+    {
+      "instrument": "EUR_USD",
+      "year": 2021
+    },
+    {
+      "instrument": "EUR_USD",
+      "year": 2022
+    },
+    {
+      "instrument": "EUR_USD",
+      "year": 2023
+    },
+    {
+      "instrument": "EUR_USD",
+      "year": 2024
+    },
+    {
+      "instrument": "EUR_USD",
+      "year": 2025
+    },
+    {
+      "instrument": "EUR_USD",
+      "year": 2026
     },
     {
       "instrument": "GBP_USD",
       "year": 2016
+    },
+    {
+      "instrument": "GBP_USD",
+      "year": 2017
+    },
+    {
+      "instrument": "GBP_USD",
+      "year": 2018
+    },
+    {
+      "instrument": "GBP_USD",
+      "year": 2019
+    },
+    {
+      "instrument": "GBP_USD",
+      "year": 2020
+    },
+    {
+      "instrument": "GBP_USD",
+      "year": 2021
+    },
+    {
+      "instrument": "GBP_USD",
+      "year": 2022
+    },
+    {
+      "instrument": "GBP_USD",
+      "year": 2023
+    },
+    {
+      "instrument": "GBP_USD",
+      "year": 2024
+    },
+    {
+      "instrument": "GBP_USD",
+      "year": 2025
+    },
+    {
+      "instrument": "GBP_USD",
+      "year": 2026
+    },
+    {
+      "instrument": "USD_JPY",
+      "year": 2016
+    },
+    {
+      "instrument": "USD_JPY",
+      "year": 2017
+    },
+    {
+      "instrument": "USD_JPY",
+      "year": 2018
+    },
+    {
+      "instrument": "USD_JPY",
+      "year": 2019
+    },
+    {
+      "instrument": "USD_JPY",
+      "year": 2020
+    },
+    {
+      "instrument": "USD_JPY",
+      "year": 2021
+    },
+    {
+      "instrument": "USD_JPY",
+      "year": 2022
+    },
+    {
+      "instrument": "USD_JPY",
+      "year": 2023
+    },
+    {
+      "instrument": "USD_JPY",
+      "year": 2024
+    },
+    {
+      "instrument": "USD_JPY",
+      "year": 2025
+    },
+    {
+      "instrument": "USD_JPY",
+      "year": 2026
+    },
+    {
+      "instrument": "AUD_USD",
+      "year": 2016
+    },
+    {
+      "instrument": "AUD_USD",
+      "year": 2017
+    },
+    {
+      "instrument": "AUD_USD",
+      "year": 2018
+    },
+    {
+      "instrument": "AUD_USD",
+      "year": 2019
+    },
+    {
+      "instrument": "AUD_USD",
+      "year": 2020
+    },
+    {
+      "instrument": "AUD_USD",
+      "year": 2021
+    },
+    {
+      "instrument": "AUD_USD",
+      "year": 2022
+    },
+    {
+      "instrument": "AUD_USD",
+      "year": 2023
+    },
+    {
+      "instrument": "AUD_USD",
+      "year": 2024
+    },
+    {
+      "instrument": "AUD_USD",
+      "year": 2025
+    },
+    {
+      "instrument": "AUD_USD",
+      "year": 2026
+    },
+    {
+      "instrument": "USD_CAD",
+      "year": 2016
+    },
+    {
+      "instrument": "USD_CAD",
+      "year": 2017
+    },
+    {
+      "instrument": "USD_CAD",
+      "year": 2018
+    },
+    {
+      "instrument": "USD_CAD",
+      "year": 2019
+    },
+    {
+      "instrument": "USD_CAD",
+      "year": 2020
+    },
+    {
+      "instrument": "USD_CAD",
+      "year": 2021
+    },
+    {
+      "instrument": "USD_CAD",
+      "year": 2022
+    },
+    {
+      "instrument": "USD_CAD",
+      "year": 2023
+    },
+    {
+      "instrument": "USD_CAD",
+      "year": 2024
+    },
+    {
+      "instrument": "USD_CAD",
+      "year": 2025
+    },
+    {
+      "instrument": "USD_CAD",
+      "year": 2026
+    },
+    {
+      "instrument": "NZD_USD",
+      "year": 2016
+    },
+    {
+      "instrument": "NZD_USD",
+      "year": 2017
+    },
+    {
+      "instrument": "NZD_USD",
+      "year": 2018
+    },
+    {
+      "instrument": "NZD_USD",
+      "year": 2019
+    },
+    {
+      "instrument": "NZD_USD",
+      "year": 2020
+    },
+    {
+      "instrument": "NZD_USD",
+      "year": 2021
+    },
+    {
+      "instrument": "NZD_USD",
+      "year": 2022
+    },
+    {
+      "instrument": "NZD_USD",
+      "year": 2023
+    },
+    {
+      "instrument": "NZD_USD",
+      "year": 2024
+    },
+    {
+      "instrument": "NZD_USD",
+      "year": 2025
+    },
+    {
+      "instrument": "NZD_USD",
+      "year": 2026
+    },
+    {
+      "instrument": "EUR_JPY",
+      "year": 2016
+    },
+    {
+      "instrument": "EUR_JPY",
+      "year": 2017
+    },
+    {
+      "instrument": "EUR_JPY",
+      "year": 2018
+    },
+    {
+      "instrument": "EUR_JPY",
+      "year": 2019
+    },
+    {
+      "instrument": "EUR_JPY",
+      "year": 2020
+    },
+    {
+      "instrument": "EUR_JPY",
+      "year": 2021
+    },
+    {
+      "instrument": "EUR_JPY",
+      "year": 2022
+    },
+    {
+      "instrument": "EUR_JPY",
+      "year": 2023
+    },
+    {
+      "instrument": "EUR_JPY",
+      "year": 2024
+    },
+    {
+      "instrument": "EUR_JPY",
+      "year": 2025
+    },
+    {
+      "instrument": "EUR_JPY",
+      "year": 2026
+    },
+    {
+      "instrument": "GBP_JPY",
+      "year": 2016
+    },
+    {
+      "instrument": "GBP_JPY",
+      "year": 2017
+    },
+    {
+      "instrument": "GBP_JPY",
+      "year": 2018
+    },
+    {
+      "instrument": "GBP_JPY",
+      "year": 2019
+    },
+    {
+      "instrument": "GBP_JPY",
+      "year": 2020
+    },
+    {
+      "instrument": "GBP_JPY",
+      "year": 2021
+    },
+    {
+      "instrument": "GBP_JPY",
+      "year": 2022
+    },
+    {
+      "instrument": "GBP_JPY",
+      "year": 2023
+    },
+    {
+      "instrument": "GBP_JPY",
+      "year": 2024
+    },
+    {
+      "instrument": "GBP_JPY",
+      "year": 2025
+    },
+    {
+      "instrument": "GBP_JPY",
+      "year": 2026
     }
   ]
 }
