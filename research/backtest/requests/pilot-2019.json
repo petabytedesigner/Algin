@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "owner_confirmed_storage": true,
+  "instrument": "EUR_USD",
+  "from": "2019-01-01T00:00:00Z",
+  "to_exclusive": "2020-01-01T00:00:00Z",
+  "granularities": [
+    "M15",
+    "M5"
+  ],
+  "destination": "petabytedesigner/Data",
+  "request_id": "owner-confirmed-eurusd-2019-mba-01"
+}
