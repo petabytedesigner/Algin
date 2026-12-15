@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "PREREGISTERED_DEVELOPMENT_ONLY",
+  "trial_id": "H2_RETEST_DEPTH_60_2016_2021",
+  "diagnostic": "H1_COMPOSITE_GATE_MEASUREMENT",
+  "base_trial": "F_BASELINE_V1_DEVELOPMENT_2016_2021",
+  "base_commit": "534ebb1b9443484d7421a10297b031bdf2d8f1fc",
+  "base_aggregate_sha256": "63b073d9227f791aef7388e9a223ee89f4328dd0160107a69b5263317ba10ae3",
+  "base_trace_sha256": "4ad1283c6d29ef1c8e2e42531fb2820eaf8d2b2660cc271e061ecbde49c705e4",
+  "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+  "scope": {
+    "from_utc": "2016-01-01T00:00:00+00:00",
+    "to_exclusive_utc": "2022-01-01T00:00:00+00:00",
+    "granularity": "M15",
+    "pairs": [
+      "EUR_USD",
+      "GBP_USD",
+      "USD_JPY",
+      "AUD_USD",
+      "USD_CAD",
+      "NZD_USD",
+      "EUR_JPY",
+      "GBP_JPY"
+    ]
+  },
+  "cost_scenario": "BASE_MODEL",
+  "execution_profile": "R0_REFERENCE",
+  "mode": "SIGNAL_ONLY_DEVELOPMENT",
+  "management": "FULL_SL_TP",
+  "statistics": {
+    "seed": 187,
+    "draws": 5000,
+    "confidence": 0.95
+  },
+  "publication": "PUBLIC_AGGREGATES_PRIVATE_EPHEMERAL",
+  "single_factor": {
+    "name": "max_retest_depth_fraction_of_full_zone",
+    "baseline": 0.3,
+    "variant": 0.6,
+    "gates": [
+      "BreakoutRetest",
+      "RetestEngine"
+    ],
+    "rationale": "50% reaches the pivot; 60% permits 0.04 ATR beyond it at fixed zone halfwidth 0.20 ATR; predefined geometry, not selected by measured return."
+  },
+  "hypothesis": "Allowing an actual pivot test increases structurally eligible retests; score and entry friction may prevent improvement. More signals alone are not a successful result.",
+  "success_rule": "Descriptive only. Require >=300 independent trades, net expectancy >0.15R, PF >1.2, positive >=70% years and >=60% pairs plus future robustness and untouched holdout before adoption; no adoption in this trial.",
+  "g_variants_adopted": false,
+  "news_used": false,
+  "validation_final_authorized": false,
+  "portfolio_variant_authorized": false,
+  "operational_code_changes_authorized": false
+}
