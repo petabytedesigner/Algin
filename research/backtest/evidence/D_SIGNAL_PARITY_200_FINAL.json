@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "status": "VERIFIED_EXACT_PARITY_ON_200_COMPLETED_BAR_RESEARCH_CONTRACT",
+  "workflow_run_id": 49582079641,
+  "workflow_commit": "ec919b93088a080e67264771f32c9f2a356e5872",
+  "synthetic_job_id": 152675953372,
+  "tests_passed": 87,
+  "source_operational_commit": "7cff8f064e6be755baa5b176106f536412ac1805",
+  "pinned_data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+  "development_year": 2019,
+  "instrument": "EUR_USD",
+  "window_completed_bars": 200,
+  "totals": {
+    "bars": 24838,
+    "directions": 49676,
+    "mismatches": 0,
+    "scan": {
+      "DIRECTIONAL_EVALUATION": 24314,
+      "M15_INVALID": 524
+    },
+    "funnel": {
+      "BREAKOUT_RETEST_MISSING": 7975,
+      "CANDLE_DIRECTION": 10177,
+      "GRADE_NOT_TRADEABLE": 33,
+      "M15_INVALID": 1048,
+      "OBSERVE_ONLY": 9,
+      "PATTERN_REJECTED": 3,
+      "RETEST_INVALID": 5,
+      "SCORE_BELOW_THRESHOLD": 3,
+      "TREND_OR_RESET": 30423
+    },
+    "funnel_by_direction": {
+      "LONG": {
+        "BREAKOUT_RETEST_MISSING": 3935,
+        "CANDLE_DIRECTION": 4897,
+        "GRADE_NOT_TRADEABLE": 17,
+        "M15_INVALID": 524,
+        "OBSERVE_ONLY": 6,
+        "PATTERN_REJECTED": 2,
+        "RETEST_INVALID": 3,
+        "SCORE_BELOW_THRESHOLD": 3,
+        "TREND_OR_RESET": 15451
+      },
+      "SHORT": {
+        "BREAKOUT_RETEST_MISSING": 4040,
+        "CANDLE_DIRECTION": 5280,
+        "GRADE_NOT_TRADEABLE": 16,
+        "M15_INVALID": 524,
+        "OBSERVE_ONLY": 3,
+        "RETEST_INVALID": 2,
+        "TREND_OR_RESET": 14972,
+        "PATTERN_REJECTED": 1
+      }
+    },
+    "observed_grades": {
+      "B": 9
+    },
+    "scored_grades": {
+      "B": 9,
+      "C": 33,
+      "D": 3
+    },
+    "selected_by_direction_grade": {
+      "LONG_B": 6,
+      "SHORT_B": 3
+    },
+    "selected": 9,
+    "duplicates_within_quarters": 0,
+    "prefix": 12417,
+    "ref_seconds": 82.59573999999999,
+    "fast_seconds": 0.661422,
+    "fast_full_calls": 53,
+    "speedup": 124.87600956726567
+  },
+  "quarters": [
+    {
+      "job_id": 152676248483,
+      "all_evaluated_grades": {
+        "B": 2,
+        "C": 7,
+        "D": 1
+      },
+      "backtest_permitted": false,
+      "bars_compared": 6059,
+      "broker_calls": false,
+      "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "determinism_pass": true,
+      "direction_funnel": {
+        "LONG": {
+          "BREAKOUT_RETEST_MISSING": 937,
+          "CANDLE_DIRECTION": 1118,
+          "GRADE_NOT_TRADEABLE": 4,
+          "M15_INVALID": 135,
+          "OBSERVE_ONLY": 1,
+          "PATTERN_REJECTED": 1,
+          "RETEST_INVALID": 1,
+          "SCORE_BELOW_THRESHOLD": 1,
+          "TREND_OR_RESET": 3861
+        },
+        "SHORT": {
+          "BREAKOUT_RETEST_MISSING": 1019,
+          "CANDLE_DIRECTION": 1374,
+          "GRADE_NOT_TRADEABLE": 3,
+          "M15_INVALID": 135,
+          "OBSERVE_ONLY": 1,
+          "RETEST_INVALID": 1,
+          "TREND_OR_RESET": 3526
+        }
+      },
+      "direction_records": 12118,
+      "duplicate_selected_setup_ids_within_quarter": 0,
+      "engine_speedup": 131.848,
+      "fast_full_strategy_calls": 13,
+      "fast_seconds": 0.157385,
+      "fast_trace_sha256": "4f682a5ae1bc277034f216b566839f4ee4367fc77cdc88d0f950a80632154e54",
+      "file_signatures": {
+        "2018": {
+          "logical_sha256": "b91e95745a1e27b323904761ef937e285af057eceab5d6e6f835caa9b0a8961b",
+          "rows": 24863,
+          "sha256": "b967e71a8cefc0e7d7c58620900468e90efdfbc53a00fb519dea01f33b47c717"
+        },
+        "2019": {
+          "logical_sha256": "967147810e0c96e871a9c83d1f9477f8c54417ad0fa0a3cbf94457f3dda36142",
+          "rows": 24838,
+          "sha256": "8b36668acbdb61dda7026c47883a071ec40c8c09f602febb1fe5169569997764"
+        }
+      },
+      "from_utc": "2019-01-01T00:00:00+00:00",
+      "instrument": "EUR_USD",
+      "mismatches": 0,
+      "news_used": false,
+      "observed_grades": {
+        "B": 2
+      },
+      "operational_commit": "7cff8f064e6be755baa5b176106f536412ac1805",
+      "performance_results_computed": false,
+      "portfolio_and_execution_not_evaluated": true,
+      "prefix_bars_checked": 3029,
+      "prefix_pass": true,
+      "prefix_sha256": "bb6421cb636ab853f0fe06f1d7d8a7700d94def4b2c0e529e6ef46609ae6ae64",
+      "quarter": 1,
+      "reference_seconds": 20.750904,
+      "reference_trace_sha256": "4f682a5ae1bc277034f216b566839f4ee4367fc77cdc88d0f950a80632154e54",
+      "scan_funnel": {
+        "DIRECTIONAL_EVALUATION": 5924,
+        "M15_INVALID": 135
+      },
+      "selected_by_direction_grade": {
+        "LONG_B": 1,
+        "SHORT_B": 1
+      },
+      "selected_signals": 2,
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "EXACT_SIGNAL_AND_TRACE_PARITY",
+      "to_exclusive_utc": "2019-04-01T00:00:00+00:00",
+      "warmup_bars": 199,
+      "year": 2019
+    },
+    {
+      "job_id": 152676248411,
+      "all_evaluated_grades": {
+        "B": 3,
+        "C": 10
+      },
+      "backtest_permitted": false,
+      "bars_compared": 6239,
+      "broker_calls": false,
+      "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "determinism_pass": true,
+      "direction_funnel": {
+        "LONG": {
+          "BREAKOUT_RETEST_MISSING": 1057,
+          "CANDLE_DIRECTION": 1272,
+          "GRADE_NOT_TRADEABLE": 5,
+          "M15_INVALID": 126,
+          "OBSERVE_ONLY": 3,
+          "PATTERN_REJECTED": 1,
+          "TREND_OR_RESET": 3775
+        },
+        "SHORT": {
+          "BREAKOUT_RETEST_MISSING": 984,
+          "CANDLE_DIRECTION": 1271,
+          "GRADE_NOT_TRADEABLE": 5,
+          "M15_INVALID": 126,
+          "RETEST_INVALID": 1,
+          "TREND_OR_RESET": 3852
+        }
+      },
+      "direction_records": 12478,
+      "duplicate_selected_setup_ids_within_quarter": 0,
+      "engine_speedup": 119.125,
+      "fast_full_strategy_calls": 15,
+      "fast_seconds": 0.173568,
+      "fast_trace_sha256": "f2e1c43de9c51d622145a32fb988b701488c46e818c8a618067388b66b1d2245",
+      "file_signatures": {
+        "2018": {
+          "logical_sha256": "b91e95745a1e27b323904761ef937e285af057eceab5d6e6f835caa9b0a8961b",
+          "rows": 24863,
+          "sha256": "b967e71a8cefc0e7d7c58620900468e90efdfbc53a00fb519dea01f33b47c717"
+        },
+        "2019": {
+          "logical_sha256": "967147810e0c96e871a9c83d1f9477f8c54417ad0fa0a3cbf94457f3dda36142",
+          "rows": 24838,
+          "sha256": "8b36668acbdb61dda7026c47883a071ec40c8c09f602febb1fe5169569997764"
+        }
+      },
+      "from_utc": "2019-04-01T00:00:00+00:00",
+      "instrument": "EUR_USD",
+      "mismatches": 0,
+      "news_used": false,
+      "observed_grades": {
+        "B": 3
+      },
+      "operational_commit": "7cff8f064e6be755baa5b176106f536412ac1805",
+      "performance_results_computed": false,
+      "portfolio_and_execution_not_evaluated": true,
+      "prefix_bars_checked": 3119,
+      "prefix_pass": true,
+      "prefix_sha256": "63027c5c277268710cb39a3397ce7e7bd94d54134be878c2c6b344e51f27826b",
+      "quarter": 2,
+      "reference_seconds": 20.676333,
+      "reference_trace_sha256": "f2e1c43de9c51d622145a32fb988b701488c46e818c8a618067388b66b1d2245",
+      "scan_funnel": {
+        "DIRECTIONAL_EVALUATION": 6113,
+        "M15_INVALID": 126
+      },
+      "selected_by_direction_grade": {
+        "LONG_B": 3
+      },
+      "selected_signals": 3,
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "EXACT_SIGNAL_AND_TRACE_PARITY",
+      "to_exclusive_utc": "2019-07-01T00:00:00+00:00",
+      "warmup_bars": 199,
+      "year": 2019
+    },
+    {
+      "job_id": 152676248905,
+      "all_evaluated_grades": {
+        "B": 1,
+        "C": 8,
+        "D": 2
+      },
+      "backtest_permitted": false,
+      "bars_compared": 6335,
+      "broker_calls": false,
+      "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "determinism_pass": true,
+      "direction_funnel": {
+        "LONG": {
+          "BREAKOUT_RETEST_MISSING": 802,
+          "CANDLE_DIRECTION": 1033,
+          "GRADE_NOT_TRADEABLE": 2,
+          "M15_INVALID": 122,
+          "OBSERVE_ONLY": 1,
+          "RETEST_INVALID": 1,
+          "SCORE_BELOW_THRESHOLD": 2,
+          "TREND_OR_RESET": 4372
+        },
+        "SHORT": {
+          "BREAKOUT_RETEST_MISSING": 1240,
+          "CANDLE_DIRECTION": 1574,
+          "GRADE_NOT_TRADEABLE": 6,
+          "M15_INVALID": 122,
+          "PATTERN_REJECTED": 1,
+          "TREND_OR_RESET": 3392
+        }
+      },
+      "direction_records": 12670,
+      "duplicate_selected_setup_ids_within_quarter": 0,
+      "engine_speedup": 124.108,
+      "fast_full_strategy_calls": 13,
+      "fast_seconds": 0.167436,
+      "fast_trace_sha256": "4168d608b4c8d6cfc607554049cf91555390e65fbee09aae0e69df388d3954aa",
+      "file_signatures": {
+        "2018": {
+          "logical_sha256": "b91e95745a1e27b323904761ef937e285af057eceab5d6e6f835caa9b0a8961b",
+          "rows": 24863,
+          "sha256": "b967e71a8cefc0e7d7c58620900468e90efdfbc53a00fb519dea01f33b47c717"
+        },
+        "2019": {
+          "logical_sha256": "967147810e0c96e871a9c83d1f9477f8c54417ad0fa0a3cbf94457f3dda36142",
+          "rows": 24838,
+          "sha256": "8b36668acbdb61dda7026c47883a071ec40c8c09f602febb1fe5169569997764"
+        }
+      },
+      "from_utc": "2019-07-01T00:00:00+00:00",
+      "instrument": "EUR_USD",
+      "mismatches": 0,
+      "news_used": false,
+      "observed_grades": {
+        "B": 1
+      },
+      "operational_commit": "7cff8f064e6be755baa5b176106f536412ac1805",
+      "performance_results_computed": false,
+      "portfolio_and_execution_not_evaluated": true,
+      "prefix_bars_checked": 3167,
+      "prefix_pass": true,
+      "prefix_sha256": "f7e123d445e6e773a428157565ba27e9c687286f8ca40c3a9507992a93645c86",
+      "quarter": 3,
+      "reference_seconds": 20.780196,
+      "reference_trace_sha256": "4168d608b4c8d6cfc607554049cf91555390e65fbee09aae0e69df388d3954aa",
+      "scan_funnel": {
+        "DIRECTIONAL_EVALUATION": 6213,
+        "M15_INVALID": 122
+      },
+      "selected_by_direction_grade": {
+        "LONG_B": 1
+      },
+      "selected_signals": 1,
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "EXACT_SIGNAL_AND_TRACE_PARITY",
+      "to_exclusive_utc": "2019-10-01T00:00:00+00:00",
+      "warmup_bars": 199,
+      "year": 2019
+    },
+    {
+      "job_id": 152676248464,
+      "all_evaluated_grades": {
+        "B": 3,
+        "C": 8
+      },
+      "backtest_permitted": false,
+      "bars_compared": 6205,
+      "broker_calls": false,
+      "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "determinism_pass": true,
+      "direction_funnel": {
+        "LONG": {
+          "BREAKOUT_RETEST_MISSING": 1139,
+          "CANDLE_DIRECTION": 1474,
+          "GRADE_NOT_TRADEABLE": 6,
+          "M15_INVALID": 141,
+          "OBSERVE_ONLY": 1,
+          "RETEST_INVALID": 1,
+          "TREND_OR_RESET": 3443
+        },
+        "SHORT": {
+          "BREAKOUT_RETEST_MISSING": 797,
+          "CANDLE_DIRECTION": 1061,
+          "GRADE_NOT_TRADEABLE": 2,
+          "M15_INVALID": 141,
+          "OBSERVE_ONLY": 2,
+          "TREND_OR_RESET": 4202
+        }
+      },
+      "direction_records": 12410,
+      "duplicate_selected_setup_ids_within_quarter": 0,
+      "engine_speedup": 125.056,
+      "fast_full_strategy_calls": 12,
+      "fast_seconds": 0.163033,
+      "fast_trace_sha256": "f24198b9e1b9772a6c0709f4066130b7924bfce2ff235911e4acbf56f7fb81bd",
+      "file_signatures": {
+        "2018": {
+          "logical_sha256": "b91e95745a1e27b323904761ef937e285af057eceab5d6e6f835caa9b0a8961b",
+          "rows": 24863,
+          "sha256": "b967e71a8cefc0e7d7c58620900468e90efdfbc53a00fb519dea01f33b47c717"
+        },
+        "2019": {
+          "logical_sha256": "967147810e0c96e871a9c83d1f9477f8c54417ad0fa0a3cbf94457f3dda36142",
+          "rows": 24838,
+          "sha256": "8b36668acbdb61dda7026c47883a071ec40c8c09f602febb1fe5169569997764"
+        }
+      },
+      "from_utc": "2019-10-01T00:00:00+00:00",
+      "instrument": "EUR_USD",
+      "mismatches": 0,
+      "news_used": false,
+      "observed_grades": {
+        "B": 3
+      },
+      "operational_commit": "7cff8f064e6be755baa5b176106f536412ac1805",
+      "performance_results_computed": false,
+      "portfolio_and_execution_not_evaluated": true,
+      "prefix_bars_checked": 3102,
+      "prefix_pass": true,
+      "prefix_sha256": "6da483a09d3254232764f89a59ada6f158d83694de3b316e9509b99d66cdfb45",
+      "quarter": 4,
+      "reference_seconds": 20.388307,
+      "reference_trace_sha256": "f24198b9e1b9772a6c0709f4066130b7924bfce2ff235911e4acbf56f7fb81bd",
+      "scan_funnel": {
+        "DIRECTIONAL_EVALUATION": 6064,
+        "M15_INVALID": 141
+      },
+      "selected_by_direction_grade": {
+        "LONG_B": 1,
+        "SHORT_B": 2
+      },
+      "selected_signals": 3,
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "EXACT_SIGNAL_AND_TRACE_PARITY",
+      "to_exclusive_utc": "2020-01-01T00:00:00+00:00",
+      "warmup_bars": 199,
+      "year": 2019
+    }
+  ],
+  "limitations": [
+    "Only EUR_USD 2019 development-year; this is not portfolio or execution parity",
+    "Live count=200 may leave 199 complete after omission of latest incomplete candle; historical API response state not known",
+    "Engine timing excludes data/serialization/verification; not total backtest timing",
+    "Duplicate selected setup IDs counted within quarters, not globally",
+    "No order, trade, P/L, final-holdout or historical fee performance evaluated"
+  ],
+  "strategy_changes": false,
+  "live_code_changes": false,
+  "backtest_permitted": false,
+  "news_used": false,
+  "broker_calls": false
+}
