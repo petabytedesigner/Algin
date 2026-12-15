@@ -36,7 +36,9 @@ class Plan:
     cost_scenario:Costs
     # Observed opening quote (pre stress) binds the plan to financial quotes.
     native_open:Quote
-    session_verified:bool=False  # schedule only, never broker tradeability.
+    session_name:str|None
+    session_gate_required:bool
+    broker_tradeability_verified:bool=False
 
 @dataclass(frozen=True)
 class EntryDecision:
@@ -96,7 +98,8 @@ def prepare_entry(intent,event_time,quote,policy,costs):
     if abs(target-reference)/risk<policy.reward_risk:
         return rejected("ENTRY_INVALID_REWARD_RISK")
     return EntryDecision("READY","ENTRY_PLAN_READY",
-                         Plan(intent,event_time,reference,slip,stop,target,risk,spread,slip_pips,costs,quote))
+                         Plan(intent,event_time,reference,slip,stop,target,risk,spread,slip_pips,costs,quote,
+                              session.active_session(event_time),policy.sessions_enabled))
 
 class SetupJournal:
     """Claim immediately before simulated fill; no retry on ambiguous outcome."""
@@ -131,6 +134,7 @@ class ExitEvent:
     exit_slippage_pips:D
     both_levels_touched:bool=False
     path_assumption:str="OBSERVED_BAR_MODEL"
+    stress_stop_certainty:str|None=None
 
 def stop_fill(plan,reference):
     s=spec(plan.intent.pair);long=plan.intent.direction=="LONG"
@@ -141,10 +145,10 @@ def stop_fill(plan,reference):
         raise IngestError("EXECUTION_NONPOSITIVE_STOP_FILL")
     return fill,abs(fill-r)/s.pip
 
-def stop_event(plan,reference,time,phase,reason,both=False,assumption="OBSERVED_BAR_MODEL"):
+def stop_event(plan,reference,time,phase,reason,both=False,assumption="OBSERVED_BAR_MODEL",certainty=None):
     fill,slip=stop_fill(plan,reference)
     return ExitEvent(reason,phase,time,time if phase=="OPEN" else time+BAR,
-                     reference,fill,slip,both,assumption)
+                     reference,fill,slip,both,assumption,certainty)
 
 def target_event(plan,time,phase,reason,assumption="OBSERVED_BAR_MODEL"):
     # No market slippage or favorable gap improvement on a modeled limit.
@@ -177,25 +181,33 @@ def intrabar_exit(plan,bar):
         raise IngestError("EXECUTION_OPEN_EXIT_MUST_RESOLVE_FIRST")
     long=plan.intent.direction=="LONG";mult=plan.cost_scenario.spread_multiple
     side=bar.bid if long else bar.ask
+    certainty=None
     if mult==ONE:
         stop_hit=side.low<=plan.stop if long else side.high>=plan.stop
         target_hit=side.high>=plan.target if long else side.low<=plan.target
         assumption="OBSERVED_BAR_MODEL"
     else:
-        # For each simultaneous tick, 0 <= spread <= ask_high-bid_low.
-        # The latter is an *upper bound*, never a paired observed quote.
-        # Potential adverse stop; guaranteed target under this envelope.
-        # Include at most one extra tick for adverse price grid rounding.
-        delta=(mult-ONE)*(bar.ask.high-bar.bid.low)/2+spec(bar.pair).tick
-        if delta<=ZERO:
-            raise IngestError("EXECUTION_INVALID_SPREAD_ENVELOPE")
-        stop_hit=side.low-delta<=plan.stop if long else side.high+delta>=plan.stop
-        target_hit=side.high-delta>=plan.target if long else side.low+delta<=plan.target
+        # Bounds use separate extrema, not an invented simultaneous pair.
+        # At bid_high, ask can be at most ask_high; at ask_low, bid can
+        # be at least bid_low. These tighten guaranteed target bounds.
+        if bar.ask.high<bar.bid.high or bar.ask.low<bar.bid.low:
+            raise IngestError("EXECUTION_INVALID_STRESS_EXTREMA_ORDER")
+        k=(mult-ONE)/2;tick=spec(bar.pair).tick
+        upper=k*(bar.ask.high-bar.bid.low)+tick
+        high_spread=bar.ask.high-bar.bid.high
+        low_spread=bar.ask.low-bar.bid.low
+        stop_hit=side.low-upper<=plan.stop if long else side.high+upper>=plan.stop
+        guaranteed_stop=(side.low-k*low_spread<=plan.stop if long else
+                         side.high+k*high_spread>=plan.stop)
+        target_hit=(side.high-k*high_spread-tick>=plan.target if long else
+                    side.low+k*low_spread+tick<=plan.target)
+        if stop_hit:
+            certainty="GUARANTEED_BOUND" if guaranteed_stop else "POSSIBLE_ONLY"
         assumption="CONSERVATIVE_SPREAD_ENVELOPE_NOT_OBSERVED"
     if stop_hit:
         return stop_event(plan,plan.stop,bar.time,"INTRABAR",
                           "STOP_AND_TARGET_STOP_FIRST" if target_hit else "STOP_INTRABAR",
-                          target_hit,assumption)
+                          target_hit,assumption,certainty)
     if target_hit:
         return target_event(plan,bar.time,"INTRABAR","TARGET_INTRABAR",assumption)
     return None
