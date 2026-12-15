@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "PREREGISTERED_DEVELOPMENT_ONLY",
+  "base_trial": "F_BASELINE_V1_DEVELOPMENT_2016_2021",
+  "base_aggregate_sha256": "63b073d9227f791aef7388e9a223ee89f4328dd0160107a69b5263317ba10ae3",
+  "base_trace_sha256": "4ad1283c6d29ef1c8e2e42531fb2820eaf8d2b2660cc271e061ecbde49c705e4",
+  "g1_outcome_commit": "74c78687efddee11422ee2919ee73d3ffc2882ab",
+  "g1_not_adopted": true,
+  "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+  "scope": {
+    "from_utc": "2016-01-01T00:00:00+00:00",
+    "granularity": "M15",
+    "pairs": [
+      "EUR_USD",
+      "GBP_USD",
+      "USD_JPY",
+      "AUD_USD",
+      "USD_CAD",
+      "NZD_USD",
+      "EUR_JPY",
+      "GBP_JPY"
+    ],
+    "to_exclusive_utc": "2022-01-01T00:00:00+00:00"
+  },
+  "cost_scenario": "BASE_MODEL",
+  "execution_profile": "R0_REFERENCE",
+  "mode": "SIGNAL_ONLY_DEVELOPMENT",
+  "management": "FULL_SL_TP",
+  "statistics": {
+    "seed": 187,
+    "draws": 5000,
+    "confidence": 0.95
+  },
+  "paired_comparison": {
+    "equivalence_r": 0.05,
+    "min_nonempty_blocks": 30
+  },
+  "trials": [
+    {
+      "id": "G2_RELATIVE_SPREAD_12PCT_2016_2021",
+      "single_factor": "replace max_spread_pips=2.5 with spread <= 12% of tick-rounded planned stop distance",
+      "relative_threshold": "0.12",
+      "hypothesis": "Relative cost gate aligns spread with planned risk rather than using the same pip threshold for heterogeneous stops. Compare outcomes and sample scarcity without dropping native spread or fees."
+    },
+    {
+      "id": "G3_OPTIONAL_SESSION_OFF_2016_2021",
+      "single_factor": "sessions_enabled true -> false; weekly market gate still enforced",
+      "hypothesis": "Optional intraday window may exclude otherwise eligible opportunities. Compare same frozen signals with only intraday session restriction removed, retaining actual spread, all costs and nominal market-week gate."
+    }
+  ],
+  "diagnostics": [
+    "Opening spread pips and relative planned-stop cost by declared pair including rejected candidates",
+    "Overlapping session and spread eligibility on exact opening quotes; missing openings separate",
+    "F exact trace hash and full SIGNAL_ONLY trade-audit hash reproduced before comparing"
+  ],
+  "decision_policy": "Both are independent variants versus F, not combined or selected by best return. No adoption on isolated descriptive results, missing conversion, insufficient independent samples, failed stress or holdout.",
+  "publication": "PUBLIC_AGGREGATES_PRIVATE_EPHEMERAL",
+  "portfolio_variant_authorized": false,
+  "news_used": false,
+  "validation_final_authorized": false,
+  "operational_code_changes_authorized": false
+}
