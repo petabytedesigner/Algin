@@ -1,0 +1,96 @@
+name: ALGIN — DH chronological portfolio verification
+on:
+  push:
+    branches: [research/algin-backtest-v1-2026-12-13]
+    paths:
+      - '.github/workflows/algin-backtest-dh-portfolio.yml'
+permissions:
+  contents: read
+concurrency:
+  group: algin-portfolio-verification
+  cancel-in-progress: false
+jobs:
+  synthetic:
+    if: github.repository == 'petabytedesigner/Algin' && github.ref == 'refs/heads/research/algin-backtest-v1-2026-12-13'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify frozen source, profiles and isolated financing adapter
+        run: |
+          set -euo pipefail
+          pin=7cff8f064e6be755baa5b176106f536412ac1805
+          git fetch --quiet --no-tags --depth=1 origin "$pin"
+          git diff --quiet "$pin" HEAD -- config.py strategy/ data/ risk/ utils/ broker/ execution/ main.py
+          ref=0b238c8ce6699ccb51d38c931332a53f1c04b285
+          git fetch --quiet --no-tags --depth=1 origin "$ref"
+          git diff --quiet "$ref" HEAD -- research/backtest/signal_engine/ research/backtest/signal_tests/ research/backtest/profiles.json research/backtest/cost_scenarios.json research/backtest/execution_engine/models.py research/backtest/execution_engine/fills.py research/backtest/execution_engine/replay.py research/backtest/execution_engine/input_audit.py research/backtest/execution_tests/
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+          p="research/backtest/execution_engine/lifecycle.py"
+          current=Path(p).read_text()
+          baseline=subprocess.check_output(["git","show","0b238c8ce6699ccb51d38c931332a53f1c04b285:"+p],text=True)
+          a=current.index("    @transition\n    def accrue_grid_open(")
+          b=current.index("    def _record_gap(",a)
+          assert current[:a]+current[b:]==baseline,"unexpected execution lifecycle change"
+          print("PINNED_SOURCE_PROFILE_AND_ADDITIVE_ADAPTER_VERIFIED")
+          PY
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - run: python -m pip install --no-deps -r research/backtest/data_pipeline/requirements.txt
+      - name: Run portfolio hand tests and all prior research tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/research/backtest
+        run: python -m pytest -q research/backtest/portfolio_tests research/backtest/execution_tests research/backtest/signal_tests research/backtest/data_tests
+  limits-contract:
+    needs: synthetic
+    if: github.repository == 'petabytedesigner/Algin' && github.ref == 'refs/heads/research/algin-backtest-v1-2026-12-13'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - run: python -m pip install --no-deps -r research/backtest/data_pipeline/requirements.txt
+      - name: Read only pinned private current OANDA metadata receipt
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GH_PROMPT_DISABLED: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(gh api repos/petabytedesigner/Data --jq 'select(.id == 1495404540 and .private == true and .full_name == "petabytedesigner/Data") | .id')" = 1495404540
+          pin=f1281356202adc4f91b31b8bf8bf1ac1595732be
+          test "$(gh api repos/petabytedesigner/Data/git/ref/heads/metadata/backtest-v1 --jq .object.sha)" = "$pin"
+          path="$RUNNER_TEMP/algin-portfolio-limits.json"
+          test ! -e "$path" && test ! -L "$path"
+          gh api "repos/petabytedesigner/Data/contents/metadata/backtest-v1/account-instruments.receipt.json?ref=$pin" --jq '.content' | tr -d '\n' | base64 --decode > "$path"
+      - name: Validate current margin and unit contract without revealing account-specific values
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          from research.backtest.portfolio_engine.rules import current_limits,META_COMMIT,META_SHA256,PRICE_COMMIT
+          if any(os.environ.get(k) for k in ("OANDA_API_TOKEN","OANDA_ACCOUNT_ID","OANDA","GH_TOKEN","DATA_REPO_TOKEN")):
+              raise SystemExit("BLOCKED: PORTFOLIO_LIMITS_ENV_CREDENTIALS")
+          try:
+              specs=current_limits(Path(os.environ["RUNNER_TEMP"])/"algin-portfolio-limits.json")
+              print("PORTFOLIO_LIMITS_JSON "+json.dumps({"status":"CURRENT_SNAPSHOT_HYPOTHETICAL_LIMITS_CONTRACT_VERIFIED",
+                    "instrument_count":len(specs),"metadata_commit":META_COMMIT,"receipt_sha256":META_SHA256,
+                    "data_price_commit":PRICE_COMMIT,"historical_margin_verified":False,
+                    "account_balance_read":False,"broker_calls":False,"performance_results_computed":False},
+                    sort_keys=True,separators=(",",":")))
+          except Exception as e:
+              print("BLOCKED: PORTFOLIO_LIMITS_"+type(e).__name__)
+              raise SystemExit(3) from None
+          PY
+      - name: Remove private local receipt
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/algin-portfolio-limits.json"
