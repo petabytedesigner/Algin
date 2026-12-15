@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "USER_APPROVED_F_DEVELOPMENT_ONLY",
+  "trial_id": "F_BASELINE_V1_DEVELOPMENT_2016_2021",
+  "scope": {
+    "from_utc": "2016-01-01T00:00:00+00:00",
+    "to_exclusive_utc": "2022-01-01T00:00:00+00:00",
+    "granularity": "M15",
+    "pairs": [
+      "EUR_USD",
+      "GBP_USD",
+      "USD_JPY",
+      "AUD_USD",
+      "USD_CAD",
+      "NZD_USD",
+      "EUR_JPY",
+      "GBP_JPY"
+    ]
+  },
+  "cost_scenario": "BASE_MODEL",
+  "limits_provenance": "CURRENT_OANDA_SNAPSHOT_HYPOTHETICAL",
+  "publication": "PUBLIC_AGGREGATES_PRIVATE_EPHEMERAL",
+  "profile": "R0_REFERENCE",
+  "account": {
+    "currency": "USD",
+    "initial_capital": "10000",
+    "synthetic": true
+  },
+  "management": "FULL_SL_TP",
+  "statistics": {
+    "seed": 187,
+    "draws": 5000,
+    "confidence": 0.95
+  },
+  "news_used": false,
+  "validation_final_authorized": false
+}
