@@ -230,6 +230,7 @@ def test_stress_spread_conservative_envelope_not_observed():
     result=trade.on_close(b,quotes)
     assert result.exit.reason=="STOP_INTRABAR"
     assert result.exit.path_assumption=="CONSERVATIVE_SPREAD_ENVELOPE_NOT_OBSERVED"
+    assert result.exit.stress_stop_certainty=="POSSIBLE_ONLY"
     assert result.mae_possible_quote_per_unit is None
     assert prepare_entry(intent(),T,candle().opening(),POL,costs).reason=="ENTRY_SPREAD_LIMIT"
 
@@ -275,3 +276,32 @@ def test_exclusive_horizon_never_charges_later_cutoff_or_peeks():
     r=simulate_intent(intent(t=t),[b],t+BAR,POL,replace(ZERO,annual_financing_debit=D(".05")),"1","USD",quote_at=lookup)
     assert r.status=="OPEN_UNRESOLVED" and r.trade.financing==()
     assert seen==[(t,"OPEN"),(t+BAR,"CLOSE")]
+
+def test_stress_guaranteed_stop_and_target_bounds():
+    c=replace(ZERO,id="STRESS",spread_multiple=D("1.5"))
+    b=candle(bid=("1.10000","1.10040","1.09950","1.10010"),
+             ask=("1.10010","1.10050","1.09960","1.10020"))
+    e=intrabar_exit(plan(b=b,costs=c),b)
+    assert e.stress_stop_certainty=="GUARANTEED_BOUND"
+    first=candle(bid=("1.10000","1.10040","1.09990","1.10010"),
+                 ask=("1.10010","1.10050","1.10000","1.10020"))
+    trade,quotes=start(b=first,costs=c)
+    assert trade.on_close(first,quotes) is None
+    nxt=candle(T+BAR,("1.10185","1.10210","1.10180","1.10200"),
+                      ("1.10195","1.10220","1.10190","1.10210"))
+    opening={"EUR_USD":nxt.opening()}
+    assert trade.on_open(nxt.opening(),opening) is None
+    result=trade.on_close(nxt,opening)
+    assert result.exit.reason=="TARGET_INTRABAR" and result.exit.fill==trade.plan.target
+    assert result.exit.path_assumption=="CONSERVATIVE_SPREAD_ENVELOPE_NOT_OBSERVED"
+
+def test_R_size_independent_under_proportional_fees_and_plan_ledger():
+    b=stopbar()
+    a,qa=start(b=b,costs=FEES,qty="1")
+    z,qz=start(b=b,costs=FEES,qty="100000")
+    x,y=a.on_close(b,qa),z.on_close(b,qz)
+    assert x.net_r==y.net_r and x.gross_r==y.gross_r
+    assert y.plan.entry_fill==D("1.10022") and y.plan.entry_spread_pips==2
+    assert y.plan.session_name=="London" and not y.plan.broker_tradeability_verified
+    assert y.entry_commission_usd==y.exit_commission_usd==D("3.8507")
+    assert not z.reservation_required
