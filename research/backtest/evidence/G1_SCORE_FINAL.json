@@ -1,0 +1,688 @@
+{
+  "schema_version": 1,
+  "status": "G1_COMPLETED_NOT_ADOPTED",
+  "classification": "OBSERVED_DEGRADATION_IN_DEVELOPMENT_INSUFFICIENT_EVIDENCE_FOR_ADOPTION",
+  "workflow_run_id": 49634835549,
+  "workflow_job_id": 152865535348,
+  "workflow_commit": "7585c2f82bd521dcc1ab0572f4009ed6dad82fd9",
+  "workflow_conclusion": "success",
+  "tests_passed": 202,
+  "aggregate_commit": "c1d86734c82a3a3f1ec91ba0f8a3470122c28da4",
+  "aggregate_sha256": "55552839b7caf73ac3602e96a1c1f7532e2423425c02603a18b5f6a434dbe334",
+  "aggregate_path": "research/backtest/evidence/G1_SCORE_AGGREGATE.json",
+  "preregistration": {
+    "base_aggregate_sha256": "63b073d9227f791aef7388e9a223ee89f4328dd0160107a69b5263317ba10ae3",
+    "code_sha": "7585c2f82bd521dcc1ab0572f4009ed6dad82fd9",
+    "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+    "environment_sha256": "c92b435e8fae56d2f7a397e59f1715f56191255bf92b45c0ca4e0078d3d9d9a0",
+    "input_signatures_sha256": "e0f1de26c8089d4568910d837d7f5c652898f70ae23c31231fb53ff8fa96e7a5",
+    "protocol_sha256": "89bbec712e180f136c8dbfd42e441de2cd672b98b7bd14a99f2078c149e1b23a",
+    "run_attempt": "1",
+    "state": "REGISTERED_BEFORE_TRACE_OR_PERFORMANCE",
+    "trial_id": "G1_EMA_REDUNDANCY_2016_2021",
+    "workflow_run_id": "49634835549"
+  },
+  "protocol": {
+    "base_aggregate_sha256": "63b073d9227f791aef7388e9a223ee89f4328dd0160107a69b5263317ba10ae3",
+    "base_commit": "d35cfdf4a3b09cddd717af0e0b90411409df1968",
+    "base_trace_sha256": "4ad1283c6d29ef1c8e2e42531fb2820eaf8d2b2660cc271e061ecbde49c705e4",
+    "base_trial": "F_BASELINE_V1_DEVELOPMENT_2016_2021",
+    "cost_scenario": "BASE_MODEL",
+    "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+    "decision_policy": "Descriptive single-factor comparison only; no adoption without independent evidence, sufficient sample, stability and later stress. Report both positive and negative outcomes; no selection of thresholds or variant based on results.",
+    "execution_profile": "R0_REFERENCE",
+    "hypothesis": "EMA alignment uses 1% of price as full-scale separation and partially duplicates ATR-scaled trend strength. Removing only its denominator/numerator weight may improve grade discrimination without inflating duplicated trend evidence. More A/B grades by itself is not evidence of better trading quality.",
+    "management": "FULL_SL_TP",
+    "mode": "SIGNAL_ONLY_DEVELOPMENT",
+    "news_used": false,
+    "operational_code_changes_authorized": false,
+    "portfolio_variant_authorized": false,
+    "primary_metrics": [
+      "net_expectancy_R",
+      "net_profit_factor",
+      "known_closed_count"
+    ],
+    "publication": "PUBLIC_AGGREGATES_PRIVATE_EPHEMERAL",
+    "schema_version": 1,
+    "scope": {
+      "from_utc": "2016-01-01T00:00:00+00:00",
+      "granularity": "M15",
+      "pairs": [
+        "EUR_USD",
+        "GBP_USD",
+        "USD_JPY",
+        "AUD_USD",
+        "USD_CAD",
+        "NZD_USD",
+        "EUR_JPY",
+        "GBP_JPY"
+      ],
+      "to_exclusive_utc": "2022-01-01T00:00:00+00:00"
+    },
+    "secondary_metrics": [
+      "grade_transitions",
+      "metric_distributions",
+      "unique_setup_counts",
+      "candidate_execution_funnel",
+      "net_R_by_grade_pair_year",
+      "block_bootstrap_uncertainty"
+    ],
+    "single_factor": {
+      "baseline": 1,
+      "name": "w_ema_alignment",
+      "variant": 0
+    },
+    "statistics": {
+      "confidence": 0.95,
+      "draws": 5000,
+      "seed": 187
+    },
+    "trial_id": "G1_EMA_REDUNDANCY_2016_2021",
+    "validation_final_authorized": false
+  },
+  "baseline_trace_reproduced": true,
+  "native_rows": 1193664,
+  "scored_directions": 1922,
+  "original_grades": {
+    "B": 243,
+    "C": 1512,
+    "D": 167
+  },
+  "variant_grades": {
+    "A": 42,
+    "B": 890,
+    "C": 970,
+    "D": 20
+  },
+  "grade_transitions": {
+    "B->A": 42,
+    "B->B": 201,
+    "C->B": 689,
+    "C->C": 823,
+    "D->C": 147,
+    "D->D": 20
+  },
+  "unique_selected": {
+    "baseline": {
+      "B": 243
+    },
+    "variant": {
+      "A": 42,
+      "B": 890
+    }
+  },
+  "common_setups": 243,
+  "new_only_setups": 689,
+  "metric_distributions": {
+    "metrics": {
+      "atr_normalized": {
+        "at_one": 1584,
+        "at_zero": 0,
+        "ge_0_9": 1890,
+        "le_0_1": 0,
+        "max": 1,
+        "mean": 0.9927774921231541,
+        "median": 1,
+        "min": 0.6825736671338882,
+        "n": 1922,
+        "p10": 0.9796757404028196,
+        "p90": 1
+      },
+      "candle_quality": {
+        "at_one": 354,
+        "at_zero": 0,
+        "ge_0_9": 354,
+        "le_0_1": 0,
+        "max": 1,
+        "mean": 0.568366285119667,
+        "median": 0.5,
+        "min": 0.2,
+        "n": 1922,
+        "p10": 0.2,
+        "p90": 1
+      },
+      "ema_alignment": {
+        "at_one": 0,
+        "at_zero": 0,
+        "ge_0_9": 0,
+        "le_0_1": 1711,
+        "max": 0.5588242733479808,
+        "mean": 0.047873291840349226,
+        "median": 0.035227472671058996,
+        "min": 0.00003494799256401724,
+        "n": 1922,
+        "p10": 0.006241771528956191,
+        "p90": 0.10345418682576422
+      },
+      "original_score": {
+        "max": 75.48994807609488,
+        "mean": 50.77817608100996,
+        "median": 50.4764643219491,
+        "min": 25.80705339866236,
+        "n": 1922,
+        "p10": 40.62425884299049,
+        "p90": 61.40870616867769
+      },
+      "pattern_quality": {
+        "at_one": 1202,
+        "at_zero": 0,
+        "ge_0_9": 1202,
+        "le_0_1": 0,
+        "max": 1,
+        "mean": 0.9373671956295525,
+        "median": 1,
+        "min": 0.6141249999999999,
+        "n": 1922,
+        "p10": 0.85,
+        "p90": 1
+      },
+      "retest_quality": {
+        "at_one": 2,
+        "at_zero": 0,
+        "ge_0_9": 610,
+        "le_0_1": 0,
+        "max": 1,
+        "mean": 0.8437420903873873,
+        "median": 0.8409782969774202,
+        "min": 0.7001270648033777,
+        "n": 1922,
+        "p10": 0.7256790992830127,
+        "p90": 0.9682274247493525
+      },
+      "score_delta": {
+        "max": 13.869439596579824,
+        "mean": 9.259574161325826,
+        "median": 9.196080023292513,
+        "min": 2.6156903345695,
+        "n": 1922,
+        "p10": 7.367115138181391,
+        "p90": 11.167707334497605
+      },
+      "structure_quality": {
+        "at_one": 26,
+        "at_zero": 0,
+        "ge_0_9": 26,
+        "le_0_1": 0,
+        "max": 1,
+        "mean": 0.45416233090530705,
+        "median": 0.4,
+        "min": 0.4,
+        "n": 1922,
+        "p10": 0.4,
+        "p90": 0.7
+      },
+      "trend_strength": {
+        "at_one": 73,
+        "at_zero": 0,
+        "ge_0_9": 101,
+        "le_0_1": 387,
+        "max": 1,
+        "mean": 0.3444464337827522,
+        "median": 0.2924977468171883,
+        "min": 0.0004026171637129427,
+        "n": 1922,
+        "p10": 0.04588671813201384,
+        "p90": 0.7624585546248087
+      },
+      "variant_score": {
+        "max": 88.21917808219123,
+        "mean": 60.037750242335775,
+        "median": 59.68025557190431,
+        "min": 30.886224292306228,
+        "n": 1922,
+        "p10": 48.3558071399329,
+        "p90": 72.22313833995837
+      }
+    },
+    "trend_ema_alignment_pearson": 0.7286103247659773
+  },
+  "baseline": {
+    "summary": {
+      "breakeven": 0,
+      "closed": 33,
+      "duration_min_lower": {
+        "mean": 299.53125,
+        "observations": 32
+      },
+      "duration_min_upper": {
+        "mean": 314.0625,
+        "observations": 32
+      },
+      "expectancy_r": -0.02952271941346496,
+      "explicit_cost_r": {
+        "mean": 0.1083135999817941,
+        "observations": 32
+      },
+      "gross_expectancy_r": 0.07879088056832914,
+      "gross_pf": {
+        "status": "FINITE",
+        "value": 1.104051976158071
+      },
+      "known": 32,
+      "losses": 23,
+      "mae_known_r": {
+        "mean": 0.9170629025467976,
+        "observations": 32
+      },
+      "mae_possible_r": {
+        "mean": 1.0932006226260738,
+        "observations": 32
+      },
+      "mfe_known_r": {
+        "mean": 1.0756047965660578,
+        "observations": 32
+      },
+      "mfe_possible_r": {
+        "mean": 1.2484767813607887,
+        "observations": 32
+      },
+      "net_pf": {
+        "status": "FINITE",
+        "value": 0.9641927113891609
+      },
+      "opening_spread_stop_pct": {
+        "mean": 29.813603094750746,
+        "observations": 32
+      },
+      "possible_only_stops": 0,
+      "slippage_quote_r": {
+        "mean": 0.042583385314925434,
+        "observations": 32
+      },
+      "total_net_r": -0.9447270212308778,
+      "unknown": 1,
+      "unknown_paths": 0,
+      "win_rate": 0.28125,
+      "wins": 9
+    },
+    "positive_strata": {
+      "pair": {
+        "declared": 8,
+        "fraction_of_all_declared": 0.125,
+        "independent_support_verified": false,
+        "positive": 1,
+        "with_known_and_no_unknown": 2
+      },
+      "year": {
+        "declared": 6,
+        "fraction_of_all_declared": 0.3333333333333333,
+        "independent_support_verified": false,
+        "positive": 2,
+        "with_known_and_no_unknown": 5
+      }
+    },
+    "confidence": {
+      "empty_draws": 0,
+      "expectancy_r_ci": [
+        -0.6298793432088423,
+        0.6346815989528393
+      ],
+      "pf_ci": [
+        0.3677590056914202,
+        2.008959210053202
+      ],
+      "undefined_pf_draws": 0,
+      "valid_draws": 5000,
+      "win_rate_ci": [
+        0.13043478260869565,
+        0.4482758620689655
+      ]
+    },
+    "candidate_outcomes": {
+      "CLOSED_MODELED:STOP_GAP_OPEN": 1,
+      "CLOSED_MODELED:STOP_INTRABAR": 22,
+      "CLOSED_MODELED:TARGET_INTRABAR": 10,
+      "REJECTED:ENTRY_SESSION_CLOSED": 38,
+      "REJECTED:ENTRY_SPREAD_LIMIT": 172
+    }
+  },
+  "variant": {
+    "summary": {
+      "breakeven": 0,
+      "closed": 138,
+      "duration_min_lower": {
+        "mean": 208.66666666666666,
+        "observations": 135
+      },
+      "duration_min_upper": {
+        "mean": 223.44444444444446,
+        "observations": 135
+      },
+      "expectancy_r": -0.3126548610270181,
+      "explicit_cost_r": {
+        "mean": 0.09688969812688089,
+        "observations": 135
+      },
+      "gross_expectancy_r": -0.21576516290013723,
+      "gross_pf": {
+        "status": "FINITE",
+        "value": 0.7408590301815872
+      },
+      "known": 135,
+      "losses": 107,
+      "mae_known_r": {
+        "mean": 0.9481141458248075,
+        "observations": 135
+      },
+      "mae_possible_r": {
+        "mean": 1.1811095233501694,
+        "observations": 135
+      },
+      "mfe_known_r": {
+        "mean": 1.022803939493702,
+        "observations": 135
+      },
+      "mfe_possible_r": {
+        "mean": 1.1092467639994454,
+        "observations": 135
+      },
+      "net_pf": {
+        "status": "FINITE",
+        "value": 0.6553887497017031
+      },
+      "opening_spread_stop_pct": {
+        "mean": 29.953405411791007,
+        "observations": 135
+      },
+      "possible_only_stops": 0,
+      "slippage_quote_r": {
+        "mean": 0.044577818827043876,
+        "observations": 135
+      },
+      "total_net_r": -42.20840623864744,
+      "unknown": 3,
+      "unknown_paths": 0,
+      "win_rate": 0.2074074074074074,
+      "wins": 28
+    },
+    "positive_strata": {
+      "pair": {
+        "declared": 8,
+        "fraction_of_all_declared": 0,
+        "independent_support_verified": false,
+        "positive": 0,
+        "with_known_and_no_unknown": 2
+      },
+      "year": {
+        "declared": 6,
+        "fraction_of_all_declared": 0.16666666666666666,
+        "independent_support_verified": false,
+        "positive": 1,
+        "with_known_and_no_unknown": 3
+      }
+    },
+    "confidence": {
+      "empty_draws": 0,
+      "expectancy_r_ci": [
+        -0.5633531362817517,
+        -0.04526484472235509
+      ],
+      "pf_ci": [
+        0.4236013294837634,
+        0.9452757940788908
+      ],
+      "undefined_pf_draws": 0,
+      "valid_draws": 5000,
+      "win_rate_ci": [
+        0.14481050015532781,
+        0.2733812949640288
+      ]
+    },
+    "candidate_outcomes": {
+      "CLOSED_MODELED:STOP_GAP_OPEN": 1,
+      "CLOSED_MODELED:STOP_INTRABAR": 105,
+      "CLOSED_MODELED:STOP_OPEN": 1,
+      "CLOSED_MODELED:TARGET_INTRABAR": 31,
+      "REJECTED:ENTRY_GAP_CANCELLED": 2,
+      "REJECTED:ENTRY_SESSION_CLOSED": 91,
+      "REJECTED:ENTRY_SPREAD_LIMIT": 701
+    },
+    "grade_breakdown": {
+      "A": {
+        "breakeven": 0,
+        "closed": 3,
+        "duration_min_lower": {
+          "mean": 112.5,
+          "observations": 2
+        },
+        "duration_min_upper": {
+          "mean": 127.5,
+          "observations": 2
+        },
+        "expectancy_r": -1.1107946109500137,
+        "explicit_cost_r": {
+          "mean": 0.06301775372825186,
+          "observations": 2
+        },
+        "gross_expectancy_r": -1.0477768572217618,
+        "gross_pf": {
+          "status": "FINITE",
+          "value": 0
+        },
+        "known": 2,
+        "losses": 2,
+        "mae_known_r": {
+          "mean": 1.023888428610881,
+          "observations": 2
+        },
+        "mae_possible_r": {
+          "mean": 1.3956089478044738,
+          "observations": 2
+        },
+        "mfe_known_r": {
+          "mean": 0.6813725490196079,
+          "observations": 2
+        },
+        "mfe_possible_r": {
+          "mean": 0.6813725490196079,
+          "observations": 2
+        },
+        "net_pf": {
+          "status": "FINITE",
+          "value": 0
+        },
+        "opening_spread_stop_pct": {
+          "mean": 28.88014360673847,
+          "observations": 2
+        },
+        "possible_only_stops": 0,
+        "slippage_quote_r": {
+          "mean": 0.04777685722176195,
+          "observations": 2
+        },
+        "total_net_r": -2.2215892219000275,
+        "unknown": 1,
+        "unknown_paths": 0,
+        "win_rate": 0,
+        "wins": 0
+      },
+      "B": {
+        "breakeven": 0,
+        "closed": 135,
+        "duration_min_lower": {
+          "mean": 210.11278195488723,
+          "observations": 133
+        },
+        "duration_min_upper": {
+          "mean": 224.88721804511277,
+          "observations": 133
+        },
+        "expectancy_r": -0.3006527595244167,
+        "explicit_cost_r": {
+          "mean": 0.0973990506742287,
+          "observations": 133
+        },
+        "gross_expectancy_r": -0.20325370885018798,
+        "gross_pf": {
+          "status": "FINITE",
+          "value": 0.7549333823248796
+        },
+        "known": 133,
+        "losses": 105,
+        "mae_known_r": {
+          "mean": 0.9469746829257687,
+          "observations": 133
+        },
+        "mae_possible_r": {
+          "mean": 1.1778839680952173,
+          "observations": 133
+        },
+        "mfe_known_r": {
+          "mean": 1.0279382461173725,
+          "observations": 133
+        },
+        "mfe_possible_r": {
+          "mean": 1.115680962720947,
+          "observations": 133
+        },
+        "net_pf": {
+          "status": "FINITE",
+          "value": 0.6674959262946639
+        },
+        "opening_spread_stop_pct": {
+          "mean": 29.969544687054952,
+          "observations": 133
+        },
+        "possible_only_stops": 0,
+        "slippage_quote_r": {
+          "mean": 0.04452971298652181,
+          "observations": 133
+        },
+        "total_net_r": -39.98681701674741,
+        "unknown": 2,
+        "unknown_paths": 0,
+        "win_rate": 0.21052631578947367,
+        "wins": 28
+      },
+      "C": {
+        "breakeven": 0,
+        "closed": 0,
+        "duration_min_lower": {
+          "mean": null,
+          "observations": 0
+        },
+        "duration_min_upper": {
+          "mean": null,
+          "observations": 0
+        },
+        "expectancy_r": null,
+        "explicit_cost_r": {
+          "mean": null,
+          "observations": 0
+        },
+        "gross_expectancy_r": null,
+        "gross_pf": {
+          "status": "UNDEFINED",
+          "value": null
+        },
+        "known": 0,
+        "losses": 0,
+        "mae_known_r": {
+          "mean": null,
+          "observations": 0
+        },
+        "mae_possible_r": {
+          "mean": null,
+          "observations": 0
+        },
+        "mfe_known_r": {
+          "mean": null,
+          "observations": 0
+        },
+        "mfe_possible_r": {
+          "mean": null,
+          "observations": 0
+        },
+        "net_pf": {
+          "status": "UNDEFINED",
+          "value": null
+        },
+        "opening_spread_stop_pct": {
+          "mean": null,
+          "observations": 0
+        },
+        "possible_only_stops": 0,
+        "slippage_quote_r": {
+          "mean": null,
+          "observations": 0
+        },
+        "total_net_r": null,
+        "unknown": 0,
+        "unknown_paths": 0,
+        "win_rate": null,
+        "wins": 0
+      },
+      "D": {
+        "breakeven": 0,
+        "closed": 0,
+        "duration_min_lower": {
+          "mean": null,
+          "observations": 0
+        },
+        "duration_min_upper": {
+          "mean": null,
+          "observations": 0
+        },
+        "expectancy_r": null,
+        "explicit_cost_r": {
+          "mean": null,
+          "observations": 0
+        },
+        "gross_expectancy_r": null,
+        "gross_pf": {
+          "status": "UNDEFINED",
+          "value": null
+        },
+        "known": 0,
+        "losses": 0,
+        "mae_known_r": {
+          "mean": null,
+          "observations": 0
+        },
+        "mae_possible_r": {
+          "mean": null,
+          "observations": 0
+        },
+        "mfe_known_r": {
+          "mean": null,
+          "observations": 0
+        },
+        "mfe_possible_r": {
+          "mean": null,
+          "observations": 0
+        },
+        "net_pf": {
+          "status": "UNDEFINED",
+          "value": null
+        },
+        "opening_spread_stop_pct": {
+          "mean": null,
+          "observations": 0
+        },
+        "possible_only_stops": 0,
+        "slippage_quote_r": {
+          "mean": null,
+          "observations": 0
+        },
+        "total_net_r": null,
+        "unknown": 0,
+        "unknown_paths": 0,
+        "win_rate": null,
+        "wins": 0
+      }
+    }
+  },
+  "observations": [
+    "EMA alignment is heavily compressed (1711/1922 at <=0.1) and correlated with ATR-scaled trend strength (Pearson 0.7286). ATR score saturates at 1.0 in 1584/1922; neither property proves that replacing a metric improves performance.",
+    "Removing EMA weight alone raises mean score by 9.2596 points, promotes 42 B to A and 689 C to B. 932 unique selected setups, 138 modeled closes, 135 known. Net expectancy and PF are worse than F and no pair is positive on known-complete support. No automatic adoption.",
+    "Variant Grade A only has three modeled closes, two known losses and one unknown monetary outcome. No evidence that A deserves higher risk.",
+    "F and G1 are same-archive development observations with uncertain historical costs, overlapping trades and incomplete coverage, not independent holdout or live performance. Baseline F remains frozen for subsequent isolated experiments."
+  ],
+  "next": "G2: audit native opening spread distributions and cost-to-stop ratios, including blocked candidates; only preregistered relative spread rule if warranted. G3 session isolation and G4 streak policy remain separate. No production changes.",
+  "historical_trials_total_in_new_backtest": 2,
+  "validation_or_final_read": false,
+  "news_used": false,
+  "broker_calls": false,
+  "live_orders_authorized": false,
+  "cleanup_step_success": true
+}
