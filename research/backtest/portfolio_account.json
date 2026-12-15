@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "CONFIRMED_BY_USER_FOR_HISTORICAL_SIMULATION_ONLY",
+  "confirmed_on_client_date": "2026-12-15",
+  "currency": "USD",
+  "initial_capital": "10000",
+  "real_account": false,
+  "actual_account_balance_read": false,
+  "approval_scope": [
+    "synthetic account initial capital",
+    "synthetic account home currency"
+  ],
+  "supersedes": [
+    "profiles.json:undecided synthetic account currency and initial capital",
+    "cost_scenarios.json:account.status"
+  ],
+  "risk_profiles_changed": false,
+  "cost_rates_approved": false,
+  "historical_margin_approved": false,
+  "loss_streak_variant_approved": false,
+  "drawdown_recovery_variant_approved": false,
+  "final_performance_replay_authorized": false
+}
