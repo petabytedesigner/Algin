@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "status": "G4_COMPLETED_TECHNICAL_RECOVERY_VERIFIED_NOT_ADOPTED",
+  "workflow_run_id": 49637216179,
+  "workflow_job_id": 152874049456,
+  "workflow_commit": "0088fd0d0ea4f8e7ae20a5f3a6a718c9ff827e04",
+  "workflow_conclusion": "success",
+  "tests_passed": 211,
+  "aggregate_commit": "19fe8a09982f5cc2b7e5981f9ab7295103acf51f",
+  "aggregate_sha256": "0ece9da5bc486d310595d2cf45cc88c47bf51abeb724c2c81539a2ed0ffe1e65",
+  "aggregate_path": "research/backtest/evidence/G4_STREAK_AGGREGATE.json",
+  "preregistration": {
+    "base_aggregate_sha256": "63b073d9227f791aef7388e9a223ee89f4328dd0160107a69b5263317ba10ae3",
+    "code_sha": "0088fd0d0ea4f8e7ae20a5f3a6a718c9ff827e04",
+    "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+    "environment_sha256": "c92b435e8fae56d2f7a397e59f1715f56191255bf92b45c0ca4e0078d3d9d9a0",
+    "input_signatures_sha256": "e0f1de26c8089d4568910d837d7f5c652898f70ae23c31231fb53ff8fa96e7a5",
+    "protocol_sha256": "5e1a961a4a7958dcf4d042328dee25b5488a650b95f4955e39d31231d5120d22",
+    "run_attempt": "1",
+    "state": "REGISTERED_BEFORE_TRACE_OR_PERFORMANCE",
+    "trial_id": "G4_HALF_AFTER_3_UNTIL_WIN_2016_2021",
+    "workflow_run_id": "49637216179"
+  },
+  "protocol": {
+    "account": {
+      "currency": "USD",
+      "initial_capital": "10000",
+      "synthetic": true
+    },
+    "base_aggregate_sha256": "63b073d9227f791aef7388e9a223ee89f4328dd0160107a69b5263317ba10ae3",
+    "base_trace_sha256": "4ad1283c6d29ef1c8e2e42531fb2820eaf8d2b2660cc271e061ecbde49c705e4",
+    "base_trial": "F_BASELINE_V1_DEVELOPMENT_2016_2021",
+    "cost_scenario": "BASE_MODEL",
+    "current_terms_metadata_commit": "f1281356202adc4f91b31b8bf8bf1ac1595732be",
+    "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+    "decision_policy": "Technical liveness and risk accounting test only. Continued trading is not a demonstrated edge or recommendation for real money; no automatic operational release. Do not alter drawdown policy or exposure/risk limits in this trial.",
+    "hypothesis": "The permanent loss-streak admission gate prevents further observed trades after three losses. Replacing only its research policy with half of the same grade risk until a known win can allow controlled continued observation. Keep all R0 caps, drawdown, daily loss, margin, cooldown, signals and costs frozen. Compare admissions, actual half-risk usage, NAV, drawdown, known net R and safety-gate interactions.",
+    "limits_provenance": "CURRENT_OANDA_SNAPSHOT_HYPOTHETICAL",
+    "management": "FULL_SL_TP",
+    "news_used": false,
+    "operational_code_changes_authorized": false,
+    "profile": "R0_REFERENCE",
+    "publication": "PUBLIC_AGGREGATES_PRIVATE_EPHEMERAL",
+    "schema_version": 1,
+    "scope": {
+      "from_utc": "2016-01-01T00:00:00+00:00",
+      "granularity": "M15",
+      "pairs": [
+        "EUR_USD",
+        "GBP_USD",
+        "USD_JPY",
+        "AUD_USD",
+        "USD_CAD",
+        "NZD_USD",
+        "EUR_JPY",
+        "GBP_JPY"
+      ],
+      "to_exclusive_utc": "2022-01-01T00:00:00+00:00"
+    },
+    "single_factor": {
+      "baseline": "LOCK",
+      "name": "streak_mode",
+      "streak_limit": 3,
+      "variant": "HALF_AFTER_3_UNTIL_WIN"
+    },
+    "statistics": {
+      "confidence": 0.95,
+      "draws": 5000,
+      "seed": 187
+    },
+    "status": "PREREGISTERED_DEVELOPMENT_ONLY",
+    "trial_id": "G4_HALF_AFTER_3_UNTIL_WIN_2016_2021",
+    "validation_final_authorized": false
+  },
+  "baseline_signals_reproduced": true,
+  "native_rows": 1193664,
+  "risk_usage": {
+    "counts": {
+      "checked_admissions": 25,
+      "grade_B_risk_0.25pct": 11,
+      "grade_B_risk_0.5pct": 14,
+      "half_risk_admissions": 11,
+      "normal_risk_admissions": 14,
+      "recovery_below_threshold": 1
+    },
+    "maximum_observed_streak": 13
+  },
+  "baseline": {
+    "status": "CLOSED_MODEL_DESCRIPTIVE_ONLY",
+    "summary": {
+      "breakeven": 0,
+      "closed": 9,
+      "duration_min_lower": {
+        "mean": 146.66666666666666,
+        "observations": 9
+      },
+      "duration_min_upper": {
+        "mean": 161.66666666666666,
+        "observations": 9
+      },
+      "expectancy_r": -0.23789604858801588,
+      "explicit_cost_r": {
+        "mean": 0.0860505562842771,
+        "observations": 9
+      },
+      "gross_expectancy_r": -0.15184549230373878,
+      "gross_pf": {
+        "status": "FINITE",
+        "value": 0.813012907905512
+      },
+      "known": 9,
+      "losses": 7,
+      "mae_known_r": {
+        "mean": 0.9265222382590615,
+        "observations": 9
+      },
+      "mae_possible_r": {
+        "mean": 1.1210329777115395,
+        "observations": 9
+      },
+      "mfe_known_r": {
+        "mean": 0.9693209308623225,
+        "observations": 9
+      },
+      "mfe_possible_r": {
+        "mean": 1.0728793912835277,
+        "observations": 9
+      },
+      "net_pf": {
+        "status": "FINITE",
+        "value": 0.7234795918595092
+      },
+      "opening_spread_stop_pct": {
+        "mean": 27.478031949775097,
+        "observations": 9
+      },
+      "possible_only_stops": 0,
+      "slippage_quote_r": {
+        "mean": 0.040008891913910924,
+        "observations": 9
+      },
+      "total_net_r": -2.141064437292143,
+      "unknown": 0,
+      "unknown_paths": 0,
+      "win_rate": 0.2222222222222222,
+      "wins": 2
+    },
+    "trade_counts": {
+      "closed": 9,
+      "missing_outcomes": 0,
+      "modeled_entries": 9,
+      "open_unresolved": 0,
+      "unknown_reservations": 0
+    },
+    "final_nav": 9890.53230641988,
+    "final_balance": 9890.53230641988,
+    "portfolio_drawdown": {
+      "complete_sampled_path": true,
+      "crosses_unknown_count": 0,
+      "episode_count": 4,
+      "intrabar_path_known": false,
+      "longest_unrecovered_observed_seconds": 136821600,
+      "max_observed_drawdown_pct": 1.7339828568947004,
+      "maximum_observed_recovery_seconds": 16916400,
+      "observations": 421110,
+      "recovered_count": 3,
+      "unknown_observations": 0,
+      "unrecovered_count": 1
+    },
+    "funnel_first_reason": {
+      "ENTRY_MODELED": 9,
+      "ENTRY_SESSION_CLOSED": 38,
+      "ENTRY_SPREAD_LIMIT": 172,
+      "LOSS_STREAK_LOCK": 24
+    },
+    "uncertainty_flags": {},
+    "positive_strata": {
+      "pair": {
+        "declared": 8,
+        "fraction_of_all_declared": 0.125,
+        "independent_support_verified": false,
+        "positive": 1,
+        "with_known_and_no_unknown": 2
+      },
+      "year": {
+        "declared": 6,
+        "fraction_of_all_declared": 0.16666666666666666,
+        "independent_support_verified": false,
+        "positive": 1,
+        "with_known_and_no_unknown": 3
+      }
+    },
+    "streak": {
+      "longest_observed_losses": 3,
+      "unknown_breaks": 0
+    },
+    "confidence": {
+      "empty_draws": 1,
+      "expectancy_r_ci": [
+        -1.1105249210532222,
+        1.0299183267847927
+      ],
+      "pf_ci": null,
+      "undefined_pf_draws": 3,
+      "valid_draws": 4999,
+      "win_rate_ci": [
+        0,
+        0.5454545454545454
+      ]
+    }
+  },
+  "variant": {
+    "status": "INCOMPLETE_MODEL",
+    "summary": {
+      "breakeven": 0,
+      "closed": 25,
+      "duration_min_lower": {
+        "mean": 266.875,
+        "observations": 24
+      },
+      "duration_min_upper": {
+        "mean": 281.25,
+        "observations": 24
+      },
+      "expectancy_r": -0.47873209888889107,
+      "explicit_cost_r": {
+        "mean": 0.0950846718733283,
+        "observations": 24
+      },
+      "gross_expectancy_r": -0.38364742701556276,
+      "gross_pf": {
+        "status": "FINITE",
+        "value": 0.5638118859696852
+      },
+      "known": 24,
+      "losses": 20,
+      "mae_known_r": {
+        "mean": 0.945323807088967,
+        "observations": 24
+      },
+      "mae_possible_r": {
+        "mean": 1.1634851060896467,
+        "observations": 24
+      },
+      "mfe_known_r": {
+        "mean": 0.7386943020202107,
+        "observations": 24
+      },
+      "mfe_possible_r": {
+        "mean": 0.8274294318369343,
+        "observations": 24
+      },
+      "net_pf": {
+        "status": "FINITE",
+        "value": 0.49921969139041716
+      },
+      "opening_spread_stop_pct": {
+        "mean": 29.312145544805862,
+        "observations": 24
+      },
+      "possible_only_stops": 0,
+      "slippage_quote_r": {
+        "mean": 0.04549794600881595,
+        "observations": 24
+      },
+      "total_net_r": -11.489570373333386,
+      "unknown": 1,
+      "unknown_paths": 0,
+      "win_rate": 0.16666666666666666,
+      "wins": 4
+    },
+    "trade_counts": {
+      "closed": 25,
+      "missing_outcomes": 0,
+      "modeled_entries": 25,
+      "open_unresolved": 0,
+      "unknown_reservations": 1
+    },
+    "final_nav": null,
+    "final_balance": null,
+    "portfolio_drawdown": {
+      "complete_sampled_path": false,
+      "crosses_unknown_count": 1,
+      "episode_count": 4,
+      "intrabar_path_known": false,
+      "longest_unrecovered_observed_seconds": 109598400,
+      "max_observed_drawdown_pct": 4.6868662659204245,
+      "maximum_observed_recovery_seconds": 16916400,
+      "observations": 421110,
+      "recovered_count": 3,
+      "unknown_observations": 60931,
+      "unrecovered_count": 1
+    },
+    "funnel_first_reason": {
+      "ENTRY_MODELED": 25,
+      "ENTRY_SESSION_CLOSED": 38,
+      "ENTRY_SPREAD_LIMIT": 172,
+      "PORTFOLIO_VALUATION_UNKNOWN": 8
+    },
+    "uncertainty_flags": {
+      "MISSING_OWN_MARK_QUOTE": 384,
+      "STICKY_UNKNOWN_STATE": 60547,
+      "UNKNOWN_CASH_TRANSACTION": 1,
+      "UNKNOWN_TRADE_NET": 1
+    },
+    "positive_strata": {
+      "pair": {
+        "declared": 8,
+        "fraction_of_all_declared": 0,
+        "independent_support_verified": false,
+        "positive": 0,
+        "with_known_and_no_unknown": 1
+      },
+      "year": {
+        "declared": 6,
+        "fraction_of_all_declared": 0.3333333333333333,
+        "independent_support_verified": false,
+        "positive": 2,
+        "with_known_and_no_unknown": 5
+      }
+    },
+    "streak": {
+      "longest_observed_losses": 13,
+      "unknown_breaks": 1
+    },
+    "confidence": {
+      "empty_draws": 0,
+      "expectancy_r_ci": [
+        -1.005190504866468,
+        0.18433775565431668
+      ],
+      "pf_ci": [
+        0.09638681317668925,
+        1.2392610804321236
+      ],
+      "undefined_pf_draws": 0,
+      "valid_draws": 5000,
+      "win_rate_ci": [
+        0.037037037037037035,
+        0.3333333333333333
+      ]
+    }
+  },
+  "unknown_monetary_diagnosis": {
+    "pair": "AUD_USD",
+    "year": 2021,
+    "exit_class": "TARGET_INTRABAR",
+    "count": 1,
+    "root_cause_status": "INFERRED_FROM_INDEPENDENT_COST_RECONCILIATION_AND_NATIVE_ROW_CONTRACT",
+    "reason": "For this USD-quoted pair gross USD is directly known and base-currency entry/exit commission conversion uses its observed AUD_USD native entry/exit opening row. The independent verifier checked all 25 closes, so an undefined net on this modeled close implies an unavailable exact AUD_USD rollover conversion quote under the debit-financing model. Individual rollover time/amount not retained publicly, so no imputed replacement.",
+    "portfolio_effect": "8 subsequent candidates rejected for PORTFOLIO_VALUATION_UNKNOWN; 1 uncertain reservation, final NAV/balance null, sampled drawdown incomplete."
+  },
+  "observations": [
+    "Only the simulated streak-mode policy changed. All 25 modeled admissions checked against pre-entry snapshot streak; 14 normal B risks of 0.5%, 11 reduced B risks of 0.25%, one return below streak threshold. Permanent LOSS_STREAK_LOCK no longer fired.",
+    "25 modeled closes versus 9 under frozen R0, but only 24 net monetary outcomes known; known net expectancy -0.4787R vs -0.2379R, PF .4992 vs .7235. No proof of improved strategy or safe portfolio performance.",
+    "Observed NAV DD 4.6869% is not complete drawdown because 60,931 valuation snapshots were unknown and terminal balance/NAV cannot be stated. Do not force-close, invent conversion, reset uncertainty or treat USD 10k simulation as real account.",
+    "Retain R0 frozen and do not adopt G4 for production. R1 risk-profile calibration deferred until edge and valuation coverage are independently supported."
+  ],
+  "historical_trials_total_in_new_backtest": 5,
+  "news_used": false,
+  "validation_or_final_read": false,
+  "broker_calls": false,
+  "live_orders_authorized": false,
+  "cleanup_step_success": true
+}
