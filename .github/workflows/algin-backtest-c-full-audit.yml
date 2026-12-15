@@ -1,0 +1,75 @@
+name: ALGIN private Data — pinned full archive validation
+on:
+  push:
+    branches: [research/algin-backtest-v1-2026-12-13]
+    paths:
+      - '.github/workflows/algin-backtest-c-full-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: algin-private-data-full-audit
+  cancel-in-progress: false
+jobs:
+  tests:
+    if: github.repository == 'petabytedesigner/Algin' && github.ref == 'refs/heads/research/algin-backtest-v1-2026-12-13'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - run: python -m pip install --no-deps -r research/backtest/data_pipeline/requirements.txt
+      - name: Synthetic tests
+        working-directory: research/backtest
+        run: python -m pytest -q data_tests
+  audit:
+    needs: tests
+    if: github.repository == 'petabytedesigner/Algin' && github.ref == 'refs/heads/research/algin-backtest-v1-2026-12-13'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        instrument: [EUR_USD, GBP_USD, USD_JPY, AUD_USD, USD_CAD, NZD_USD, EUR_JPY, GBP_JPY]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      INSTRUMENT: ${{ matrix.instrument }}
+      PINNED_DATA_SHA: ca330eca1a75fdf4a1ce456cdd197adcfae664f2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - run: python -m pip install --no-deps -r research/backtest/data_pipeline/requirements.txt
+      - name: Restore pinned private snapshot read-only
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GH_PROMPT_DISABLED: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$GH_TOKEN"
+          test "$(gh api repos/petabytedesigner/Data --jq 'select(.id == 1495404540 and .private == true and .full_name == "petabytedesigner/Data") | .id')" = 1495404540
+          test "$(gh api repos/petabytedesigner/Data/git/ref/heads/main --jq .object.sha)" = "$PINNED_DATA_SHA"
+          dest="$RUNNER_TEMP/algin-data-full-audit"
+          test ! -e "$dest" && test ! -L "$dest"
+          gh auth setup-git --hostname github.com
+          git clone --quiet --depth=1 --no-tags --single-branch --branch main --no-checkout https://github.com/petabytedesigner/Data.git "$dest"
+          test "$(git -C "$dest" rev-parse HEAD)" = "$PINNED_DATA_SHA"
+          git -C "$dest" sparse-checkout init --cone
+          git -C "$dest" sparse-checkout set "snapshots/v1/$INSTRUMENT"
+          git -C "$dest" checkout --quiet --detach "$PINNED_DATA_SHA"
+          test "$(git -C "$dest" rev-parse HEAD)" = "$PINNED_DATA_SHA"
+      - name: Recompute structural integrity, provenance, global coverage and observed M5/M15 parity
+        run: |
+          umask 077
+          python -m research.backtest.data_pipeline.full_audit --instrument "$INSTRUMENT"
+      - name: Remove private runner checkout
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/algin-data-full-audit"
