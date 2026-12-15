@@ -1,7 +1,8 @@
 """Causal lifecycle/financial accounting for a single simulated full-SL/TP position."""
 from __future__ import annotations
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime,timedelta
+from functools import wraps
 from collections.abc import Mapping
 from .models import BAR,D,Bar,Costs,grid,spec,positive,gap_between
 from .fills import Plan,ExitEvent,SetupJournal,executable_quote,open_exit,intrabar_exit
@@ -99,6 +100,18 @@ class Horizon:
     financing:tuple
     mark:Mark|None
 
+def transition(fn):
+    """An ambiguous/partly applied transition is never blindly retried."""
+    @wraps(fn)
+    def wrapped(self,*args,**kwargs):
+        self._active()
+        try:
+            return fn(self,*args,**kwargs)
+        except Exception:
+            self.faulted=True
+            raise
+    return wrapped
+
 class Trade:
     """Only OPEN -> optional intrabar -> CLOSE, with fail-closed lifecycle.
 
@@ -137,13 +150,15 @@ class Trade:
         if not journal.claim(plan.intent):
             raise IngestError("ENTRY_DUPLICATE_SETUP")
         journal.filled(plan.intent)
-        self.result=None;self.terminal=None;self.pending=plan.native_open
+        self.result=None;self.terminal=None;self.faulted=False;self.pending=plan.native_open
         self.last_close=None;self.last_mark=None;self.financing_through=t
         self.financing=[];self.gaps=[];self.path_unknown=False
         self.mae=ZERO;self.mfe=ZERO;self.possible_mae=ZERO;self.possible_mfe=ZERO
         self._point(executable_quote(plan.native_open,plan.cost_scenario))
     
     def _active(self):
+        if self.faulted:
+            raise IngestError("EXECUTION_TRANSITION_FAULT_KEEP_RESERVATION")
         if self.result is not None or self.terminal is not None:
             raise IngestError("EXECUTION_TRADE_ALREADY_TERMINAL")
 
@@ -183,6 +198,7 @@ class Trade:
             self.path_unknown=self.path_unknown or gap.nominal_open_slots>0
         return gap
 
+    @transition
     def on_open(self,quote,quotes,*,source_confirmed_gap=False,rollover_lookup=None):
         """No intrabar fields accepted. Quotes are exact OPEN; earlier cutoff
         lookup (if available) is called only for elapsed cutoff timestamps."""
@@ -206,6 +222,7 @@ class Trade:
         self.pending=quote
         return None
 
+    @transition
     def on_close(self,bar,opening_quotes):
         self._active()
         if not isinstance(bar,Bar) or self.pending is None or bar.opening()!=self.pending:
@@ -266,6 +283,7 @@ class Trade:
         return Mark(quote.event_time,quote.phase,gross,
                     optional_value(converted,gross,self.quote_currency,self.home,quote.event_time,quote.phase,q))
 
+    @transition
     def finish(self,horizon,closing_quotes=None,rollover_lookup=None):
         """Horizon is exclusive. No imaginary terminal sale; report unresolved.
         Only schedule charges through cutoff on observed-only held-position model."""
@@ -273,7 +291,8 @@ class Trade:
         if self.pending is not None or self.last_close is None or horizon<self.last_close:
             raise IngestError("EXECUTION_HORIZON_ORDER")
         self._record_gap(self.last_close,horizon,False)
-        self._accrue(horizon,lookup=rollover_lookup)
+        # Exclusive horizon: no access to an opening quote at/after it.
+        self._accrue(horizon-timedelta(microseconds=1),lookup=rollover_lookup)
         mark=None
         if horizon==self.last_close and closing_quotes is not None:
             mark=self.mark(self.last_mark,closing_quotes)
