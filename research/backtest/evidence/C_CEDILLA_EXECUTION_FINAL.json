@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "status": "EXECUTION_MODEL_ENGINEERING_VERIFIED",
+  "scope": "SYNTHETIC_HAND_TRADES_PLUS_NATIVE_2019_INPUT_QUALIFICATION_ONLY",
+  "source_operational_commit": "7cff8f064e6be755baa5b176106f536412ac1805",
+  "source_signal_parity_commit": "ec919b93088a080e67264771f32c9f2a356e5872",
+  "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+  "first_verification": {
+    "workflow_run": 49585534901,
+    "code_commit": "6c7a1e8018fdc8c2a03dde6d76b437f5a8f0426b",
+    "synthetic_job": 152688360289,
+    "input_audit_job": 152688759848,
+    "tests_passed": 109,
+    "conclusion": "success"
+  },
+  "final_verification": {
+    "workflow_run": 49586261131,
+    "code_commit": "0b238c8ce6699ccb51d38c931332a53f1c04b285",
+    "synthetic_job": 152690949426,
+    "input_audit_job": 152691263014,
+    "tests_passed": 111,
+    "previous_research_tests": 87,
+    "new_execution_tests": 24,
+    "conclusion": "success"
+  },
+  "native_input": {
+    "backtest_permitted": false,
+    "broker_calls": false,
+    "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+    "granularity": "M15",
+    "historical_tradeability_verified": false,
+    "instruments": {
+      "AUD_USD": {
+        "logical_sha256": "095afce91d5214ab6d8b3ebf895cb64ee7e7ae27d063affd094632bd3007de20",
+        "pip": "0.0001",
+        "price_tick": "0.00001",
+        "rows": 24791,
+        "sha256": "12084419437b2d975ec97d87c0d09911b86e58f02b45c980f4c652b06f71d0b9",
+        "stress_extrema_order_invalid": 0
+      },
+      "EUR_JPY": {
+        "logical_sha256": "55d5754e9b61cca5e05a47989ba985d9e7dc58a76e5f132e20934084e289b61e",
+        "pip": "0.01",
+        "price_tick": "0.001",
+        "rows": 24840,
+        "sha256": "2182f7c19701fd9c4a039aebbfb7f12a2af024ad2aa21675d113d2c3b25ec6d2",
+        "stress_extrema_order_invalid": 0
+      },
+      "EUR_USD": {
+        "logical_sha256": "967147810e0c96e871a9c83d1f9477f8c54417ad0fa0a3cbf94457f3dda36142",
+        "pip": "0.0001",
+        "price_tick": "0.00001",
+        "rows": 24838,
+        "sha256": "8b36668acbdb61dda7026c47883a071ec40c8c09f602febb1fe5169569997764",
+        "stress_extrema_order_invalid": 0
+      },
+      "GBP_JPY": {
+        "logical_sha256": "23adf9da2b1f24832fbd984f639dc1e0c92610271d9b3de47873a319f09d89c6",
+        "pip": "0.01",
+        "price_tick": "0.001",
+        "rows": 24849,
+        "sha256": "e55cc0433f1e4f8be3852a3eb8de20e4fa73ae192466dac68c44d23d8c78c8ff",
+        "stress_extrema_order_invalid": 0
+      },
+      "GBP_USD": {
+        "logical_sha256": "e357cdc3d4ad23a5e3868434403cb5b0e3a1e0aa4b4a16075695266493e7ba1e",
+        "pip": "0.0001",
+        "price_tick": "0.00001",
+        "rows": 24843,
+        "sha256": "b11511e2eec59b4285fee18ddbe6ac34db867851ccde97d1fbb11286b87d721d",
+        "stress_extrema_order_invalid": 0
+      },
+      "NZD_USD": {
+        "logical_sha256": "6848b9415650ce00e31cac69eca79079b8f1582b514e21a5e3f1d364d6e4d806",
+        "pip": "0.0001",
+        "price_tick": "0.00001",
+        "rows": 24839,
+        "sha256": "c6e48e893a40d3bebd316ed47da44fa14d085fcad1e1c0ca68b56a663e9defda",
+        "stress_extrema_order_invalid": 0
+      },
+      "USD_CAD": {
+        "logical_sha256": "a232cec2e0924776475381823829d9c3358e3c44ca73b67983056a1ee99c855b",
+        "pip": "0.0001",
+        "price_tick": "0.00001",
+        "rows": 24850,
+        "sha256": "be6e790d16412a3212711940cbb64b58d223452c6ef4c66dc2cc4cc5a0004a4b",
+        "stress_extrema_order_invalid": 0
+      },
+      "USD_JPY": {
+        "logical_sha256": "e7d3086024fcaeb25392253f97c6f04f9e9a5ad83520bc472fe5d1de6a66c125",
+        "pip": "0.01",
+        "price_tick": "0.001",
+        "rows": 24856,
+        "sha256": "d064138905341a4f02dd067edae359c1790eed81e9898ce21128ae699801e5c1",
+        "stress_extrema_order_invalid": 0
+      }
+    },
+    "news_used": false,
+    "performance_results_computed": false,
+    "source": "OANDA_PRACTICE_V20_GET",
+    "status": "NATIVE_BID_ASK_EXECUTION_INPUTS_VERIFIED",
+    "stress_extrema_order_invalid": 0,
+    "total_rows": 198706,
+    "year": 2019
+  },
+  "hand_case": {
+    "label": "SYNTHETIC_ONLY_NOT_HISTORICAL",
+    "instrument": "EUR_USD",
+    "quantity": 100000,
+    "entry_reference": "1.10020",
+    "entry_fill": "1.10022",
+    "stop": "1.09960",
+    "stop_fill": "1.09958",
+    "target": "1.10200",
+    "planned_risk_quote_and_home_usd": "60",
+    "gross_loss_usd": "-64",
+    "commission_each_usd": "3.8507",
+    "net_usd": "-71.7014"
+  },
+  "limits": [
+    "No historical trades/P&L/holdout run, no capital/portfolio simulation",
+    "Historical commission, financing, tradeability and actual fills unverified; all tariff magnitudes hypothetical",
+    "Spread stress envelope includes possible-only stop assumptions, not observed tick spread; separate sensitivity",
+    "Unknown intrabar nominal-open gaps/FX valuation retain reservation; observed-only result is not a certified actual trade",
+    "Full SL/TP baseline only, BE_PARTIAL separate; no end-of-window forced close",
+    "Current structural pip/tick verified against 2019 native input only; full-history validation remains mandatory",
+    "D 199-vs-200 live retrieval difference unresolved",
+    "Account capital/currency and cost magnitudes remain unapproved"
+  ],
+  "changes_to_operational_code": false,
+  "changes_to_strategy_or_risk_profiles": false,
+  "changed_data_repo": false,
+  "news_used": false,
+  "broker_calls": false,
+  "broker_writes": false,
+  "performance_results_computed": false,
+  "backtest_permitted": false
+}
