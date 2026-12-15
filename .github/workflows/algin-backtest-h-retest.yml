@@ -1,0 +1,123 @@
+name: ALGIN — H1 gate diagnostic and H2 retest-depth trial
+on:
+  push:
+    branches: [research/algin-backtest-v1-2026-12-13]
+    paths:
+      - '.github/workflows/algin-backtest-h-retest.yml'
+permissions:
+  contents: read
+concurrency:
+  group: algin-h-retest-development
+  cancel-in-progress: false
+jobs:
+  retest:
+    if: github.repository == 'petabytedesigner/Algin' && github.ref == 'refs/heads/research/algin-backtest-v1-2026-12-13' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify only H additions since completed G
+        run: |
+          set -euo pipefail
+          pin=534ebb1b9443484d7421a10297b031bdf2d8f1fc
+          git fetch --quiet --no-tags --depth=1 origin "$pin"
+          python - <<'PY'
+          import subprocess
+          changed=subprocess.check_output(["git","diff","--name-only","534ebb1b9443484d7421a10297b031bdf2d8f1fc","HEAD"],text=True).splitlines()
+          assert set(changed)=={"research/backtest/H_RETEST_PROTOCOL.json","research/backtest/H_RESEARCH.md","research/backtest/h_retest_audit.py","research/backtest/h_tests/test_retest_audit.py",".github/workflows/algin-backtest-h-retest.yml"}
+          print("H_F_AND_G_FROZEN_CODE_UNCHANGED")
+          PY
+          test ! -e research/backtest/evidence/H1_H2_RETEST_AGGREGATE.json
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - run: python -m pip install --no-deps -r research/backtest/data_pipeline/requirements.txt
+      - name: Synthetic regression and exact F protocol
+        env:
+          PYTHONPATH: ${{ github.workspace }}/research/backtest
+        run: |
+          set -euo pipefail
+          python -m pytest -q research/backtest/h_tests research/backtest/g4_tests research/backtest/g23_tests research/backtest/g1_tests research/backtest/baseline_tests research/backtest/integration_tests research/backtest/statistics_tests research/backtest/portfolio_tests research/backtest/execution_tests research/backtest/signal_tests research/backtest/data_tests
+      - name: Restore only pinned development M15 files
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GH_PROMPT_DISABLED: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(gh api repos/petabytedesigner/Data --jq 'select(.id == 1495404540 and .private == true and .full_name == "petabytedesigner/Data") | .id')" = 1495404540
+          pin=ca330eca1a75fdf4a1ce456cdd197adcfae664f2
+          test "$(gh api repos/petabytedesigner/Data/git/ref/heads/main --jq .object.sha)" = "$pin"
+          dest="$RUNNER_TEMP/algin-h-data"
+          test ! -e "$dest" && test ! -L "$dest"
+          gh auth setup-git --hostname github.com
+          git clone --quiet --filter=blob:none --depth=1 --no-checkout --no-tags --single-branch --branch main https://github.com/petabytedesigner/Data.git "$dest"
+          test "$(git -C "$dest" rev-parse HEAD)" = "$pin"
+          patterns=()
+          for pair in EUR_USD GBP_USD USD_JPY AUD_USD USD_CAD NZD_USD EUR_JPY GBP_JPY; do
+            for year in 2016 2017 2018 2019 2020 2021; do
+              for file in manifest.json M15.parquet M15.receipt.json; do
+                patterns+=("/snapshots/v1/$pair/$year/$file")
+              done
+            done
+          done
+          printf '%s\n' "${patterns[@]}" > "$RUNNER_TEMP/algin-h-sparse.txt"
+          git -C "$dest" sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/algin-h-sparse.txt"
+          git -C "$dest" checkout --quiet --detach "$pin"
+          test "$(find "$dest/snapshots" -type f | wc -l)" -eq 144
+          for pattern in "${patterns[@]}"; do test -f "$dest$pattern"; done
+          git -C "$dest" remote remove origin
+          gh auth logout --hostname github.com >/dev/null 2>&1 || true
+          echo "H_PRIVATE_DEVELOPMENT_SCOPE_VERIFIED"
+      - name: Execute preregistered H1 diagnostic and H2 development trial
+        run: python -m research.backtest.h_retest_audit
+      - name: Publish aggregate only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/algin-h-results/public_aggregate.json"
+          target="research/backtest/evidence/H1_H2_RETEST_AGGREGATE.json"
+          test -f "$report" && test ! -L "$report"
+          test ! -e "$target" && test ! -L "$target"
+          test -z "$(git status --porcelain)"
+          python - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          from research.backtest.portfolio_engine.ledger import canon
+          from research.backtest.g1_score_audit import audit_public
+          from research.backtest.h_retest_audit import protocol_check,TRIAL
+          p=Path(os.environ["RUNNER_TEMP"])/"algin-h-results/public_aggregate.json"
+          raw=p.read_bytes();d=json.loads(raw);f,protocol=protocol_check()
+          assert raw==canon(d)+b"\n"
+          assert d["status"]=="H1_H2_COMPLETED_DESCRIPTIVE_NOT_ACCEPTANCE"
+          assert d["preregistration"]["code_sha"]==os.environ["GITHUB_SHA"]
+          assert d["protocol"]==protocol
+          assert d["gate_diagnostic"]["baseline_trace_sha256"]==f["models"]["R0_PORTFOLIO"]["signal_funnel"]["trace_sha256"]
+          assert d["validation_or_final_read"] is False and d["broker_calls"] is False
+          assert d["portfolio_variant_run"] is False and d["news_used"] is False
+          assert d['baseline_trace_reproduced'] and d['preregistration']['trial_id']==TRIAL and d['strategy_variant_adopted'] is False
+          assert d['baseline_signal_only']['trade_audit_sha256']==f['models']['SIGNAL_ONLY']['trade_audit_sha256']
+          audit_public(d)
+          print("H_PUBLIC_REPORT_SHA256 "+hashlib.sha256(raw[:-1]).hexdigest())
+          PY
+          test "$(gh api repos/petabytedesigner/Algin/git/ref/heads/research/algin-backtest-v1-2026-12-13 --jq .object.sha)" = "$GITHUB_SHA"
+          cp -- "$report" "$target"
+          chmod 644 "$target"
+          git add -- "$target"
+          test "$(git diff --cached --name-only)" = "$target"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m "Record H1 gate diagnosis and H2 retest-depth aggregate"
+          gh auth setup-git --hostname github.com
+          git push --quiet origin HEAD:refs/heads/research/algin-backtest-v1-2026-12-13
+          echo "H_AGGREGATE_PUBLISHED_COMMIT $(git rev-parse HEAD)"
+      - name: Remove private prices and individual results
+        if: always()
+        run: |
+          rm -rf -- "$RUNNER_TEMP/algin-h-data" "$RUNNER_TEMP/algin-h-results" "$RUNNER_TEMP/algin-h-sparse.txt"
