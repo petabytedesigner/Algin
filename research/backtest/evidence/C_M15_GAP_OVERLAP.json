@@ -1,0 +1,109 @@
+{
+  "all_pair_missing_slots_by_ny_month_day_top15": {
+    "01-01": 573,
+    "01-02": 72,
+    "01-22": 2,
+    "05-12": 10,
+    "05-31": 4,
+    "08-28": 8,
+    "10-20": 13,
+    "11-05": 2,
+    "11-19": 2,
+    "11-21": 8,
+    "12-08": 6,
+    "12-24": 195,
+    "12-25": 526,
+    "12-26": 130,
+    "12-31": 216
+  },
+  "backtest_permitted": false,
+  "broker_writes": false,
+  "data_certified": false,
+  "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+  "data_writes": false,
+  "holiday_and_tradeability_verified": false,
+  "missing_pair_slots": 14757,
+  "missing_slots_by_utc_year_and_instrument_count": {
+    "2016": {
+      "1": 14,
+      "6": 1,
+      "8": 188
+    },
+    "2017": {
+      "1": 13,
+      "8": 208
+    },
+    "2018": {
+      "1": 6,
+      "8": 193
+    },
+    "2019": {
+      "1": 100,
+      "2": 2,
+      "8": 213
+    },
+    "2020": {
+      "1": 51,
+      "2": 5,
+      "7": 1,
+      "8": 197
+    },
+    "2021": {
+      "1": 63,
+      "2": 8,
+      "8": 96
+    },
+    "2022": {
+      "1": 46,
+      "2": 29,
+      "5": 6,
+      "7": 10,
+      "8": 105
+    },
+    "2023": {
+      "1": 6,
+      "7": 6,
+      "8": 102
+    },
+    "2024": {
+      "1": 11,
+      "2": 1,
+      "7": 3,
+      "8": 189
+    },
+    "2025": {
+      "1": 4,
+      "2": 2,
+      "8": 192
+    },
+    "2026": {
+      "1": 5,
+      "8": 88
+    }
+  },
+  "news_used": false,
+  "nominal_slots": 274176,
+  "oanda_calls": 0,
+  "pairs": 8,
+  "slots_by_missing_instrument_count": {
+    "0": 272012,
+    "1": 319,
+    "2": 47,
+    "3": 0,
+    "4": 0,
+    "5": 6,
+    "6": 1,
+    "7": 20,
+    "8": 1771
+  },
+  "source": "OANDA_PRACTICE_V20_GET",
+  "status": "CROSS_MARKET_NOMINAL_OVERLAP_VERIFIED",
+  "synchronized_absence_is_not_proof_of_closure": true,
+  "workflow_run_id": 49566274398,
+  "workflow_job_id": 152619532938,
+  "code_commit": "3946cd3de1c094addc63cc545b3fcd055722ed24",
+  "tests_passed": 69,
+  "expected_m15_gap_runs": 565,
+  "full_source_reprobe_status": "IN_PROGRESS_AT_EVIDENCE_CREATION",
+  "interpretation": "1771 distinct nominal-open temporal slots absent in all eight pairs (14,168 pair-slots), 393 other temporal slots with 589 pair-slots; synchronized missing intervals strongly suggest common market or broker schedule but do not prove holidays or tradeability. No market prices exported."
+}
