@@ -102,7 +102,7 @@ def test_target_wrong_side_not_triggered_and_stop_correct_side():
 
 @pytest.mark.parametrize("direction,expected",[("LONG",D("1.09878")),("SHORT",D("1.10152"))])
 def test_adverse_gap_open_beyond_stop(direction,expected):
-    b=candle();trade,quotes=start(i=intent(direction),b=b)
+    b=candle(ask=("1.10020","1.10050","1.10010","1.10030"));trade,quotes=start(i=intent(direction),b=b)
     assert trade.on_close(b,quotes) is None
     t=T+3*BAR
     quote=q("EUR_USD",t,"1.09880","1.09900") if direction=="LONG" else q("EUR_USD",t,"1.10130","1.10150")
@@ -251,3 +251,27 @@ def test_rounding_atr_floor_and_no_synthetic_ohlc():
         candle(bid=("1.10000","1.09900","1.09990","1.10010"))
     with pytest.raises(IngestError,match="NATIVE_COMPLETE"):
         Bar.from_row({"complete":False,"granularity":"M15"})
+
+def test_intent_adapter_from_frozen_signal_trace():
+    from research.backtest.signal_engine.engine import BarTrace,DirectionTrace
+    signal={"instrument":"EUR_USD","direction":"LONG","grade":"B","score":71.0,
+            "timestamp":T.isoformat(),"setup_id":"algin-setup-verified"}
+    trace=BarTrace("EUR_USD",(T-BAR).isoformat(),None,(1.10,1.09,.0004),
+        (DirectionTrace("LONG","OBSERVED","OBSERVE_ONLY",{},71.0,"B",signal),
+         DirectionTrace("SHORT","REJECTED","TREND_OR_RESET")),"LONG")
+    i=Intent.from_trace(trace)
+    assert i.decision_time==T and i.atr==D(".0004") and i.setup_id=="algin-setup-verified"
+    with pytest.raises(IngestError,match="NO_SELECTED_SIGNAL"):
+        Intent.from_trace(replace(trace,selected_direction=None))
+
+def test_exclusive_horizon_never_charges_later_cutoff_or_peeks():
+    t=datetime(2019,1,9,21,45,tzinfo=timezone.utc)
+    b=candle(t);seen=[]
+    def lookup(event,phase):
+        seen.append((event,phase))
+        if event>=t+BAR and phase=="OPEN":
+            raise AssertionError("future open")
+        return {}
+    r=simulate_intent(intent(t=t),[b],t+BAR,POL,replace(ZERO,annual_financing_debit=D(".05")),"1","USD",quote_at=lookup)
+    assert r.status=="OPEN_UNRESOLVED" and r.trade.financing==()
+    assert seen==[(t,"OPEN"),(t+BAR,"CLOSE")]
