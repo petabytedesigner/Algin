@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "PREREGISTERED_DEVELOPMENT_ONLY",
+  "trial_id": "G4_HALF_AFTER_3_UNTIL_WIN_2016_2021",
+  "base_trial": "F_BASELINE_V1_DEVELOPMENT_2016_2021",
+  "base_aggregate_sha256": "63b073d9227f791aef7388e9a223ee89f4328dd0160107a69b5263317ba10ae3",
+  "base_trace_sha256": "4ad1283c6d29ef1c8e2e42531fb2820eaf8d2b2660cc271e061ecbde49c705e4",
+  "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+  "current_terms_metadata_commit": "f1281356202adc4f91b31b8bf8bf1ac1595732be",
+  "scope": {
+    "from_utc": "2016-01-01T00:00:00+00:00",
+    "granularity": "M15",
+    "pairs": [
+      "EUR_USD",
+      "GBP_USD",
+      "USD_JPY",
+      "AUD_USD",
+      "USD_CAD",
+      "NZD_USD",
+      "EUR_JPY",
+      "GBP_JPY"
+    ],
+    "to_exclusive_utc": "2022-01-01T00:00:00+00:00"
+  },
+  "cost_scenario": "BASE_MODEL",
+  "profile": "R0_REFERENCE",
+  "management": "FULL_SL_TP",
+  "statistics": {
+    "confidence": 0.95,
+    "draws": 5000,
+    "seed": 187
+  },
+  "publication": "PUBLIC_AGGREGATES_PRIVATE_EPHEMERAL",
+  "account": {
+    "currency": "USD",
+    "initial_capital": "10000",
+    "synthetic": true
+  },
+  "limits_provenance": "CURRENT_OANDA_SNAPSHOT_HYPOTHETICAL",
+  "single_factor": {
+    "name": "streak_mode",
+    "baseline": "LOCK",
+    "variant": "HALF_AFTER_3_UNTIL_WIN",
+    "streak_limit": 3
+  },
+  "hypothesis": "The permanent loss-streak admission gate prevents further observed trades after three losses. Replacing only its research policy with half of the same grade risk until a known win can allow controlled continued observation. Keep all R0 caps, drawdown, daily loss, margin, cooldown, signals and costs frozen. Compare admissions, actual half-risk usage, NAV, drawdown, known net R and safety-gate interactions.",
+  "decision_policy": "Technical liveness and risk accounting test only. Continued trading is not a demonstrated edge or recommendation for real money; no automatic operational release. Do not alter drawdown policy or exposure/risk limits in this trial.",
+  "news_used": false,
+  "validation_final_authorized": false,
+  "operational_code_changes_authorized": false
+}
