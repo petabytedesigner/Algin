@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "trial_id": "G1_EMA_REDUNDANCY_2016_2021",
+  "base_trial": "F_BASELINE_V1_DEVELOPMENT_2016_2021",
+  "base_commit": "d35cfdf4a3b09cddd717af0e0b90411409df1968",
+  "base_aggregate_sha256": "63b073d9227f791aef7388e9a223ee89f4328dd0160107a69b5263317ba10ae3",
+  "base_trace_sha256": "4ad1283c6d29ef1c8e2e42531fb2820eaf8d2b2660cc271e061ecbde49c705e4",
+  "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+  "scope": {
+    "from_utc": "2016-01-01T00:00:00+00:00",
+    "granularity": "M15",
+    "pairs": [
+      "EUR_USD",
+      "GBP_USD",
+      "USD_JPY",
+      "AUD_USD",
+      "USD_CAD",
+      "NZD_USD",
+      "EUR_JPY",
+      "GBP_JPY"
+    ],
+    "to_exclusive_utc": "2022-01-01T00:00:00+00:00"
+  },
+  "mode": "SIGNAL_ONLY_DEVELOPMENT",
+  "single_factor": {
+    "name": "w_ema_alignment",
+    "baseline": 1,
+    "variant": 0
+  },
+  "hypothesis": "EMA alignment uses 1% of price as full-scale separation and partially duplicates ATR-scaled trend strength. Removing only its denominator/numerator weight may improve grade discrimination without inflating duplicated trend evidence. More A/B grades by itself is not evidence of better trading quality.",
+  "primary_metrics": [
+    "net_expectancy_R",
+    "net_profit_factor",
+    "known_closed_count"
+  ],
+  "secondary_metrics": [
+    "grade_transitions",
+    "metric_distributions",
+    "unique_setup_counts",
+    "candidate_execution_funnel",
+    "net_R_by_grade_pair_year",
+    "block_bootstrap_uncertainty"
+  ],
+  "decision_policy": "Descriptive single-factor comparison only; no adoption without independent evidence, sufficient sample, stability and later stress. Report both positive and negative outcomes; no selection of thresholds or variant based on results.",
+  "statistics": {
+    "seed": 187,
+    "draws": 5000,
+    "confidence": 0.95
+  },
+  "cost_scenario": "BASE_MODEL",
+  "execution_profile": "R0_REFERENCE",
+  "management": "FULL_SL_TP",
+  "publication": "PUBLIC_AGGREGATES_PRIVATE_EPHEMERAL",
+  "news_used": false,
+  "validation_final_authorized": false,
+  "portfolio_variant_authorized": false,
+  "operational_code_changes_authorized": false
+}
