@@ -42,6 +42,7 @@ class Snapshot:
     grade_a:int
     grade_b:int
     reserved_risk_pct:D
+    reserved_margin_home:D
     actual_initial_risk_pct:D|None
     gross_currency_risk_pct:dict
     signed_currency_risk_pct:dict
@@ -159,7 +160,7 @@ class Portfolio:
         snap=Snapshot(t,phase,self.cash,balance,nav,used,avail,self.peak,dd,self.day,self.day_start,
             self.daily_downside if self.daily_complete else None,self.streak,self.hard_lock,len(self.book.items),
             counts["A"],counts["B"],sum((r.risk_pct for r in self.book.items.values()),ZERO),
-            actual,gross,net,tuple(sorted(self.uncertainties)),issue)
+            sum((r.margin_home for r in self.book.items.values()),ZERO),actual,gross,net,tuple(sorted(self.uncertainties)),issue)
         self.last_snapshot=snap
         if record:self._event(t,phase,"NAV",snapshot=snap)
         return snap
@@ -396,15 +397,20 @@ class Portfolio:
                 if len(tr.financing)!=self.posted_rollovers[key]:
                     raise IngestError("PORTFOLIO_LATE_HORIZON_FINANCING")
                 terminal.append((key,h))
+                if any(g.nominal_open_slots>0 for g in h.gap_exposures):
+                    self._unknown(horizon,"HORIZON","UNKNOWN_NOMINAL_OPEN_GAP_PATH",key)
                 self._event(horizon,"HORIZON","OPEN_UNRESOLVED",key=key,horizon=h)
             for t,items in sorted(self.queue.items()):
                 for c in sorted(items,key=lambda x:x.key):
                     self._decide(horizon,c,"ENTRY_AFTER_HORIZON")
             self.queue.clear()
+            snap=self._snapshot(horizon,"CLOSE",close_quotes,record=False)
+            self._event(horizon,"HORIZON","FINAL_SNAPSHOT",snapshot=snap)
             self._event(horizon,"HORIZON","PORTFOLIO_END",unresolved=len(terminal),
                         unknown_reservations=sum(r.status=="OUTCOME_UNKNOWN" for r in self.book.items.values()),
                         uncertainties=tuple(sorted(self.uncertainties)))
-            result=Outcome("ENGINEERING_MODEL_COMPLETE",horizon,snap,self.closed,len(terminal),
+            status="MODEL_WITH_UNCERTAINTY" if snap.nav is None or self.uncertainties else ("MODEL_OPEN_UNRESOLVED" if terminal else "MODEL_CLOSED_KNOWN")
+            result=Outcome(status,horizon,snap,self.closed,len(terminal),
                 sum(r.status=="OUTCOME_UNKNOWN" for r in self.book.items.values()),tuple(terminal),
                 self.ledger.head,self.ledger.count,dict(self.funnel),dict(self.limiters),self.max_dd)
             self.final=result
