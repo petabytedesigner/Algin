@@ -1,0 +1,134 @@
+name: ALGIN — F v1 authorized development baseline
+on:
+  push:
+    branches: [research/algin-backtest-v1-2026-12-13]
+    paths:
+      - '.github/workflows/algin-backtest-f-baseline.yml'
+permissions:
+  contents: read
+concurrency:
+  group: algin-f-development-baseline
+  cancel-in-progress: false
+jobs:
+  baseline:
+    if: github.repository == 'petabytedesigner/Algin' && github.ref == 'refs/heads/research/algin-backtest-v1-2026-12-13' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify authorized only changes against F preflight
+        run: |
+          set -euo pipefail
+          pin=1b4f86d318ea0db56dc8e72d1d55f37c6f839891
+          git fetch --quiet --no-tags --depth=1 origin "$pin"
+          python - <<'PY'
+          import subprocess
+          changed=subprocess.check_output(["git","diff","--name-only","1b4f86d318ea0db56dc8e72d1d55f37c6f839891","HEAD"],text=True).splitlines()
+          assert set(changed)=={"research/backtest/F_BASELINE_AUTHORIZATION.json",".github/workflows/algin-backtest-f-baseline.yml"}
+          print("F_FROZEN_PREFLIGHT_CODE_UNCHANGED")
+          PY
+          test ! -e research/backtest/evidence/F_BASELINE_AGGREGATE.json
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - run: python -m pip install --no-deps -r research/backtest/data_pipeline/requirements.txt
+      - name: Validate exact approval and synthetic regressions
+        env:
+          PYTHONPATH: ${{ github.workspace }}/research/backtest
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from research.backtest.baseline_engine.authorization import validate
+          doc=validate(json.loads(Path("research/backtest/F_BASELINE_AUTHORIZATION.json").read_text()))
+          assert doc["cost_scenario"]=="BASE_MODEL" and doc["limits_provenance"]=="CURRENT_OANDA_SNAPSHOT_HYPOTHETICAL"
+          print("F_DEVELOPMENT_AUTHORIZATION_VERIFIED")
+          PY
+          python -m pytest -q research/backtest/baseline_tests research/backtest/integration_tests research/backtest/statistics_tests research/backtest/portfolio_tests research/backtest/execution_tests research/backtest/signal_tests research/backtest/data_tests
+      - name: Restore only pinned development M15 files and private current-terms receipt
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GH_PROMPT_DISABLED: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(gh api repos/petabytedesigner/Data --jq 'select(.id == 1495404540 and .private == true and .full_name == "petabytedesigner/Data") | .id')" = 1495404540
+          pin=ca330eca1a75fdf4a1ce456cdd197adcfae664f2
+          meta=f1281356202adc4f91b31b8bf8bf1ac1595732be
+          test "$(gh api repos/petabytedesigner/Data/git/ref/heads/main --jq .object.sha)" = "$pin"
+          test "$(gh api repos/petabytedesigner/Data/git/ref/heads/metadata/backtest-v1 --jq .object.sha)" = "$meta"
+          dest="$RUNNER_TEMP/algin-baseline-data"
+          metadata="$RUNNER_TEMP/algin-baseline-metadata.json"
+          test ! -e "$dest" && test ! -L "$dest" && test ! -e "$metadata" && test ! -L "$metadata"
+          gh api "repos/petabytedesigner/Data/contents/metadata/backtest-v1/account-instruments.receipt.json?ref=$meta" --jq '.content' | tr -d '\n' | base64 --decode > "$metadata"
+          echo "3871330912f60cd0e56bd1365d5e198faa10ae1f415b634b2072fc93f0e9b948  $metadata" | sha256sum --check --status
+          gh auth setup-git --hostname github.com
+          git clone --quiet --filter=blob:none --depth=1 --no-checkout --no-tags --single-branch --branch main https://github.com/petabytedesigner/Data.git "$dest"
+          test "$(git -C "$dest" rev-parse HEAD)" = "$pin"
+          patterns=()
+          for pair in EUR_USD GBP_USD USD_JPY AUD_USD USD_CAD NZD_USD EUR_JPY GBP_JPY; do
+            for year in 2016 2017 2018 2019 2020 2021; do
+              for file in manifest.json M15.parquet M15.receipt.json; do
+                patterns+=("/snapshots/v1/$pair/$year/$file")
+              done
+            done
+          done
+          printf '%s\n' "${patterns[@]}" > "$RUNNER_TEMP/algin-baseline-sparse.txt"
+          git -C "$dest" sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/algin-baseline-sparse.txt"
+          git -C "$dest" checkout --quiet --detach "$pin"
+          test "$(find "$dest/snapshots" -type f | wc -l)" -eq 144
+          for pattern in "${patterns[@]}"; do test -f "$dest$pattern"; done
+          git -C "$dest" remote remove origin
+          gh auth logout --hostname github.com >/dev/null 2>&1 || true
+          echo "F_PRIVATE_DEVELOPMENT_M15_AND_RECEIPT_SCOPE_VERIFIED"
+      - name: Execute preregistered R0 and signal-only baseline
+        run: python -m research.backtest.baseline_engine.main
+      - name: Publish only the verified aggregate report to the research branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/algin-baseline-results/public_aggregate.json"
+          target="research/backtest/evidence/F_BASELINE_AGGREGATE.json"
+          test -f "$report" && test ! -L "$report"
+          test ! -e "$target" && test ! -L "$target"
+          test -z "$(git status --porcelain)"
+          python - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          from research.backtest.portfolio_engine.ledger import canon
+          from research.backtest.baseline_engine.authorization import validate
+          p=Path(os.environ["RUNNER_TEMP"])/"algin-baseline-results/public_aggregate.json"
+          raw=p.read_bytes()
+          d=json.loads(raw)
+          assert raw==canon(d)+b"\n"
+          assert d["status"]=="F_DEVELOPMENT_DESCRIPTIVE_BASELINE_NOT_CERTIFICATION"
+          assert d["preregistration"]["code_sha"]==os.environ["GITHUB_SHA"]
+          assert d["preregistration"]["authorization"]==validate(json.loads(Path("research/backtest/F_BASELINE_AUTHORIZATION.json").read_text()))
+          assert d["validation_or_final_read"] is False and d["broker_calls"] is False
+          assert set(d["models"])=={"R0_PORTFOLIO","SIGNAL_ONLY"}
+          assert d["experiment_registry"]["outcomes"]=={"COMPLETED":1}
+          # Only the allowlisted public projection from F is ever committed.
+          print("F_PUBLIC_REPORT_SHA256 "+hashlib.sha256(raw[:-1]).hexdigest())
+          PY
+          test "$(gh api repos/petabytedesigner/Algin/git/ref/heads/research/algin-backtest-v1-2026-12-13 --jq .object.sha)" = "$GITHUB_SHA"
+          cp -- "$report" "$target"
+          chmod 644 "$target"
+          git add -- "$target"
+          test "$(git diff --cached --name-only)" = "$target"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m "Record F authorized development baseline aggregate results"
+          gh auth setup-git --hostname github.com
+          git push --quiet origin HEAD:refs/heads/research/algin-backtest-v1-2026-12-13
+          echo "F_AGGREGATE_PUBLISHED_COMMIT $(git rev-parse HEAD)"
+      - name: Remove all private prices, metadata and individual trade outputs
+        if: always()
+        run: |
+          rm -rf -- "$RUNNER_TEMP/algin-baseline-data" "$RUNNER_TEMP/algin-baseline-results" "$RUNNER_TEMP/algin-baseline-sparse.txt" "$RUNNER_TEMP/algin-baseline-metadata.json"
