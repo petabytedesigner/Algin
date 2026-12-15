@@ -82,6 +82,9 @@ class Result:
     mfe_possible_quote_per_unit:D|None
     # Intrabar exit's valuation uses same bar OPEN, not its future close.
     exit_conversion_time:datetime
+    plan:Plan
+    entry_commission_usd:D
+    exit_commission_usd:D|None
     exit_conversion_phase:str="OPEN"
 
 @dataclass(frozen=True)
@@ -156,6 +159,10 @@ class Trade:
         self.mae=ZERO;self.mfe=ZERO;self.possible_mae=ZERO;self.possible_mfe=ZERO
         self._point(executable_quote(plan.native_open,plan.cost_scenario))
     
+    @property
+    def reservation_required(self):
+        return self.result is None or self.result.keep_risk_reservation
+
     def _active(self):
         if self.faulted:
             raise IngestError("EXECUTION_TRANSITION_FAULT_KEEP_RESERVATION")
@@ -251,7 +258,7 @@ class Trade:
         t=event.bar_open
         gross=(event.fill-self.plan.entry_fill)*self.sign*self.quantity
         home=optional_value(converted,gross,self.quote_currency,self.home,t,"OPEN",q)
-        _,exit_fee=fee(self.plan.cost_scenario,self.quantity,self.base,self.home,t,"OPEN",q)
+        exit_fee_usd,exit_fee=fee(self.plan.cost_scenario,self.quantity,self.base,self.home,t,"OPEN",q)
         fin=None if any(f.home is None for f in self.financing) else sum((f.home for f in self.financing),ZERO)
         net=None if home is None or exit_fee is None or fin is None else home-self.entry_commission_home-exit_fee-fin
         unknown_path=self.path_unknown
@@ -264,7 +271,7 @@ class Trade:
             self.entry_commission_home,exit_fee,fin,net,None if net is None else net/self.risk_home,
             net is not None,unknown_path,net is None or unknown_path,tuple(self.gaps),tuple(self.financing),
             self.plan.cost_scenario.id,self.mae,self.mfe,self.possible_mae if bound_known else None,
-            self.possible_mfe if bound_known else None,t)
+            self.possible_mfe if bound_known else None,t,self.plan,self.entry_commission_usd,exit_fee_usd)
         self.result=result;self.pending=None
         return result
 
