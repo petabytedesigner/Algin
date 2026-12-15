@@ -1,0 +1,37 @@
+{
+  "M15": {
+    "attempts": 1,
+    "changed_rows": 0,
+    "missing_rows": 0,
+    "new_rows": 0,
+    "returned_rows": 1,
+    "stored_rows": 1
+  },
+  "M5": {
+    "attempts": 1,
+    "changed_rows": 0,
+    "missing_rows": 0,
+    "new_rows": 0,
+    "returned_rows": 5,
+    "stored_rows": 5
+  },
+  "backtest_permitted": false,
+  "broker_writes": false,
+  "data_certified": false,
+  "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+  "data_writes": false,
+  "instrument": "EUR_JPY",
+  "orphan_requery_m15_rows": 0,
+  "orphan_requery_m5_rows": 2,
+  "orphan_requery_observed_equal": false,
+  "orphan_stored_m5_rows": 2,
+  "requests": 2,
+  "source": "OANDA_PRACTICE_V20_GET",
+  "status": "ORPHAN_REPRODUCED_AT_SOURCE",
+  "year": 2021,
+  "workflow_run_id": 49427940021,
+  "workflow_job_id": 152145171998,
+  "code_commit": "2ec7b3a5389da83d75b3b20a59606e7b101a85e3",
+  "synthetic_tests_passed": 64,
+  "interpretation": "Narrow M15 and M5 GET both reproduced pinned archive exactly. The M5 group with two children and absent native M15 is source-consistent, not proven tradeable or a closure. No synthesized M15 bar, no repair, no price disclosure. Coverage certification remains open."
+}
