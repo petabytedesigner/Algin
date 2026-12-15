@@ -1,0 +1,88 @@
+{
+  "phase": "DH",
+  "status": "ENGINEERING_VERIFIED_SYNTHETIC_ONLY",
+  "branch": "research/algin-backtest-v1-2026-12-13",
+  "tested_commit": "45fd139efbf4b936ebb9ebdbfca0ba44553e2bc8",
+  "operational_baseline_commit": "7cff8f064e6be755baa5b176106f536412ac1805",
+  "execution_engine_verified_commit": "0b238c8ce6699ccb51d38c931332a53f1c04b285",
+  "workflow": {
+    "run_id": 49589772740,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "synthetic",
+        "id": 152703626785,
+        "conclusion": "success"
+      },
+      {
+        "name": "limits-contract",
+        "id": 152703991308,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "tests": {
+    "passed": 136,
+    "previous_phase_passed": 111,
+    "added_net": 25
+  },
+  "synthetic_account": {
+    "starting_balance": 10000,
+    "currency": "USD",
+    "user_confirmed": true,
+    "real_account_balance_read": false
+  },
+  "profiles": {
+    "R0": {
+      "risk_A_pct": 1,
+      "risk_B_pct": 0.5,
+      "total_risk_pct": 1,
+      "instrument_risk_pct": 1,
+      "currency_risk_pct": 1,
+      "max_A": 2,
+      "max_B": 3,
+      "max_total": 3,
+      "daily_loss_pct": 2,
+      "drawdown_pct": 5
+    },
+    "R1": {
+      "risk_A_pct": 0.75,
+      "risk_B_pct": 0.5,
+      "total_risk_pct": 3,
+      "instrument_risk_pct": 0.75,
+      "currency_risk_pct": 2,
+      "max_A": 4,
+      "max_B": 3,
+      "max_total": 4,
+      "max_B_given_A": [
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "daily_loss_pct": 4,
+      "drawdown_pct": 10
+    }
+  },
+  "metadata_contract": {
+    "account_balance_read": false,
+    "broker_calls": false,
+    "data_price_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+    "historical_margin_verified": false,
+    "instrument_count": 8,
+    "metadata_commit": "f1281356202adc4f91b31b8bf8bf1ac1595732be",
+    "performance_results_computed": false,
+    "receipt_sha256": "3871330912f60cd0e56bd1365d5e198faa10ae1f415b634b2072fc93f0e9b948",
+    "status": "CURRENT_SNAPSHOT_HYPOTHETICAL_LIMITS_CONTRACT_VERIFIED"
+  },
+  "limitations": [
+    "No historical portfolio performance was computed.",
+    "Current OANDA instrument specifications are hypothetical historical margin limits, not historical broker constraints.",
+    "Margin/financing/actual fills and R1 loss-streak/drawdown choices require explicit scenario selection before performance replay.",
+    "UTC daily boundary is reference behavior; NY17 is a separate variant.",
+    "Full chronological integration with D MID signal trace and native price/FX inputs remains for later phase.",
+    "No live code or frozen profile/cost changes; no broker commands or news data."
+  ],
+  "next_phase": "E"
+}
