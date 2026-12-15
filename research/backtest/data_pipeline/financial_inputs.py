@@ -8,7 +8,7 @@ from datetime import datetime,timezone
 from decimal import Decimal,InvalidOperation
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import urlencode
+from urllib.parse import urlencode,urlsplit,urljoin
 from urllib.request import Request,ProxyHandler,build_opener
 from .bulk import BRANCH
 from .full_audit import DATA_COMMIT
@@ -92,8 +92,25 @@ def get_catalog(token,account,opener=None):
         require(0<len(raw)<=MAX_RESPONSE_BYTES,"CATALOG_RESPONSE_SIZE")
         return raw
     except HTTPError as exc:
+        # Classify only; never transmit credentials to a redirect target.
+        suffix=""
+        if exc.code in (301,302,303,307,308):
+            location=exc.headers.get("Location","") if exc.headers else ""
+            try:
+                origin=urlsplit(req.full_url)
+                target=urlsplit(urljoin(req.full_url,location))
+                if not location:
+                    suffix="_NO_LOCATION"
+                elif target.scheme!="https" or target.netloc!=origin.netloc:
+                    suffix="_OTHER_ORIGIN"
+                elif target.path.rstrip("/")==origin.path.rstrip("/") and target.query==origin.query:
+                    suffix="_SAME_RESOURCE"
+                else:
+                    suffix="_OTHER_RESOURCE"
+            except ValueError:
+                suffix="_INVALID_LOCATION"
         exc.close()
-        raise IngestError("CATALOG_HTTP_"+str(exc.code)) from None
+        raise IngestError("CATALOG_HTTP_"+str(exc.code)+suffix) from None
     except IngestError:
         raise
     except Exception:
