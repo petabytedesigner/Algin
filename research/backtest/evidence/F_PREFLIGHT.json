@@ -1,0 +1,38 @@
+{
+  "phase": "F",
+  "status": "ENGINEERING_PREFLIGHT_VERIFIED_AWAITING_EXPLICIT_HISTORICAL_AUTHORIZATION",
+  "branch": "research/algin-backtest-v1-2026-12-13",
+  "tested_commit": "2540b63cd23422a38df7b44fcb04e58910aebfd7",
+  "previous_verified_integration_evidence_commit": "7ab83414bbb6dc3a1e4a8765af0e70df659b5a70",
+  "operational_baseline_commit": "7cff8f064e6be755baa5b176106f536412ac1805",
+  "workflow": {
+    "run_id": 49603987433,
+    "job_id": 152754716557,
+    "conclusion": "success",
+    "isolation_check": "F_PREFLIGHT_ONLY_NO_HISTORICAL_AUTHORIZATION"
+  },
+  "tests": {
+    "passed": 196,
+    "previous": 179,
+    "added": 17,
+    "runtime_seconds": 3.92
+  },
+  "prepared": [
+    "strict 2016-2021 development-only OANDA native M15 loader and annual coverage",
+    "continuous R0 portfolio and fixed-R signal-only modes, no strategy alteration",
+    "independent full modeled cost and raw first-touch verification, Wednesday financing",
+    "aggregate-only projection and private temporary record outputs",
+    "single F-specific preregistered SQLite bundle with failure outcome and exact evidence",
+    "fail-closed authorization and no historical workflow launched"
+  ],
+  "pending": [
+    "cost scenario selection and approval",
+    "margin/size hypothetical provenance selection and approval",
+    "aggregate report publication and private output retention approval"
+  ],
+  "historical_performance_computed": false,
+  "private_data_read_in_preflight": false,
+  "broker_calls": false,
+  "validation_or_final_read": false,
+  "acceptance_certified": false
+}
