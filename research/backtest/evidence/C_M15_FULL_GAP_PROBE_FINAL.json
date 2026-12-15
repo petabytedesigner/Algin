@@ -1,0 +1,747 @@
+{
+  "status": "ALL_565_M15_GAP_RUNS_SOURCE_REPRODUCED",
+  "workflow_run_id": 49566274398,
+  "code_commit": "3946cd3de1c094addc63cc545b3fcd055722ed24",
+  "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+  "source": "OANDA_PRACTICE_V20_GET",
+  "tests_passed": 69,
+  "instruments_verified": 8,
+  "totals": {
+    "attempts": 567,
+    "changed_context_rows": 0,
+    "changed_groups": 0,
+    "expected_context_rows": 1122,
+    "groups": 565,
+    "identical_groups": 565,
+    "missing_context_rows": 0,
+    "new_nominal_closed_rows": 0,
+    "new_nominal_open_rows": 0,
+    "nominal_open_edge_slots": 704,
+    "nominal_open_missing_slots": 14757,
+    "nominal_open_still_absent": 14757,
+    "requests": 565,
+    "returned_rows": 1122
+  },
+  "overlap": {
+    "slots_by_missing_instrument_count": {
+      "0": 272012,
+      "1": 319,
+      "2": 47,
+      "3": 0,
+      "4": 0,
+      "5": 6,
+      "6": 1,
+      "7": 20,
+      "8": 1771
+    },
+    "missing_pair_slots": 14757
+  },
+  "instruments": [
+    {
+      "backtest_permitted": false,
+      "broker_writes": false,
+      "by_utc_year": {
+        "2016": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 189,
+          "nominal_open_still_absent": 189
+        },
+        "2017": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 209,
+          "nominal_open_still_absent": 209
+        },
+        "2018": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 193,
+          "nominal_open_still_absent": 193
+        },
+        "2019": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 216,
+          "nominal_open_still_absent": 216
+        },
+        "2020": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 208,
+          "nominal_open_still_absent": 208
+        },
+        "2021": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 98,
+          "nominal_open_still_absent": 98
+        },
+        "2022": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 121,
+          "nominal_open_still_absent": 121
+        },
+        "2023": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 108,
+          "nominal_open_still_absent": 108
+        },
+        "2024": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 192,
+          "nominal_open_still_absent": 192
+        },
+        "2025": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 192,
+          "nominal_open_still_absent": 192
+        },
+        "2026": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 88,
+          "nominal_open_still_absent": 88
+        }
+      },
+      "counts": {
+        "attempts": 51,
+        "changed_context_rows": 0,
+        "changed_groups": 0,
+        "expected_context_rows": 101,
+        "groups": 51,
+        "identical_groups": 51,
+        "missing_context_rows": 0,
+        "new_nominal_closed_rows": 0,
+        "new_nominal_open_rows": 0,
+        "nominal_open_edge_slots": 88,
+        "nominal_open_missing_slots": 1814,
+        "nominal_open_still_absent": 1814,
+        "requests": 51,
+        "returned_rows": 101
+      },
+      "data_certified": false,
+      "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "data_writes": false,
+      "holiday_and_tradeability_verified": false,
+      "instrument": "USD_JPY",
+      "news_used": false,
+      "query_receipt_fingerprint_sha256": "8e0cb6ebc5a3be616f89b92e93c01af74fd50dc7f89d95af96a4798f10741466",
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "ALL_GAPS_REPRODUCED_AT_SOURCE",
+      "workflow_job_id": 152619533042
+    },
+    {
+      "backtest_permitted": false,
+      "broker_writes": false,
+      "by_utc_year": {
+        "2016": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 189,
+          "nominal_open_still_absent": 189
+        },
+        "2017": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 208,
+          "nominal_open_still_absent": 208
+        },
+        "2018": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 193,
+          "nominal_open_still_absent": 193
+        },
+        "2019": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 230,
+          "nominal_open_still_absent": 230
+        },
+        "2020": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 214,
+          "nominal_open_still_absent": 214
+        },
+        "2021": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 107,
+          "nominal_open_still_absent": 107
+        },
+        "2022": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 116,
+          "nominal_open_still_absent": 116
+        },
+        "2023": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 109,
+          "nominal_open_still_absent": 109
+        },
+        "2024": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 192,
+          "nominal_open_still_absent": 192
+        },
+        "2025": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 192,
+          "nominal_open_still_absent": 192
+        },
+        "2026": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 89,
+          "nominal_open_still_absent": 89
+        }
+      },
+      "counts": {
+        "attempts": 75,
+        "changed_context_rows": 0,
+        "changed_groups": 0,
+        "expected_context_rows": 149,
+        "groups": 75,
+        "identical_groups": 75,
+        "missing_context_rows": 0,
+        "new_nominal_closed_rows": 0,
+        "new_nominal_open_rows": 0,
+        "nominal_open_edge_slots": 88,
+        "nominal_open_missing_slots": 1839,
+        "nominal_open_still_absent": 1839,
+        "requests": 75,
+        "returned_rows": 149
+      },
+      "data_certified": false,
+      "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "data_writes": false,
+      "holiday_and_tradeability_verified": false,
+      "instrument": "USD_CAD",
+      "news_used": false,
+      "query_receipt_fingerprint_sha256": "f10c3e59507e29939c904d59ae702612f012865630f66063c033ee0303db50ff",
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "ALL_GAPS_REPRODUCED_AT_SOURCE",
+      "workflow_job_id": 152619533087
+    },
+    {
+      "backtest_permitted": false,
+      "broker_writes": false,
+      "by_utc_year": {
+        "2016": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 194,
+          "nominal_open_still_absent": 194
+        },
+        "2017": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 218,
+          "nominal_open_still_absent": 218
+        },
+        "2018": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 199,
+          "nominal_open_still_absent": 199
+        },
+        "2019": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 265,
+          "nominal_open_still_absent": 265
+        },
+        "2020": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 211,
+          "nominal_open_still_absent": 211
+        },
+        "2021": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 119,
+          "nominal_open_still_absent": 119
+        },
+        "2022": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 150,
+          "nominal_open_still_absent": 150
+        },
+        "2023": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 109,
+          "nominal_open_still_absent": 109
+        },
+        "2024": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 192,
+          "nominal_open_still_absent": 192
+        },
+        "2025": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 192,
+          "nominal_open_still_absent": 192
+        },
+        "2026": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 88,
+          "nominal_open_still_absent": 88
+        }
+      },
+      "counts": {
+        "attempts": 137,
+        "changed_context_rows": 0,
+        "changed_groups": 0,
+        "expected_context_rows": 273,
+        "groups": 137,
+        "identical_groups": 137,
+        "missing_context_rows": 0,
+        "new_nominal_closed_rows": 0,
+        "new_nominal_open_rows": 0,
+        "nominal_open_edge_slots": 88,
+        "nominal_open_missing_slots": 1937,
+        "nominal_open_still_absent": 1937,
+        "requests": 137,
+        "returned_rows": 273
+      },
+      "data_certified": false,
+      "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "data_writes": false,
+      "holiday_and_tradeability_verified": false,
+      "instrument": "AUD_USD",
+      "news_used": false,
+      "query_receipt_fingerprint_sha256": "fbf1e85d9ee9e4ce9fbe5c39836a3205f980dec25b56762a750b8c725df9e105",
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "ALL_GAPS_REPRODUCED_AT_SOURCE",
+      "workflow_job_id": 152619533152
+    },
+    {
+      "backtest_permitted": false,
+      "broker_writes": false,
+      "by_utc_year": {
+        "2016": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 189,
+          "nominal_open_still_absent": 189
+        },
+        "2017": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 208,
+          "nominal_open_still_absent": 208
+        },
+        "2018": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 193,
+          "nominal_open_still_absent": 193
+        },
+        "2019": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 218,
+          "nominal_open_still_absent": 218
+        },
+        "2020": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 204,
+          "nominal_open_still_absent": 204
+        },
+        "2021": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 102,
+          "nominal_open_still_absent": 102
+        },
+        "2022": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 153,
+          "nominal_open_still_absent": 153
+        },
+        "2023": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 108,
+          "nominal_open_still_absent": 108
+        },
+        "2024": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 193,
+          "nominal_open_still_absent": 193
+        },
+        "2025": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 194,
+          "nominal_open_still_absent": 194
+        },
+        "2026": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 91,
+          "nominal_open_still_absent": 91
+        }
+      },
+      "counts": {
+        "attempts": 53,
+        "changed_context_rows": 0,
+        "changed_groups": 0,
+        "expected_context_rows": 105,
+        "groups": 53,
+        "identical_groups": 53,
+        "missing_context_rows": 0,
+        "new_nominal_closed_rows": 0,
+        "new_nominal_open_rows": 0,
+        "nominal_open_edge_slots": 88,
+        "nominal_open_missing_slots": 1853,
+        "nominal_open_still_absent": 1853,
+        "requests": 53,
+        "returned_rows": 105
+      },
+      "data_certified": false,
+      "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "data_writes": false,
+      "holiday_and_tradeability_verified": false,
+      "instrument": "EUR_JPY",
+      "news_used": false,
+      "query_receipt_fingerprint_sha256": "5d211958f60d9e5636b9a88e849a627d1f08d7c354ef165f48f45f49436eefe8",
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "ALL_GAPS_REPRODUCED_AT_SOURCE",
+      "workflow_job_id": 152619533160
+    },
+    {
+      "backtest_permitted": false,
+      "broker_writes": false,
+      "by_utc_year": {
+        "2016": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 190,
+          "nominal_open_still_absent": 190
+        },
+        "2017": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 208,
+          "nominal_open_still_absent": 208
+        },
+        "2018": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 193,
+          "nominal_open_still_absent": 193
+        },
+        "2019": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 213,
+          "nominal_open_still_absent": 213
+        },
+        "2020": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 198,
+          "nominal_open_still_absent": 198
+        },
+        "2021": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 97,
+          "nominal_open_still_absent": 97
+        },
+        "2022": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 115,
+          "nominal_open_still_absent": 115
+        },
+        "2023": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 109,
+          "nominal_open_still_absent": 109
+        },
+        "2024": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 194,
+          "nominal_open_still_absent": 194
+        },
+        "2025": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 195,
+          "nominal_open_still_absent": 195
+        },
+        "2026": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 88,
+          "nominal_open_still_absent": 88
+        }
+      },
+      "counts": {
+        "attempts": 42,
+        "changed_context_rows": 0,
+        "changed_groups": 0,
+        "expected_context_rows": 79,
+        "groups": 40,
+        "identical_groups": 40,
+        "missing_context_rows": 0,
+        "new_nominal_closed_rows": 0,
+        "new_nominal_open_rows": 0,
+        "nominal_open_edge_slots": 88,
+        "nominal_open_missing_slots": 1800,
+        "nominal_open_still_absent": 1800,
+        "requests": 40,
+        "returned_rows": 79
+      },
+      "data_certified": false,
+      "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "data_writes": false,
+      "holiday_and_tradeability_verified": false,
+      "instrument": "GBP_JPY",
+      "news_used": false,
+      "query_receipt_fingerprint_sha256": "db1cc3ca77c96e27ac4b010f2037b5db7052a4ff3b216df6aa6a7354fa0e072d",
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "ALL_GAPS_REPRODUCED_AT_SOURCE",
+      "workflow_job_id": 152619533181
+    },
+    {
+      "backtest_permitted": false,
+      "broker_writes": false,
+      "by_utc_year": {
+        "2016": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 192,
+          "nominal_open_still_absent": 192
+        },
+        "2017": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 209,
+          "nominal_open_still_absent": 209
+        },
+        "2018": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 193,
+          "nominal_open_still_absent": 193
+        },
+        "2019": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 218,
+          "nominal_open_still_absent": 218
+        },
+        "2020": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 203,
+          "nominal_open_still_absent": 203
+        },
+        "2021": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 104,
+          "nominal_open_still_absent": 104
+        },
+        "2022": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 125,
+          "nominal_open_still_absent": 125
+        },
+        "2023": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 108,
+          "nominal_open_still_absent": 108
+        },
+        "2024": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 192,
+          "nominal_open_still_absent": 192
+        },
+        "2025": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 195,
+          "nominal_open_still_absent": 195
+        },
+        "2026": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 89,
+          "nominal_open_still_absent": 89
+        }
+      },
+      "counts": {
+        "attempts": 63,
+        "changed_context_rows": 0,
+        "changed_groups": 0,
+        "expected_context_rows": 125,
+        "groups": 63,
+        "identical_groups": 63,
+        "missing_context_rows": 0,
+        "new_nominal_closed_rows": 0,
+        "new_nominal_open_rows": 0,
+        "nominal_open_edge_slots": 88,
+        "nominal_open_missing_slots": 1828,
+        "nominal_open_still_absent": 1828,
+        "requests": 63,
+        "returned_rows": 125
+      },
+      "data_certified": false,
+      "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "data_writes": false,
+      "holiday_and_tradeability_verified": false,
+      "instrument": "GBP_USD",
+      "news_used": false,
+      "query_receipt_fingerprint_sha256": "7a5a4f704898125aa1fad6aa193fb7dc2d0f8a472a395bc16bc9b36811354519",
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "ALL_GAPS_REPRODUCED_AT_SOURCE",
+      "workflow_job_id": 152619533212
+    },
+    {
+      "backtest_permitted": false,
+      "broker_writes": false,
+      "by_utc_year": {
+        "2016": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 188,
+          "nominal_open_still_absent": 188
+        },
+        "2017": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 208,
+          "nominal_open_still_absent": 208
+        },
+        "2018": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 193,
+          "nominal_open_still_absent": 193
+        },
+        "2019": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 219,
+          "nominal_open_still_absent": 219
+        },
+        "2020": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 202,
+          "nominal_open_still_absent": 202
+        },
+        "2021": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 105,
+          "nominal_open_still_absent": 105
+        },
+        "2022": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 121,
+          "nominal_open_still_absent": 121
+        },
+        "2023": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 110,
+          "nominal_open_still_absent": 110
+        },
+        "2024": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 192,
+          "nominal_open_still_absent": 192
+        },
+        "2025": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 192,
+          "nominal_open_still_absent": 192
+        },
+        "2026": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 88,
+          "nominal_open_still_absent": 88
+        }
+      },
+      "counts": {
+        "attempts": 53,
+        "changed_context_rows": 0,
+        "changed_groups": 0,
+        "expected_context_rows": 105,
+        "groups": 53,
+        "identical_groups": 53,
+        "missing_context_rows": 0,
+        "new_nominal_closed_rows": 0,
+        "new_nominal_open_rows": 0,
+        "nominal_open_edge_slots": 88,
+        "nominal_open_missing_slots": 1818,
+        "nominal_open_still_absent": 1818,
+        "requests": 53,
+        "returned_rows": 105
+      },
+      "data_certified": false,
+      "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "data_writes": false,
+      "holiday_and_tradeability_verified": false,
+      "instrument": "EUR_USD",
+      "news_used": false,
+      "query_receipt_fingerprint_sha256": "1b61c9b62c05116ef821cb201c051e10a71e3e5c36fd382341692d744d9310ff",
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "ALL_GAPS_REPRODUCED_AT_SOURCE",
+      "workflow_job_id": 152619533333
+    },
+    {
+      "backtest_permitted": false,
+      "broker_writes": false,
+      "by_utc_year": {
+        "2016": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 193,
+          "nominal_open_still_absent": 193
+        },
+        "2017": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 209,
+          "nominal_open_still_absent": 209
+        },
+        "2018": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 193,
+          "nominal_open_still_absent": 193
+        },
+        "2019": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 229,
+          "nominal_open_still_absent": 229
+        },
+        "2020": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 204,
+          "nominal_open_still_absent": 204
+        },
+        "2021": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 115,
+          "nominal_open_still_absent": 115
+        },
+        "2022": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 143,
+          "nominal_open_still_absent": 143
+        },
+        "2023": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 103,
+          "nominal_open_still_absent": 103
+        },
+        "2024": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 199,
+          "nominal_open_still_absent": 199
+        },
+        "2025": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 192,
+          "nominal_open_still_absent": 192
+        },
+        "2026": {
+          "new_nominal_open_rows": 0,
+          "nominal_open_missing_slots": 88,
+          "nominal_open_still_absent": 88
+        }
+      },
+      "counts": {
+        "attempts": 93,
+        "changed_context_rows": 0,
+        "changed_groups": 0,
+        "expected_context_rows": 185,
+        "groups": 93,
+        "identical_groups": 93,
+        "missing_context_rows": 0,
+        "new_nominal_closed_rows": 0,
+        "new_nominal_open_rows": 0,
+        "nominal_open_edge_slots": 88,
+        "nominal_open_missing_slots": 1868,
+        "nominal_open_still_absent": 1868,
+        "requests": 93,
+        "returned_rows": 185
+      },
+      "data_certified": false,
+      "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "data_writes": false,
+      "holiday_and_tradeability_verified": false,
+      "instrument": "NZD_USD",
+      "news_used": false,
+      "query_receipt_fingerprint_sha256": "bba58ec8bd97ee29f7bac6a99026bda78507544242d24476565f46f441528767",
+      "source": "OANDA_PRACTICE_V20_GET",
+      "status": "ALL_GAPS_REPRODUCED_AT_SOURCE",
+      "workflow_job_id": 152619533531
+    }
+  ],
+  "main_unchanged": true,
+  "data_unchanged": true,
+  "data_integrity_verified": true,
+  "m15_source_gap_consistency_verified": true,
+  "m5_exhaustive_gap_requery_performed": false,
+  "holiday_and_tradeability_verified": false,
+  "full_market_coverage_certified": false,
+  "backtest_permitted": false,
+  "broker_writes": false,
+  "news_used": false
+}
