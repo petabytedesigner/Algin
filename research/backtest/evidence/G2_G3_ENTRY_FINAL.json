@@ -1,0 +1,794 @@
+{
+  "schema_version": 1,
+  "status": "G2_G3_COMPLETED_NOT_ADOPTED",
+  "workflow_run_id": 49636368016,
+  "workflow_job_id": 152871012280,
+  "workflow_commit": "5d7a94c997193ea8090f722c2402a399de490d49",
+  "workflow_conclusion": "success",
+  "tests_passed": 208,
+  "aggregate_commit": "586cd1cc6a622b98fb1175fe4dda72e2e7f5ffba",
+  "aggregate_sha256": "80cf5454ce3aa7ea23a09d29d6debf5d85391ca6504af38241599f63c90c52f7",
+  "aggregate_path": "research/backtest/evidence/G2_G3_ENTRY_AGGREGATE.json",
+  "preregistration": {
+    "base_aggregate_sha256": "63b073d9227f791aef7388e9a223ee89f4328dd0160107a69b5263317ba10ae3",
+    "code_sha": "5d7a94c997193ea8090f722c2402a399de490d49",
+    "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+    "environment_sha256": "c92b435e8fae56d2f7a397e59f1715f56191255bf92b45c0ca4e0078d3d9d9a0",
+    "input_signatures_sha256": "e0f1de26c8089d4568910d837d7f5c652898f70ae23c31231fb53ff8fa96e7a5",
+    "protocol_sha256": "213d96733b44f12958e5073645060856e30a376d54b98d613a748058dae2cebb",
+    "run_attempt": "1",
+    "state": "REGISTERED_BEFORE_TRACE_OR_PERFORMANCE",
+    "trial_ids": [
+      "G2_RELATIVE_SPREAD_12PCT_2016_2021",
+      "G3_OPTIONAL_SESSION_OFF_2016_2021"
+    ],
+    "workflow_run_id": "49636368016"
+  },
+  "protocol": {
+    "base_aggregate_sha256": "63b073d9227f791aef7388e9a223ee89f4328dd0160107a69b5263317ba10ae3",
+    "base_trace_sha256": "4ad1283c6d29ef1c8e2e42531fb2820eaf8d2b2660cc271e061ecbde49c705e4",
+    "base_trial": "F_BASELINE_V1_DEVELOPMENT_2016_2021",
+    "cost_scenario": "BASE_MODEL",
+    "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+    "decision_policy": "Both are independent variants versus F, not combined or selected by best return. No adoption on isolated descriptive results, missing conversion, insufficient independent samples, failed stress or holdout.",
+    "diagnostics": [
+      "Opening spread pips and relative planned-stop cost by declared pair including rejected candidates",
+      "Overlapping session and spread eligibility on exact opening quotes; missing openings separate",
+      "F exact trace hash and full SIGNAL_ONLY trade-audit hash reproduced before comparing"
+    ],
+    "execution_profile": "R0_REFERENCE",
+    "g1_not_adopted": true,
+    "g1_outcome_commit": "74c78687efddee11422ee2919ee73d3ffc2882ab",
+    "management": "FULL_SL_TP",
+    "mode": "SIGNAL_ONLY_DEVELOPMENT",
+    "news_used": false,
+    "operational_code_changes_authorized": false,
+    "paired_comparison": {
+      "equivalence_r": 0.05,
+      "min_nonempty_blocks": 30
+    },
+    "portfolio_variant_authorized": false,
+    "publication": "PUBLIC_AGGREGATES_PRIVATE_EPHEMERAL",
+    "schema_version": 1,
+    "scope": {
+      "from_utc": "2016-01-01T00:00:00+00:00",
+      "granularity": "M15",
+      "pairs": [
+        "EUR_USD",
+        "GBP_USD",
+        "USD_JPY",
+        "AUD_USD",
+        "USD_CAD",
+        "NZD_USD",
+        "EUR_JPY",
+        "GBP_JPY"
+      ],
+      "to_exclusive_utc": "2022-01-01T00:00:00+00:00"
+    },
+    "statistics": {
+      "confidence": 0.95,
+      "draws": 5000,
+      "seed": 187
+    },
+    "status": "PREREGISTERED_DEVELOPMENT_ONLY",
+    "trials": [
+      {
+        "hypothesis": "Relative cost gate aligns spread with planned risk rather than using the same pip threshold for heterogeneous stops. Compare outcomes and sample scarcity without dropping native spread or fees.",
+        "id": "G2_RELATIVE_SPREAD_12PCT_2016_2021",
+        "relative_threshold": "0.12",
+        "single_factor": "replace max_spread_pips=2.5 with spread <= 12% of tick-rounded planned stop distance"
+      },
+      {
+        "hypothesis": "Optional intraday window may exclude otherwise eligible opportunities. Compare same frozen signals with only intraday session restriction removed, retaining actual spread, all costs and nominal market-week gate.",
+        "id": "G3_OPTIONAL_SESSION_OFF_2016_2021",
+        "single_factor": "sessions_enabled true -> false; weekly market gate still enforced"
+      }
+    ],
+    "validation_final_authorized": false
+  },
+  "baseline_exactly_reproduced": true,
+  "native_rows": 1193664,
+  "diagnostics": {
+    "ALL": {
+      "counts": {
+        "absolute_pass_relative_reject": 36,
+        "absolute_spread_pass": 36,
+        "absolute_spread_reject": 207,
+        "exact_open": 243,
+        "joint_abs_and_session_not_pass": 210,
+        "joint_abs_and_session_pass": 33,
+        "joint_relative_and_session_not_pass": 239,
+        "joint_relative_and_session_pass": 4,
+        "outside_session_abs_pass": 3,
+        "relative_pass_absolute_reject": 4,
+        "relative_spread_pass": 4,
+        "relative_spread_reject": 239,
+        "selected": 243,
+        "session_pass": 205,
+        "session_reject": 38,
+        "weekly_pass": 243
+      },
+      "opening_spread_pips": {
+        "max": 21.9,
+        "mean": 3.4777777777777774,
+        "median": 3.2,
+        "min": 2.2,
+        "n": 243,
+        "p10": 2.4,
+        "p90": 4.4
+      },
+      "planned_stop_pips": {
+        "max": 49.5,
+        "mean": 11.358024691358025,
+        "median": 9.7,
+        "min": 3,
+        "n": 243,
+        "p10": 5.220000000000001,
+        "p90": 19.320000000000004
+      },
+      "spread_pct_planned_stop": {
+        "max": 106.06060606060606,
+        "mean": 37.741238820369645,
+        "median": 33.333333333333336,
+        "min": 9.705882352941176,
+        "n": 243,
+        "p10": 16.590476190476192,
+        "p90": 63.73626373626377
+      }
+    },
+    "AUD_USD": {
+      "counts": {
+        "absolute_pass_relative_reject": 23,
+        "absolute_spread_pass": 23,
+        "absolute_spread_reject": 10,
+        "exact_open": 33,
+        "joint_abs_and_session_not_pass": 11,
+        "joint_abs_and_session_pass": 22,
+        "joint_relative_and_session_not_pass": 32,
+        "joint_relative_and_session_pass": 1,
+        "outside_session_abs_pass": 1,
+        "relative_pass_absolute_reject": 1,
+        "relative_spread_pass": 1,
+        "relative_spread_reject": 32,
+        "selected": 33,
+        "session_pass": 30,
+        "session_reject": 3,
+        "weekly_pass": 33
+      },
+      "opening_spread_pips": {
+        "max": 3.3,
+        "mean": 2.533333333333333,
+        "median": 2.4,
+        "min": 2.2,
+        "n": 33,
+        "p10": 2.3,
+        "p90": 2.98
+      },
+      "planned_stop_pips": {
+        "max": 29.6,
+        "mean": 10.790909090909091,
+        "median": 8.7,
+        "min": 4.5,
+        "n": 33,
+        "p10": 5.0200000000000005,
+        "p90": 18.76
+      },
+      "spread_pct_planned_stop": {
+        "max": 58.69565217391305,
+        "mean": 28.730823668306943,
+        "median": 28.048780487804876,
+        "min": 11.14864864864865,
+        "n": 33,
+        "p10": 14.742493818438714,
+        "p90": 48.27458256029685
+      }
+    },
+    "EUR_JPY": {
+      "counts": {
+        "absolute_pass_relative_reject": 0,
+        "absolute_spread_reject": 24,
+        "exact_open": 24,
+        "joint_abs_and_session_not_pass": 24,
+        "joint_relative_and_session_not_pass": 24,
+        "outside_session_abs_pass": 0,
+        "relative_pass_absolute_reject": 0,
+        "relative_spread_reject": 24,
+        "selected": 24,
+        "session_pass": 18,
+        "session_reject": 6,
+        "weekly_pass": 24
+      },
+      "opening_spread_pips": {
+        "max": 11.8,
+        "mean": 4.0625,
+        "median": 3.6,
+        "min": 3,
+        "n": 24,
+        "p10": 3.23,
+        "p90": 4.5
+      },
+      "planned_stop_pips": {
+        "max": 32.9,
+        "mean": 12.233333333333333,
+        "median": 11.25,
+        "min": 3.5,
+        "n": 24,
+        "p10": 6.15,
+        "p90": 22.119999999999997
+      },
+      "spread_pct_planned_stop": {
+        "max": 102.85714285714286,
+        "mean": 43.681457982420305,
+        "median": 34.36411149825784,
+        "min": 13.677811550151976,
+        "n": 24,
+        "p10": 16.450497189796803,
+        "p90": 76.4774951076321
+      }
+    },
+    "EUR_USD": {
+      "counts": {
+        "absolute_pass_relative_reject": 1,
+        "absolute_spread_pass": 1,
+        "absolute_spread_reject": 32,
+        "exact_open": 33,
+        "joint_abs_and_session_not_pass": 32,
+        "joint_abs_and_session_pass": 1,
+        "joint_relative_and_session_not_pass": 33,
+        "outside_session_abs_pass": 0,
+        "relative_pass_absolute_reject": 0,
+        "relative_spread_reject": 33,
+        "selected": 33,
+        "session_pass": 27,
+        "session_reject": 6,
+        "weekly_pass": 33
+      },
+      "opening_spread_pips": {
+        "max": 5.8,
+        "mean": 2.9060606060606062,
+        "median": 2.8,
+        "min": 2.5,
+        "n": 33,
+        "p10": 2.62,
+        "p90": 3.18
+      },
+      "planned_stop_pips": {
+        "max": 23.4,
+        "mean": 8.748484848484848,
+        "median": 7,
+        "min": 3,
+        "n": 33,
+        "p10": 3.36,
+        "p90": 14.88
+      },
+      "spread_pct_planned_stop": {
+        "max": 106.06060606060606,
+        "mean": 44.26663894633449,
+        "median": 39.705882352941174,
+        "min": 13.675213675213675,
+        "n": 33,
+        "p10": 18.802816901408452,
+        "p90": 83.98989898989899
+      }
+    },
+    "GBP_JPY": {
+      "counts": {
+        "absolute_pass_relative_reject": 0,
+        "absolute_spread_reject": 25,
+        "exact_open": 25,
+        "joint_abs_and_session_not_pass": 25,
+        "joint_relative_and_session_not_pass": 24,
+        "joint_relative_and_session_pass": 1,
+        "outside_session_abs_pass": 0,
+        "relative_pass_absolute_reject": 1,
+        "relative_spread_pass": 1,
+        "relative_spread_reject": 24,
+        "selected": 25,
+        "session_pass": 21,
+        "session_reject": 4,
+        "weekly_pass": 25
+      },
+      "opening_spread_pips": {
+        "max": 21.9,
+        "mean": 5.8919999999999995,
+        "median": 4.5,
+        "min": 4,
+        "n": 25,
+        "p10": 4.08,
+        "p90": 7.540000000000005
+      },
+      "planned_stop_pips": {
+        "max": 49.5,
+        "mean": 19.392,
+        "median": 15.7,
+        "min": 9.1,
+        "n": 25,
+        "p10": 10.02,
+        "p90": 35.56000000000002
+      },
+      "spread_pct_planned_stop": {
+        "max": 95.3757225433526,
+        "mean": 34.53554162751616,
+        "median": 30.075187969924812,
+        "min": 11.922141119221411,
+        "n": 25,
+        "p10": 17.922510546224373,
+        "p90": 53.99796080208451
+      }
+    },
+    "GBP_USD": {
+      "counts": {
+        "absolute_pass_relative_reject": 0,
+        "absolute_spread_reject": 35,
+        "exact_open": 35,
+        "joint_abs_and_session_not_pass": 35,
+        "joint_relative_and_session_not_pass": 34,
+        "joint_relative_and_session_pass": 1,
+        "outside_session_abs_pass": 0,
+        "relative_pass_absolute_reject": 1,
+        "relative_spread_pass": 1,
+        "relative_spread_reject": 34,
+        "selected": 35,
+        "session_pass": 31,
+        "session_reject": 4,
+        "weekly_pass": 35
+      },
+      "opening_spread_pips": {
+        "max": 4.3,
+        "mean": 3.3342857142857145,
+        "median": 3.3,
+        "min": 2.9,
+        "n": 35,
+        "p10": 3,
+        "p90": 3.7
+      },
+      "planned_stop_pips": {
+        "max": 34,
+        "mean": 11.622857142857143,
+        "median": 9.7,
+        "min": 6.1,
+        "n": 35,
+        "p10": 7.2,
+        "p90": 16.900000000000002
+      },
+      "spread_pct_planned_stop": {
+        "max": 52.459016393442624,
+        "mean": 33.506478943519184,
+        "median": 34.69387755102041,
+        "min": 9.705882352941176,
+        "n": 35,
+        "p10": 17.942857142857147,
+        "p90": 46.833333333333336
+      }
+    },
+    "NZD_USD": {
+      "counts": {
+        "absolute_pass_relative_reject": 0,
+        "absolute_spread_reject": 27,
+        "exact_open": 27,
+        "joint_abs_and_session_not_pass": 27,
+        "joint_relative_and_session_not_pass": 27,
+        "outside_session_abs_pass": 0,
+        "relative_pass_absolute_reject": 0,
+        "relative_spread_reject": 27,
+        "selected": 27,
+        "session_pass": 22,
+        "session_reject": 5,
+        "weekly_pass": 27
+      },
+      "opening_spread_pips": {
+        "max": 5.5,
+        "mean": 3.555555555555555,
+        "median": 3.4,
+        "min": 3,
+        "n": 27,
+        "p10": 3.06,
+        "p90": 4.14
+      },
+      "planned_stop_pips": {
+        "max": 13.9,
+        "mean": 8.514814814814814,
+        "median": 8.1,
+        "min": 4,
+        "n": 27,
+        "p10": 5.22,
+        "p90": 12.440000000000001
+      },
+      "spread_pct_planned_stop": {
+        "max": 86.27450980392157,
+        "mean": 46.437075101443604,
+        "median": 40,
+        "min": 21.58273381294964,
+        "n": 27,
+        "p10": 30.89391304347826,
+        "p90": 73.2963374028857
+      }
+    },
+    "USD_CAD": {
+      "counts": {
+        "absolute_pass_relative_reject": 0,
+        "absolute_spread_reject": 41,
+        "exact_open": 41,
+        "joint_abs_and_session_not_pass": 41,
+        "joint_relative_and_session_not_pass": 40,
+        "joint_relative_and_session_pass": 1,
+        "outside_session_abs_pass": 0,
+        "relative_pass_absolute_reject": 1,
+        "relative_spread_pass": 1,
+        "relative_spread_reject": 40,
+        "selected": 41,
+        "session_pass": 35,
+        "session_reject": 6,
+        "weekly_pass": 41
+      },
+      "opening_spread_pips": {
+        "max": 5.9,
+        "mean": 3.4780487804878053,
+        "median": 3.4,
+        "min": 2.9,
+        "n": 41,
+        "p10": 3,
+        "p90": 3.9
+      },
+      "planned_stop_pips": {
+        "max": 25.1,
+        "mean": 11.158536585365853,
+        "median": 10.6,
+        "min": 3.5,
+        "n": 41,
+        "p10": 5.6,
+        "p90": 18.2
+      },
+      "spread_pct_planned_stop": {
+        "max": 105.35714285714286,
+        "mean": 38.88599174190212,
+        "median": 34.04255319148936,
+        "min": 11.952191235059761,
+        "n": 41,
+        "p10": 17.816091954022987,
+        "p90": 73.07692307692308
+      }
+    },
+    "USD_JPY": {
+      "counts": {
+        "absolute_pass_relative_reject": 12,
+        "absolute_spread_pass": 12,
+        "absolute_spread_reject": 13,
+        "exact_open": 25,
+        "joint_abs_and_session_not_pass": 15,
+        "joint_abs_and_session_pass": 10,
+        "joint_relative_and_session_not_pass": 25,
+        "outside_session_abs_pass": 2,
+        "relative_pass_absolute_reject": 0,
+        "relative_spread_reject": 25,
+        "selected": 25,
+        "session_pass": 21,
+        "session_reject": 4,
+        "weekly_pass": 25
+      },
+      "opening_spread_pips": {
+        "max": 3.3,
+        "mean": 2.62,
+        "median": 2.6,
+        "min": 2.4,
+        "n": 25,
+        "p10": 2.4,
+        "p90": 2.96
+      },
+      "planned_stop_pips": {
+        "max": 21.4,
+        "mean": 9.704,
+        "median": 8.5,
+        "min": 3.9,
+        "n": 25,
+        "p10": 5.32,
+        "p90": 17.480000000000004
+      },
+      "spread_pct_planned_stop": {
+        "max": 61.53846153846154,
+        "mean": 33.184311304821215,
+        "median": 30.392156862745097,
+        "min": 12.88659793814433,
+        "n": 25,
+        "p10": 15.798893050077886,
+        "p90": 49.63636363636364
+      }
+    }
+  },
+  "baseline": {
+    "breakeven": 0,
+    "closed": 33,
+    "duration_min_lower": {
+      "mean": 299.53125,
+      "observations": 32
+    },
+    "duration_min_upper": {
+      "mean": 314.0625,
+      "observations": 32
+    },
+    "expectancy_r": -0.02952271941346496,
+    "explicit_cost_r": {
+      "mean": 0.1083135999817941,
+      "observations": 32
+    },
+    "gross_expectancy_r": 0.07879088056832914,
+    "gross_pf": {
+      "status": "FINITE",
+      "value": 1.104051976158071
+    },
+    "known": 32,
+    "losses": 23,
+    "mae_known_r": {
+      "mean": 0.9170629025467976,
+      "observations": 32
+    },
+    "mae_possible_r": {
+      "mean": 1.0932006226260738,
+      "observations": 32
+    },
+    "mfe_known_r": {
+      "mean": 1.0756047965660578,
+      "observations": 32
+    },
+    "mfe_possible_r": {
+      "mean": 1.2484767813607887,
+      "observations": 32
+    },
+    "net_pf": {
+      "status": "FINITE",
+      "value": 0.9641927113891609
+    },
+    "opening_spread_stop_pct": {
+      "mean": 29.813603094750746,
+      "observations": 32
+    },
+    "possible_only_stops": 0,
+    "slippage_quote_r": {
+      "mean": 0.042583385314925434,
+      "observations": 32
+    },
+    "total_net_r": -0.9447270212308778,
+    "unknown": 1,
+    "unknown_paths": 0,
+    "win_rate": 0.28125,
+    "wins": 9
+  },
+  "variants": {
+    "G2_RELATIVE_SPREAD_12PCT_2016_2021": {
+      "summary": {
+        "breakeven": 0,
+        "closed": 4,
+        "duration_min_lower": {
+          "mean": 378.75,
+          "observations": 4
+        },
+        "duration_min_upper": {
+          "mean": 393.75,
+          "observations": 4
+        },
+        "expectancy_r": -0.044396456526302364,
+        "explicit_cost_r": {
+          "mean": 0.03309272080862535,
+          "observations": 4
+        },
+        "gross_expectancy_r": -0.011303735717676955,
+        "gross_pf": {
+          "status": "FINITE",
+          "value": 0.9851233974786037
+        },
+        "known": 4,
+        "losses": 3,
+        "mae_known_r": {
+          "mean": 0.784309530779747,
+          "observations": 4
+        },
+        "mae_possible_r": {
+          "mean": 0.9897939241721798,
+          "observations": 4
+        },
+        "mfe_known_r": {
+          "mean": 1.2856915739268682,
+          "observations": 4
+        },
+        "mfe_possible_r": {
+          "mean": 1.2908386327503973,
+          "observations": 4
+        },
+        "net_pf": {
+          "status": "FINITE",
+          "value": 0.9435248074798713
+        },
+        "opening_spread_stop_pct": {
+          "mean": 11.18221583896775,
+          "observations": 4
+        },
+        "possible_only_stops": 0,
+        "slippage_quote_r": {
+          "mean": 0.011266120383023317,
+          "observations": 4
+        },
+        "total_net_r": -0.17758582610520945,
+        "unknown": 0,
+        "unknown_paths": 0,
+        "win_rate": 0.25,
+        "wins": 1
+      },
+      "candidate_outcomes": {
+        "CLOSED_MODELED:STOP_INTRABAR": 3,
+        "CLOSED_MODELED:TARGET_INTRABAR": 1,
+        "REJECTED:ENTRY_SESSION_CLOSED": 38,
+        "REJECTED:ENTRY_SPREAD_LIMIT": 201
+      },
+      "positive_strata": {
+        "pair": {
+          "declared": 8,
+          "fraction_of_all_declared": 0.125,
+          "independent_support_verified": false,
+          "positive": 1,
+          "with_known_and_no_unknown": 4
+        },
+        "year": {
+          "declared": 6,
+          "fraction_of_all_declared": 0.16666666666666666,
+          "independent_support_verified": false,
+          "positive": 1,
+          "with_known_and_no_unknown": 4
+        }
+      },
+      "confidence": {
+        "empty_draws": 109,
+        "expectancy_r_ci": [
+          -1.055784715939583,
+          2.966906794117647
+        ],
+        "pf_ci": null,
+        "undefined_pf_draws": 167,
+        "valid_draws": 4891,
+        "win_rate_ci": [
+          0,
+          1
+        ]
+      }
+    },
+    "G3_OPTIONAL_SESSION_OFF_2016_2021": {
+      "summary": {
+        "breakeven": 0,
+        "closed": 36,
+        "duration_min_lower": {
+          "mean": 279,
+          "observations": 35
+        },
+        "duration_min_upper": {
+          "mean": 293.57142857142856,
+          "observations": 35
+        },
+        "expectancy_r": -0.01610811471317964,
+        "explicit_cost_r": {
+          "mean": 0.11077711248510573,
+          "observations": 35
+        },
+        "gross_expectancy_r": 0.09466899777192611,
+        "gross_pf": {
+          "status": "FINITE",
+          "value": 1.1254949857688552
+        },
+        "known": 35,
+        "losses": 25,
+        "mae_known_r": {
+          "mean": 0.9250637781958517,
+          "observations": 35
+        },
+        "mae_possible_r": {
+          "mean": 1.090259593911632,
+          "observations": 35
+        },
+        "mfe_known_r": {
+          "mean": 1.0680854243928632,
+          "observations": 35
+        },
+        "mfe_possible_r": {
+          "mean": 1.2438021481532404,
+          "observations": 35
+        },
+        "net_pf": {
+          "status": "FINITE",
+          "value": 0.980475414708882
+        },
+        "opening_spread_stop_pct": {
+          "mean": 31.546621551454084,
+          "observations": 35
+        },
+        "possible_only_stops": 0,
+        "slippage_quote_r": {
+          "mean": 0.04487318817847805,
+          "observations": 35
+        },
+        "total_net_r": -0.5637840149612856,
+        "unknown": 1,
+        "unknown_paths": 0,
+        "win_rate": 0.2857142857142857,
+        "wins": 10
+      },
+      "candidate_outcomes": {
+        "CLOSED_MODELED:STOP_GAP_OPEN": 1,
+        "CLOSED_MODELED:STOP_INTRABAR": 24,
+        "CLOSED_MODELED:TARGET_INTRABAR": 11,
+        "REJECTED:ENTRY_SPREAD_LIMIT": 207
+      },
+      "positive_strata": {
+        "pair": {
+          "declared": 8,
+          "fraction_of_all_declared": 0.125,
+          "independent_support_verified": false,
+          "positive": 1,
+          "with_known_and_no_unknown": 2
+        },
+        "year": {
+          "declared": 6,
+          "fraction_of_all_declared": 0.3333333333333333,
+          "independent_support_verified": false,
+          "positive": 2,
+          "with_known_and_no_unknown": 5
+        }
+      },
+      "confidence": {
+        "empty_draws": 0,
+        "expectancy_r_ci": [
+          -0.6254434381421067,
+          0.6281855677078266
+        ],
+        "pf_ci": [
+          0.37612572693230917,
+          1.9807270430168131
+        ],
+        "undefined_pf_draws": 0,
+        "valid_draws": 5000,
+        "win_rate_ci": [
+          0.1332894736842107,
+          0.4473684210526316
+        ]
+      }
+    }
+  },
+  "comparisons": {
+    "G2_RELATIVE_SPREAD_12PCT_2016_2021": {
+      "blocks": 313,
+      "confidence": 0.95,
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "delta_ci": null,
+      "delta_expectancy_r": -0.014873737112837349,
+      "draws_requested": 5000,
+      "empty_draws": 0,
+      "equivalence_r": 0.05,
+      "method": "PAIRED_CALENDAR_BLOCK_BOOTSTRAP",
+      "seed": 187,
+      "valid_draws": 0
+    },
+    "G3_OPTIONAL_SESSION_OFF_2016_2021": {
+      "blocks": 313,
+      "confidence": 0.95,
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "delta_ci": null,
+      "delta_expectancy_r": 0.013414604700285371,
+      "draws_requested": 5000,
+      "empty_draws": 0,
+      "equivalence_r": 0.05,
+      "method": "PAIRED_CALENDAR_BLOCK_BOOTSTRAP",
+      "seed": 187,
+      "valid_draws": 0
+    }
+  },
+  "observations": [
+    "243/243 F candidates had exact observed native openings. 207 exceed the absolute 2.5 pip limit, including overlapping session failures; 172 were first-reason spread failures. Median spread 3.2 pip, planned stop 9.7 pip, median actual candidate spread/stop ratio 33.3333%.",
+    "G2 relative 12% passes four different setup opportunities (all failed original absolute spread gate); four closed, expectancy -0.0444R, PF 0.944. Extremely small sample; no adoption.",
+    "G3 removes only optional session eligibility and allows three additional closed trades under the original spread limit. Expectancy -0.0161R, PF .9805; descriptive minor change not a demonstrated advantage. Keep session policy frozen.",
+    "Both joint comparison decisions INSUFFICIENT_EVIDENCE; F has one unresolved monetary outcome, paired interval not reported. No data from validation/final and no operational changes."
+  ],
+  "historical_trials_total_in_new_backtest": 4,
+  "validation_or_final_read": false,
+  "news_used": false,
+  "broker_calls": false,
+  "live_orders_authorized": false,
+  "cleanup_step_success": true,
+  "next": "G4: isolated research half-risk-after-three recovery, same R0 risk caps and current terms snapshot as F."
+}
