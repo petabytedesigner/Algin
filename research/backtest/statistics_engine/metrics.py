@@ -144,26 +144,26 @@ def streak(df):
 def drawdown(points):
     """Chronological (timestamp, NAV or None) observations, not intrabar path."""
     peak=None;peak_at=None;start=None;crossed=False;previous=None;last=None
-    max_dd=Decimal(0);episodes=[];missing=0;n=0
+    max_dd=Decimal(0);episodes=[];missing=0;n=0;unknown_since_peak=False
     for t,x in points:
         if previous is not None and t<previous:fail("NAV_TIME_ORDER")
         previous=t;n+=1
         if x is None:
-            missing+=1
+            missing+=1;unknown_since_peak=True
             if start is not None:crossed=True
             continue
         v=dec(x);last=t
         if peak is None:
             if v<=0:fail("NAV_INITIAL_NOT_POSITIVE")
-            peak=v;peak_at=t;continue
+            peak=v;peak_at=t;unknown_since_peak=False;continue
         if v>=peak:
             if start is not None:
                 episodes.append({"peak_at":peak_at.isoformat(),"first_underwater_at":start.isoformat(),
                     "end_at":t.isoformat(),"seconds_from_peak":(t-peak_at).total_seconds(),
                     "recovered":True,"crosses_unknown":crossed})
-            peak=v;peak_at=t;start=None;crossed=False
+            peak=v;peak_at=t;start=None;crossed=False;unknown_since_peak=False
         else:
-            if start is None:start=t;crossed=False
+            if start is None:start=t;crossed=unknown_since_peak
             max_dd=max(max_dd,(peak-v)/peak*100)
     if start is not None:
         episodes.append({"peak_at":peak_at.isoformat(),"first_underwater_at":start.isoformat(),
@@ -181,7 +181,7 @@ def portfolio_report(records,*,expected_head,expected_count,years,pairs):
     """
     results=[];points=[];balance=[];funnel=Counter();limiters=Counter();flags=Counter()
     cash=None;cash_known=True;init=None;end=None;final=None;n=0;last_kind=None
-    filled=set();closed=set();horizon=set()
+    filled=set();closed=set();horizon=set();maxima={}
     def consume():
         nonlocal cash,cash_known,init,end,final,n,last_kind
         for rec in records:
@@ -209,6 +209,14 @@ def portfolio_report(records,*,expected_head,expected_count,years,pairs):
                 if s["balance"] is not None and (not cash_known or dec(s["balance"])!=cash):fail("BALANCE_RECONCILIATION")
                 points.append((t,s["nav"]));balance.append((t,s["balance"]))
                 if s["valuation_issue"]:flags[s["valuation_issue"]]+=1
+                for field in ("reserved_slots","grade_a","grade_b","reserved_risk_pct","actual_initial_risk_pct",
+                              "reserved_margin_home","margin_used"):
+                    if s[field] is not None:maxima[field]=max(maxima.get(field,Decimal(0)),dec(s[field]))
+                if s["margin_used"] is not None and s["nav"] is not None and dec(s["nav"])>0:
+                    maxima["margin_used_pct_nav"]=max(maxima.get("margin_used_pct_nav",Decimal(0)),dec(s["margin_used"])/dec(s["nav"])*100)
+                for currency,risk in s["gross_currency_risk_pct"].items():
+                    field="gross_currency_risk_pct:"+currency
+                    maxima[field]=max(maxima.get(field,Decimal(0)),dec(risk))
                 if kind=="FINAL_SNAPSHOT":
                     if final is not None:fail("DUPLICATE_FINAL")
                     final=s
@@ -245,5 +253,6 @@ def portfolio_report(records,*,expected_head,expected_count,years,pairs):
          "initial_capital":num(init["initial_capital"]),"final_balance":optional(final["balance"]),
          "final_nav":optional(final["nav"]),"funnel_first_reason":dict(funnel),
          "sizing_limiters":dict(limiters),"uncertainty_flags":dict(flags),
+         "max_observed_reservations_and_margin":{k:num(v) for k,v in maxima.items()},
          "coverage_verified":False,"acceptance_certified":False}
     return rep,df
