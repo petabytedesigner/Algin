@@ -25,7 +25,7 @@ def calendar_blocks(frames,start,end):
     reach=list(range(hi-lo+1))
     for df in frames:
         for t in df.itertuples(index=False):
-            if not start<=t.entry<t.recognized<=end and not start<=t.entry==t.recognized<=end:
+            if not (start<=t.entry<end and t.entry<=t.recognized<=end):
                 fail("RESAMPLE_TRADE_SCOPE")
             a=_week(t.entry)-lo;b=min(hi,_week(t.recognized))-lo
             if a<0 or a>=len(reach) or b<a:fail("RESAMPLE_TRADE_SCOPE")
@@ -40,7 +40,7 @@ def calendar_blocks(frames,start,end):
     for df in frames:
         blocks=[[] for _ in output]
         # Preserve ledger order within each block, including ties.
-        for t in df.itertuples(index=False):
+        for t in df.sort_values("recognized",kind="stable").itertuples(index=False):
             if t.known:
                 if not np.isfinite(t.net_r):fail("INVALID_RESAMPLE_R")
                 blocks[index[_week(t.entry)]].append(float(t.net_r))
