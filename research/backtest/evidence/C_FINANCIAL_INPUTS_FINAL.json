@@ -1,0 +1,1681 @@
+{
+  "schema_version": 1,
+  "status": "FINANCIAL_INPUTS_ENGINEERING_VERIFIED_COST_ASSUMPTIONS_PENDING",
+  "source": "OANDA_PRACTICE_ONLY",
+  "data_price_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+  "meta": {
+    "failed_run": {
+      "id": 49574465665,
+      "job": 152648595831,
+      "reason": "CATALOG_HTTP_307",
+      "branch_absent_verified": true,
+      "no_redirect_followed": true
+    },
+    "diagnostic_success": {
+      "run": 49575200590,
+      "job": 152651212199,
+      "code_commit": "371d0c4937a6d3b4c986bf9b87ca1683caea9c11",
+      "tests_passed": 81,
+      "private_receipt_commit": "f1281356202adc4f91b31b8bf8bf1ac1595732be",
+      "private_receipt_blob_sha": "360a532d65a1814ece0972e0710459bef8ae54b5",
+      "readback_verified": true
+    },
+    "summary": {
+      "broker_writes": false,
+      "captured_at_utc": "2026-12-15T15:24:05.730107+00:00",
+      "data_price_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+      "historical_costs_verified": false,
+      "historical_metadata_verified": false,
+      "instrument_count": 8,
+      "receipt_sha256": "3871330912f60cd0e56bd1365d5e198faa10ae1f415b634b2072fc93f0e9b948",
+      "source": "OANDA_PRACTICE_V20_ACCOUNT_INSTRUMENTS_GET",
+      "status": "CURRENT_METADATA_SNAPSHOT_VERIFIED_NOT_HISTORICAL",
+      "structural": [
+        {
+          "commission_present": false,
+          "display_precision": 5,
+          "financing_present": true,
+          "instrument": "EUR_USD",
+          "pip_size": "0.0001",
+          "trade_units_precision": 0
+        },
+        {
+          "commission_present": false,
+          "display_precision": 5,
+          "financing_present": true,
+          "instrument": "GBP_USD",
+          "pip_size": "0.0001",
+          "trade_units_precision": 0
+        },
+        {
+          "commission_present": false,
+          "display_precision": 3,
+          "financing_present": true,
+          "instrument": "USD_JPY",
+          "pip_size": "0.01",
+          "trade_units_precision": 0
+        },
+        {
+          "commission_present": false,
+          "display_precision": 5,
+          "financing_present": true,
+          "instrument": "AUD_USD",
+          "pip_size": "0.0001",
+          "trade_units_precision": 0
+        },
+        {
+          "commission_present": false,
+          "display_precision": 5,
+          "financing_present": true,
+          "instrument": "USD_CAD",
+          "pip_size": "0.0001",
+          "trade_units_precision": 0
+        },
+        {
+          "commission_present": false,
+          "display_precision": 5,
+          "financing_present": true,
+          "instrument": "NZD_USD",
+          "pip_size": "0.0001",
+          "trade_units_precision": 0
+        },
+        {
+          "commission_present": false,
+          "display_precision": 3,
+          "financing_present": true,
+          "instrument": "EUR_JPY",
+          "pip_size": "0.01",
+          "trade_units_precision": 0
+        },
+        {
+          "commission_present": false,
+          "display_precision": 3,
+          "financing_present": true,
+          "instrument": "GBP_JPY",
+          "pip_size": "0.01",
+          "trade_units_precision": 0
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "workflow_run": 49575133757,
+    "workflow_job": 152650977538,
+    "code_commit": "1cef9af15777f57ed8fd0cf433295626662de218",
+    "tests_passed": 81,
+    "totals": {
+      "EUR": {
+        "observed_pair_bars": 2178741,
+        "missing_any_required_conversion": 401,
+        "complete_pair_bars": 2178340,
+        "availability_pct": 99.98159487520545
+      },
+      "USD": {
+        "observed_pair_bars": 2178741,
+        "missing_any_required_conversion": 102,
+        "complete_pair_bars": 2178639,
+        "availability_pct": 99.99531839718443
+      }
+    },
+    "accounts": {
+      "EUR": {
+        "AUD_USD": {
+          "margin_route": [
+            "AUD_USD",
+            "EUR_USD"
+          ],
+          "pnl_route": [
+            "EUR_USD"
+          ],
+          "total": {
+            "missing_any_required_conversion": 20,
+            "missing_cost_conversion": 20,
+            "missing_margin_conversion": 20,
+            "missing_pnl_conversion": 20,
+            "observed_bars": 272241
+          },
+          "usd_notional_route": [
+            "AUD_USD"
+          ],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24854
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24752
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24857
+            },
+            "2019": {
+              "missing_any_required_conversion": 5,
+              "missing_cost_conversion": 5,
+              "missing_margin_conversion": 5,
+              "missing_pnl_conversion": 5,
+              "observed_bars": 24791
+            },
+            "2020": {
+              "missing_any_required_conversion": 4,
+              "missing_cost_conversion": 4,
+              "missing_margin_conversion": 4,
+              "missing_pnl_conversion": 4,
+              "observed_bars": 24941
+            },
+            "2021": {
+              "missing_any_required_conversion": 9,
+              "missing_cost_conversion": 9,
+              "missing_margin_conversion": 9,
+              "missing_pnl_conversion": 9,
+              "observed_bars": 24929
+            },
+            "2022": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24810
+            },
+            "2023": {
+              "missing_any_required_conversion": 2,
+              "missing_cost_conversion": 2,
+              "missing_margin_conversion": 2,
+              "missing_pnl_conversion": 2,
+              "observed_bars": 24859
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24960
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24864
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23624
+            }
+          }
+        },
+        "EUR_JPY": {
+          "margin_route": [],
+          "pnl_route": [
+            "EUR_JPY"
+          ],
+          "total": {
+            "missing_any_required_conversion": 29,
+            "missing_cost_conversion": 29,
+            "missing_margin_conversion": 0,
+            "missing_pnl_conversion": 0,
+            "observed_bars": 272327
+          },
+          "usd_notional_route": [
+            "EUR_USD"
+          ],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24859
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24762
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24863
+            },
+            "2019": {
+              "missing_any_required_conversion": 8,
+              "missing_cost_conversion": 8,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24840
+            },
+            "2020": {
+              "missing_any_required_conversion": 4,
+              "missing_cost_conversion": 4,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24948
+            },
+            "2021": {
+              "missing_any_required_conversion": 9,
+              "missing_cost_conversion": 9,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24946
+            },
+            "2022": {
+              "missing_any_required_conversion": 6,
+              "missing_cost_conversion": 6,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24807
+            },
+            "2023": {
+              "missing_any_required_conversion": 2,
+              "missing_cost_conversion": 2,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24860
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24959
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24862
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23621
+            }
+          }
+        },
+        "EUR_USD": {
+          "margin_route": [],
+          "pnl_route": [
+            "EUR_USD"
+          ],
+          "total": {
+            "missing_any_required_conversion": 0,
+            "missing_cost_conversion": 0,
+            "missing_margin_conversion": 0,
+            "missing_pnl_conversion": 0,
+            "observed_bars": 272361
+          },
+          "usd_notional_route": [
+            "EUR_USD"
+          ],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24860
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24762
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24863
+            },
+            "2019": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24838
+            },
+            "2020": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24950
+            },
+            "2021": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24943
+            },
+            "2022": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24839
+            },
+            "2023": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24858
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24960
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24864
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23624
+            }
+          }
+        },
+        "GBP_JPY": {
+          "margin_route": [
+            "GBP_USD",
+            "EUR_USD"
+          ],
+          "pnl_route": [
+            "EUR_JPY"
+          ],
+          "total": {
+            "missing_any_required_conversion": 121,
+            "missing_cost_conversion": 62,
+            "missing_margin_conversion": 62,
+            "missing_pnl_conversion": 63,
+            "observed_bars": 272384
+          },
+          "usd_notional_route": [
+            "GBP_USD"
+          ],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 3,
+              "missing_cost_conversion": 3,
+              "missing_margin_conversion": 3,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24858
+            },
+            "2017": {
+              "missing_any_required_conversion": 1,
+              "missing_cost_conversion": 1,
+              "missing_margin_conversion": 1,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24762
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24863
+            },
+            "2019": {
+              "missing_any_required_conversion": 22,
+              "missing_cost_conversion": 17,
+              "missing_margin_conversion": 17,
+              "missing_pnl_conversion": 9,
+              "observed_bars": 24849
+            },
+            "2020": {
+              "missing_any_required_conversion": 15,
+              "missing_cost_conversion": 9,
+              "missing_margin_conversion": 9,
+              "missing_pnl_conversion": 6,
+              "observed_bars": 24954
+            },
+            "2021": {
+              "missing_any_required_conversion": 23,
+              "missing_cost_conversion": 17,
+              "missing_margin_conversion": 17,
+              "missing_pnl_conversion": 6,
+              "observed_bars": 24951
+            },
+            "2022": {
+              "missing_any_required_conversion": 48,
+              "missing_cost_conversion": 10,
+              "missing_margin_conversion": 10,
+              "missing_pnl_conversion": 38,
+              "observed_bars": 24845
+            },
+            "2023": {
+              "missing_any_required_conversion": 2,
+              "missing_cost_conversion": 2,
+              "missing_margin_conversion": 2,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24859
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24958
+            },
+            "2025": {
+              "missing_any_required_conversion": 3,
+              "missing_cost_conversion": 2,
+              "missing_margin_conversion": 2,
+              "missing_pnl_conversion": 1,
+              "observed_bars": 24861
+            },
+            "2026": {
+              "missing_any_required_conversion": 4,
+              "missing_cost_conversion": 1,
+              "missing_margin_conversion": 1,
+              "missing_pnl_conversion": 3,
+              "observed_bars": 23624
+            }
+          }
+        },
+        "GBP_USD": {
+          "margin_route": [
+            "GBP_USD",
+            "EUR_USD"
+          ],
+          "pnl_route": [
+            "EUR_USD"
+          ],
+          "total": {
+            "missing_any_required_conversion": 26,
+            "missing_cost_conversion": 26,
+            "missing_margin_conversion": 26,
+            "missing_pnl_conversion": 26,
+            "observed_bars": 272355
+          },
+          "usd_notional_route": [
+            "GBP_USD"
+          ],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24856
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24761
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24863
+            },
+            "2019": {
+              "missing_any_required_conversion": 11,
+              "missing_cost_conversion": 11,
+              "missing_margin_conversion": 11,
+              "missing_pnl_conversion": 11,
+              "observed_bars": 24843
+            },
+            "2020": {
+              "missing_any_required_conversion": 4,
+              "missing_cost_conversion": 4,
+              "missing_margin_conversion": 4,
+              "missing_pnl_conversion": 4,
+              "observed_bars": 24949
+            },
+            "2021": {
+              "missing_any_required_conversion": 9,
+              "missing_cost_conversion": 9,
+              "missing_margin_conversion": 9,
+              "missing_pnl_conversion": 9,
+              "observed_bars": 24944
+            },
+            "2022": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24835
+            },
+            "2023": {
+              "missing_any_required_conversion": 2,
+              "missing_cost_conversion": 2,
+              "missing_margin_conversion": 2,
+              "missing_pnl_conversion": 2,
+              "observed_bars": 24860
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24960
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24861
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23623
+            }
+          }
+        },
+        "NZD_USD": {
+          "margin_route": [
+            "NZD_USD",
+            "EUR_USD"
+          ],
+          "pnl_route": [
+            "EUR_USD"
+          ],
+          "total": {
+            "missing_any_required_conversion": 56,
+            "missing_cost_conversion": 56,
+            "missing_margin_conversion": 56,
+            "missing_pnl_conversion": 56,
+            "observed_bars": 272327
+          },
+          "usd_notional_route": [
+            "NZD_USD"
+          ],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24855
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24761
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24863
+            },
+            "2019": {
+              "missing_any_required_conversion": 18,
+              "missing_cost_conversion": 18,
+              "missing_margin_conversion": 18,
+              "missing_pnl_conversion": 18,
+              "observed_bars": 24839
+            },
+            "2020": {
+              "missing_any_required_conversion": 3,
+              "missing_cost_conversion": 3,
+              "missing_margin_conversion": 3,
+              "missing_pnl_conversion": 3,
+              "observed_bars": 24948
+            },
+            "2021": {
+              "missing_any_required_conversion": 14,
+              "missing_cost_conversion": 14,
+              "missing_margin_conversion": 14,
+              "missing_pnl_conversion": 14,
+              "observed_bars": 24938
+            },
+            "2022": {
+              "missing_any_required_conversion": 10,
+              "missing_cost_conversion": 10,
+              "missing_margin_conversion": 10,
+              "missing_pnl_conversion": 10,
+              "observed_bars": 24817
+            },
+            "2023": {
+              "missing_any_required_conversion": 8,
+              "missing_cost_conversion": 8,
+              "missing_margin_conversion": 8,
+              "missing_pnl_conversion": 8,
+              "observed_bars": 24865
+            },
+            "2024": {
+              "missing_any_required_conversion": 3,
+              "missing_cost_conversion": 3,
+              "missing_margin_conversion": 3,
+              "missing_pnl_conversion": 3,
+              "observed_bars": 24953
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24864
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23624
+            }
+          }
+        },
+        "USD_CAD": {
+          "margin_route": [
+            "EUR_USD"
+          ],
+          "pnl_route": [
+            "USD_CAD",
+            "EUR_USD"
+          ],
+          "total": {
+            "missing_any_required_conversion": 50,
+            "missing_cost_conversion": 50,
+            "missing_margin_conversion": 50,
+            "missing_pnl_conversion": 50,
+            "observed_bars": 272365
+          },
+          "usd_notional_route": [],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24859
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24762
+            },
+            "2018": {
+              "missing_any_required_conversion": 2,
+              "missing_cost_conversion": 2,
+              "missing_margin_conversion": 2,
+              "missing_pnl_conversion": 2,
+              "observed_bars": 24865
+            },
+            "2019": {
+              "missing_any_required_conversion": 29,
+              "missing_cost_conversion": 29,
+              "missing_margin_conversion": 29,
+              "missing_pnl_conversion": 29,
+              "observed_bars": 24850
+            },
+            "2020": {
+              "missing_any_required_conversion": 4,
+              "missing_cost_conversion": 4,
+              "missing_margin_conversion": 4,
+              "missing_pnl_conversion": 4,
+              "observed_bars": 24938
+            },
+            "2021": {
+              "missing_any_required_conversion": 7,
+              "missing_cost_conversion": 7,
+              "missing_margin_conversion": 7,
+              "missing_pnl_conversion": 7,
+              "observed_bars": 24941
+            },
+            "2022": {
+              "missing_any_required_conversion": 6,
+              "missing_cost_conversion": 6,
+              "missing_margin_conversion": 6,
+              "missing_pnl_conversion": 6,
+              "observed_bars": 24844
+            },
+            "2023": {
+              "missing_any_required_conversion": 2,
+              "missing_cost_conversion": 2,
+              "missing_margin_conversion": 2,
+              "missing_pnl_conversion": 2,
+              "observed_bars": 24859
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24960
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24864
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23623
+            }
+          }
+        },
+        "USD_JPY": {
+          "margin_route": [
+            "EUR_USD"
+          ],
+          "pnl_route": [
+            "EUR_JPY"
+          ],
+          "total": {
+            "missing_any_required_conversion": 99,
+            "missing_cost_conversion": 39,
+            "missing_margin_conversion": 39,
+            "missing_pnl_conversion": 78,
+            "observed_bars": 272381
+          },
+          "usd_notional_route": [],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24859
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24761
+            },
+            "2018": {
+              "missing_any_required_conversion": 1,
+              "missing_cost_conversion": 1,
+              "missing_margin_conversion": 1,
+              "missing_pnl_conversion": 1,
+              "observed_bars": 24864
+            },
+            "2019": {
+              "missing_any_required_conversion": 27,
+              "missing_cost_conversion": 22,
+              "missing_margin_conversion": 22,
+              "missing_pnl_conversion": 21,
+              "observed_bars": 24856
+            },
+            "2020": {
+              "missing_any_required_conversion": 10,
+              "missing_cost_conversion": 5,
+              "missing_margin_conversion": 5,
+              "missing_pnl_conversion": 6,
+              "observed_bars": 24944
+            },
+            "2021": {
+              "missing_any_required_conversion": 15,
+              "missing_cost_conversion": 9,
+              "missing_margin_conversion": 9,
+              "missing_pnl_conversion": 6,
+              "observed_bars": 24950
+            },
+            "2022": {
+              "missing_any_required_conversion": 38,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 38,
+              "observed_bars": 24839
+            },
+            "2023": {
+              "missing_any_required_conversion": 2,
+              "missing_cost_conversion": 2,
+              "missing_margin_conversion": 2,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24860
+            },
+            "2024": {
+              "missing_any_required_conversion": 1,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 1,
+              "observed_bars": 24960
+            },
+            "2025": {
+              "missing_any_required_conversion": 2,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 2,
+              "observed_bars": 24864
+            },
+            "2026": {
+              "missing_any_required_conversion": 3,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 3,
+              "observed_bars": 23624
+            }
+          }
+        }
+      },
+      "USD": {
+        "AUD_USD": {
+          "margin_route": [
+            "AUD_USD"
+          ],
+          "pnl_route": [],
+          "total": {
+            "missing_any_required_conversion": 0,
+            "missing_cost_conversion": 0,
+            "missing_margin_conversion": 0,
+            "missing_pnl_conversion": 0,
+            "observed_bars": 272241
+          },
+          "usd_notional_route": [
+            "AUD_USD"
+          ],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24854
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24752
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24857
+            },
+            "2019": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24791
+            },
+            "2020": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24941
+            },
+            "2021": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24929
+            },
+            "2022": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24810
+            },
+            "2023": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24859
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24960
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24864
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23624
+            }
+          }
+        },
+        "EUR_JPY": {
+          "margin_route": [
+            "EUR_USD"
+          ],
+          "pnl_route": [
+            "USD_JPY"
+          ],
+          "total": {
+            "missing_any_required_conversion": 45,
+            "missing_cost_conversion": 29,
+            "missing_margin_conversion": 29,
+            "missing_pnl_conversion": 24,
+            "observed_bars": 272327
+          },
+          "usd_notional_route": [
+            "EUR_USD"
+          ],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24859
+            },
+            "2017": {
+              "missing_any_required_conversion": 1,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 1,
+              "observed_bars": 24762
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24863
+            },
+            "2019": {
+              "missing_any_required_conversion": 11,
+              "missing_cost_conversion": 8,
+              "missing_margin_conversion": 8,
+              "missing_pnl_conversion": 5,
+              "observed_bars": 24840
+            },
+            "2020": {
+              "missing_any_required_conversion": 14,
+              "missing_cost_conversion": 4,
+              "missing_margin_conversion": 4,
+              "missing_pnl_conversion": 10,
+              "observed_bars": 24948
+            },
+            "2021": {
+              "missing_any_required_conversion": 11,
+              "missing_cost_conversion": 9,
+              "missing_margin_conversion": 9,
+              "missing_pnl_conversion": 2,
+              "observed_bars": 24946
+            },
+            "2022": {
+              "missing_any_required_conversion": 6,
+              "missing_cost_conversion": 6,
+              "missing_margin_conversion": 6,
+              "missing_pnl_conversion": 6,
+              "observed_bars": 24807
+            },
+            "2023": {
+              "missing_any_required_conversion": 2,
+              "missing_cost_conversion": 2,
+              "missing_margin_conversion": 2,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24860
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24959
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24862
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23621
+            }
+          }
+        },
+        "EUR_USD": {
+          "margin_route": [
+            "EUR_USD"
+          ],
+          "pnl_route": [],
+          "total": {
+            "missing_any_required_conversion": 0,
+            "missing_cost_conversion": 0,
+            "missing_margin_conversion": 0,
+            "missing_pnl_conversion": 0,
+            "observed_bars": 272361
+          },
+          "usd_notional_route": [
+            "EUR_USD"
+          ],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24860
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24762
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24863
+            },
+            "2019": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24838
+            },
+            "2020": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24950
+            },
+            "2021": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24943
+            },
+            "2022": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24839
+            },
+            "2023": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24858
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24960
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24864
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23624
+            }
+          }
+        },
+        "GBP_JPY": {
+          "margin_route": [
+            "GBP_USD"
+          ],
+          "pnl_route": [
+            "USD_JPY"
+          ],
+          "total": {
+            "missing_any_required_conversion": 57,
+            "missing_cost_conversion": 37,
+            "missing_margin_conversion": 37,
+            "missing_pnl_conversion": 27,
+            "observed_bars": 272384
+          },
+          "usd_notional_route": [
+            "GBP_USD"
+          ],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 3,
+              "missing_cost_conversion": 3,
+              "missing_margin_conversion": 3,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24858
+            },
+            "2017": {
+              "missing_any_required_conversion": 2,
+              "missing_cost_conversion": 1,
+              "missing_margin_conversion": 1,
+              "missing_pnl_conversion": 1,
+              "observed_bars": 24762
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24863
+            },
+            "2019": {
+              "missing_any_required_conversion": 13,
+              "missing_cost_conversion": 7,
+              "missing_margin_conversion": 7,
+              "missing_pnl_conversion": 7,
+              "observed_bars": 24849
+            },
+            "2020": {
+              "missing_any_required_conversion": 16,
+              "missing_cost_conversion": 5,
+              "missing_margin_conversion": 5,
+              "missing_pnl_conversion": 11,
+              "observed_bars": 24954
+            },
+            "2021": {
+              "missing_any_required_conversion": 10,
+              "missing_cost_conversion": 8,
+              "missing_margin_conversion": 8,
+              "missing_pnl_conversion": 2,
+              "observed_bars": 24951
+            },
+            "2022": {
+              "missing_any_required_conversion": 10,
+              "missing_cost_conversion": 10,
+              "missing_margin_conversion": 10,
+              "missing_pnl_conversion": 6,
+              "observed_bars": 24845
+            },
+            "2023": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24859
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24958
+            },
+            "2025": {
+              "missing_any_required_conversion": 2,
+              "missing_cost_conversion": 2,
+              "missing_margin_conversion": 2,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24861
+            },
+            "2026": {
+              "missing_any_required_conversion": 1,
+              "missing_cost_conversion": 1,
+              "missing_margin_conversion": 1,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23624
+            }
+          }
+        },
+        "GBP_USD": {
+          "margin_route": [
+            "GBP_USD"
+          ],
+          "pnl_route": [],
+          "total": {
+            "missing_any_required_conversion": 0,
+            "missing_cost_conversion": 0,
+            "missing_margin_conversion": 0,
+            "missing_pnl_conversion": 0,
+            "observed_bars": 272355
+          },
+          "usd_notional_route": [
+            "GBP_USD"
+          ],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24856
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24761
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24863
+            },
+            "2019": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24843
+            },
+            "2020": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24949
+            },
+            "2021": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24944
+            },
+            "2022": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24835
+            },
+            "2023": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24860
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24960
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24861
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23623
+            }
+          }
+        },
+        "NZD_USD": {
+          "margin_route": [
+            "NZD_USD"
+          ],
+          "pnl_route": [],
+          "total": {
+            "missing_any_required_conversion": 0,
+            "missing_cost_conversion": 0,
+            "missing_margin_conversion": 0,
+            "missing_pnl_conversion": 0,
+            "observed_bars": 272327
+          },
+          "usd_notional_route": [
+            "NZD_USD"
+          ],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24855
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24761
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24863
+            },
+            "2019": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24839
+            },
+            "2020": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24948
+            },
+            "2021": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24938
+            },
+            "2022": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24817
+            },
+            "2023": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24865
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24953
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24864
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23624
+            }
+          }
+        },
+        "USD_CAD": {
+          "margin_route": [],
+          "pnl_route": [
+            "USD_CAD"
+          ],
+          "total": {
+            "missing_any_required_conversion": 0,
+            "missing_cost_conversion": 0,
+            "missing_margin_conversion": 0,
+            "missing_pnl_conversion": 0,
+            "observed_bars": 272365
+          },
+          "usd_notional_route": [],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24859
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24762
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24865
+            },
+            "2019": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24850
+            },
+            "2020": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24938
+            },
+            "2021": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24941
+            },
+            "2022": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24844
+            },
+            "2023": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24859
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24960
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24864
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23623
+            }
+          }
+        },
+        "USD_JPY": {
+          "margin_route": [],
+          "pnl_route": [
+            "USD_JPY"
+          ],
+          "total": {
+            "missing_any_required_conversion": 0,
+            "missing_cost_conversion": 0,
+            "missing_margin_conversion": 0,
+            "missing_pnl_conversion": 0,
+            "observed_bars": 272381
+          },
+          "usd_notional_route": [],
+          "yearly": {
+            "2016": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24859
+            },
+            "2017": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24761
+            },
+            "2018": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24864
+            },
+            "2019": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24856
+            },
+            "2020": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24944
+            },
+            "2021": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24950
+            },
+            "2022": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24839
+            },
+            "2023": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24860
+            },
+            "2024": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24960
+            },
+            "2025": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 24864
+            },
+            "2026": {
+              "missing_any_required_conversion": 0,
+              "missing_cost_conversion": 0,
+              "missing_margin_conversion": 0,
+              "missing_pnl_conversion": 0,
+              "observed_bars": 23624
+            }
+          }
+        }
+      }
+    },
+    "availability_not_real_broker_conversion_factors": true,
+    "backtest_permitted": false,
+    "data_certified": false,
+    "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+    "data_writes": false,
+    "granularity": "M15",
+    "no_broker_calls": true,
+    "no_stale_or_future_quote_fill": true,
+    "source": "OANDA_PRACTICE_V20_GET",
+    "status": "EXACT_EVENT_CONVERSION_AVAILABILITY_AUDITED"
+  },
+  "costs": {
+    "hypothetical_only": true,
+    "approval_pending": true,
+    "verified_historical_financing": false,
+    "verified_historical_commission": false,
+    "verified_historical_margin": false
+  },
+  "strategy_results_computed": false,
+  "backtest_permitted": false,
+  "news_used": false,
+  "broker_writes": false
+}
