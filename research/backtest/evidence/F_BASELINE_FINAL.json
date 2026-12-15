@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "status": "F_COMPLETED_DEVELOPMENT_BASELINE_DESCRIPTIVE_NOT_ACCEPTED",
+  "workflow_run_id": 49615226501,
+  "workflow_job_id": 152795207336,
+  "run_attempt": 1,
+  "workflow_conclusion": "success",
+  "workflow_tested_commit": "02beac8800b4e0b4b18117ab2f20e2867abd4a37",
+  "authorization_commit": "bc10e80b5cf8294ad013593c8709033477ea5f3b",
+  "authorization_sha256": "225c27fa69ec1884c632e6182677f275f8068bfc1a9e1a0a856ab037e3bd64a1",
+  "preflight_evidence_commit": "1b4f86d318ea0db56dc8e72d1d55f37c6f839891",
+  "aggregate_commit": "19a78768263700591679bfc7aa622f1c8f1b2d7f",
+  "aggregate_path": "research/backtest/evidence/F_BASELINE_AGGREGATE.json",
+  "aggregate_sha256": "63b073d9227f791aef7388e9a223ee89f4328dd0160107a69b5263317ba10ae3",
+  "model_evidence_sha256": "4ec1c704f2270045a189754ccba0c1d2f9dc3607a022704a28b94ce24c7e38ac",
+  "market_data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+  "current_metadata_commit": "f1281356202adc4f91b31b8bf8bf1ac1595732be",
+  "source": "OANDA_NATIVE_MBA_M15",
+  "authorization": {
+    "account": {
+      "currency": "USD",
+      "initial_capital": "10000",
+      "synthetic": true
+    },
+    "cost_scenario": "BASE_MODEL",
+    "limits_provenance": "CURRENT_OANDA_SNAPSHOT_HYPOTHETICAL",
+    "management": "FULL_SL_TP",
+    "news_used": false,
+    "profile": "R0_REFERENCE",
+    "publication": "PUBLIC_AGGREGATES_PRIVATE_EPHEMERAL",
+    "schema_version": 1,
+    "scope": {
+      "from_utc": "2016-01-01T00:00:00+00:00",
+      "granularity": "M15",
+      "pairs": [
+        "EUR_USD",
+        "GBP_USD",
+        "USD_JPY",
+        "AUD_USD",
+        "USD_CAD",
+        "NZD_USD",
+        "EUR_JPY",
+        "GBP_JPY"
+      ],
+      "to_exclusive_utc": "2022-01-01T00:00:00+00:00"
+    },
+    "statistics": {
+      "confidence": 0.95,
+      "draws": 5000,
+      "seed": 187
+    },
+    "status": "USER_APPROVED_F_DEVELOPMENT_ONLY",
+    "trial_id": "F_BASELINE_V1_DEVELOPMENT_2016_2021",
+    "validation_final_authorized": false
+  },
+  "synthetic_tests_passed": 196,
+  "run_telemetry": {
+    "elapsed_seconds": 217.781,
+    "peak_rss_mib": 3676.45
+  },
+  "native_rows": 1193664,
+  "experiment_registry": {
+    "historical_trials": 1,
+    "journal_rows": 2,
+    "mode": "F_DEVELOPMENT_BASELINE_BUNDLE",
+    "outcomes": {
+      "COMPLETED": 1
+    },
+    "registered_trials": 1,
+    "sha256": "b52d6fa3d957b1b08fc6836ed5944a283fab4bf08e4fbe6067da01dc2e5070f9"
+  },
+  "models": {
+    "R0_PORTFOLIO": {
+      "summary": {
+        "breakeven": 0,
+        "closed": 9,
+        "duration_min_lower": {
+          "mean": 146.66666666666666,
+          "observations": 9
+        },
+        "duration_min_upper": {
+          "mean": 161.66666666666666,
+          "observations": 9
+        },
+        "expectancy_r": -0.23789604858801588,
+        "explicit_cost_r": {
+          "mean": 0.0860505562842771,
+          "observations": 9
+        },
+        "gross_expectancy_r": -0.15184549230373878,
+        "gross_pf": {
+          "status": "FINITE",
+          "value": 0.813012907905512
+        },
+        "known": 9,
+        "losses": 7,
+        "mae_known_r": {
+          "mean": 0.9265222382590615,
+          "observations": 9
+        },
+        "mae_possible_r": {
+          "mean": 1.1210329777115395,
+          "observations": 9
+        },
+        "mfe_known_r": {
+          "mean": 0.9693209308623225,
+          "observations": 9
+        },
+        "mfe_possible_r": {
+          "mean": 1.0728793912835277,
+          "observations": 9
+        },
+        "net_pf": {
+          "status": "FINITE",
+          "value": 0.7234795918595092
+        },
+        "opening_spread_stop_pct": {
+          "mean": 27.478031949775097,
+          "observations": 9
+        },
+        "possible_only_stops": 0,
+        "slippage_quote_r": {
+          "mean": 0.040008891913910924,
+          "observations": 9
+        },
+        "total_net_r": -2.141064437292143,
+        "unknown": 0,
+        "unknown_paths": 0,
+        "win_rate": 0.2222222222222222,
+        "wins": 2
+      },
+      "positive_strata": {
+        "pair": {
+          "declared": 8,
+          "fraction_of_all_declared": 0.125,
+          "independent_support_verified": false,
+          "positive": 1,
+          "with_known_and_no_unknown": 2
+        },
+        "year": {
+          "declared": 6,
+          "fraction_of_all_declared": 0.16666666666666666,
+          "independent_support_verified": false,
+          "positive": 1,
+          "with_known_and_no_unknown": 3
+        }
+      },
+      "raw_first_touch_cost_checks": 9,
+      "trade_counts": {
+        "closed": 9,
+        "missing_outcomes": 0,
+        "modeled_entries": 9,
+        "open_unresolved": 0,
+        "unknown_reservations": 0
+      },
+      "final_nav": 9890.53230641988,
+      "portfolio_drawdown": {
+        "complete_sampled_path": true,
+        "crosses_unknown_count": 0,
+        "episode_count": 4,
+        "intrabar_path_known": false,
+        "longest_unrecovered_observed_seconds": 136821600,
+        "max_observed_drawdown_pct": 1.7339828568947004,
+        "maximum_observed_recovery_seconds": 16916400,
+        "observations": 421110,
+        "recovered_count": 3,
+        "unknown_observations": 0,
+        "unrecovered_count": 1
+      }
+    },
+    "SIGNAL_ONLY": {
+      "summary": {
+        "breakeven": 0,
+        "closed": 33,
+        "duration_min_lower": {
+          "mean": 299.53125,
+          "observations": 32
+        },
+        "duration_min_upper": {
+          "mean": 314.0625,
+          "observations": 32
+        },
+        "expectancy_r": -0.02952271941346496,
+        "explicit_cost_r": {
+          "mean": 0.1083135999817941,
+          "observations": 32
+        },
+        "gross_expectancy_r": 0.07879088056832914,
+        "gross_pf": {
+          "status": "FINITE",
+          "value": 1.104051976158071
+        },
+        "known": 32,
+        "losses": 23,
+        "mae_known_r": {
+          "mean": 0.9170629025467976,
+          "observations": 32
+        },
+        "mae_possible_r": {
+          "mean": 1.0932006226260738,
+          "observations": 32
+        },
+        "mfe_known_r": {
+          "mean": 1.0756047965660578,
+          "observations": 32
+        },
+        "mfe_possible_r": {
+          "mean": 1.2484767813607887,
+          "observations": 32
+        },
+        "net_pf": {
+          "status": "FINITE",
+          "value": 0.9641927113891609
+        },
+        "opening_spread_stop_pct": {
+          "mean": 29.813603094750746,
+          "observations": 32
+        },
+        "possible_only_stops": 0,
+        "slippage_quote_r": {
+          "mean": 0.042583385314925434,
+          "observations": 32
+        },
+        "total_net_r": -0.9447270212308778,
+        "unknown": 1,
+        "unknown_paths": 0,
+        "win_rate": 0.28125,
+        "wins": 9
+      },
+      "positive_strata": {
+        "pair": {
+          "declared": 8,
+          "fraction_of_all_declared": 0.125,
+          "independent_support_verified": false,
+          "positive": 1,
+          "with_known_and_no_unknown": 2
+        },
+        "year": {
+          "declared": 6,
+          "fraction_of_all_declared": 0.3333333333333333,
+          "independent_support_verified": false,
+          "positive": 2,
+          "with_known_and_no_unknown": 5
+        }
+      },
+      "raw_first_touch_cost_checks": 33,
+      "candidate_outcomes": {
+        "CLOSED_MODELED:STOP_GAP_OPEN": 1,
+        "CLOSED_MODELED:STOP_INTRABAR": 22,
+        "CLOSED_MODELED:TARGET_INTRABAR": 10,
+        "REJECTED:ENTRY_SESSION_CLOSED": 38,
+        "REJECTED:ENTRY_SPREAD_LIMIT": 172
+      }
+    }
+  },
+  "observations": {
+    "selected_unique_setups": 243,
+    "grade_A": 0,
+    "grade_B": 243,
+    "spread_rejected": 172,
+    "session_rejected": 38,
+    "eligible_signal_only": 33,
+    "portfolio_streak_rejected": 24,
+    "portfolio_admitted": 9,
+    "minimum_independent_trade_target": 300,
+    "expectancy_target_R": 0.15,
+    "profit_factor_target": 1.2,
+    "descriptive_point_targets_met": false
+  },
+  "restrictions": {
+    "news_used": false,
+    "validation_or_final_read": false,
+    "broker_calls": false,
+    "live_orders_authorized": false,
+    "historical_costs_verified": false,
+    "historical_margin_verified": false,
+    "coverage_and_independence_certified": false,
+    "cost_stress_run": false,
+    "publication": "Public aggregates only; raw candles, receipt, private ledgers and registry removed from runner in cleanup step."
+  },
+  "interpretation": [
+    "Data and execution path reproduced under the authorized hypothetical cost and margin model, not certified historical broker costs or complete independent market coverage.",
+    "Insufficient known closed trades, negative net expectancy, and profit factor below target in both models. A single SIGNAL_ONLY closed path has unknown monetary result; its known subset is not treated as a complete sample.",
+    "No Grade A selected. Permanent reference streak gate materially reduces portfolio sample; low observed NAV drawdown does not establish safety.",
+    "Do not tune or open validation/final data. Next stage: isolated source-level investigation of score normalization, spread/session filtering, and streak suspension, with preregistered single-change experiments on development only. No production changes or broker action authorized."
+  ]
+}
