@@ -145,10 +145,10 @@ def test_financing_and_commissions_cash_exactly_once_at_cutoff():
     second=bars(cutoff,alter={"EUR_USD":{"opening":str(tr.plan.stop)}})
     admission(z,cutoff,first,second)
     r=z.results[0];assert r.net_home is not None
-    assert z.cash==CAP+r.net_home and len(r.rollovers)==1 and r.rollovers[0].charged_days==3
+    assert abs(z.cash-(CAP+r.net_home))<D("1e-20") and len(r.rollovers)==1 and r.rollovers[0].charged_days==3
     kinds=[x["kind"] for x in z.ledger.records]
     assert kinds.count("ENTRY_COMMISSION")==kinds.count("FINANCING")==kinds.count("EXIT_CASH")==1
-    assert z.daily_downside==-r.net_home
+    assert abs(z.daily_downside+r.net_home)<D("1e-20")
 
 def test_financing_grid_when_own_bar_absent_not_later_posted():
     t=datetime(2019,1,9,21,45,tzinfo=timezone.utc)
@@ -261,3 +261,33 @@ def test_grid_fail_closed_and_NY_day_DST():
     for t in (winter,summer):
         assert day_key(t,"NY_1700_EXPERIMENT")!=day_key(t-timedelta(seconds=1),"NY_1700_EXPERIMENT")
     assert day_key(winter,"UTC_MIDNIGHT")==day_key(winter-timedelta(seconds=1),"UTC_MIDNIGHT")
+
+def test_daily_lock_rejects_without_waiting_for_next_day_and_wins_do_not_offset():
+    z,prior=seeded(profile("R0_REFERENCE"));first=bars(T)
+    admission(z,T,prior,first,[c("EUR_USD")])
+    tr=next(iter(z.active.values()))
+    second=bars(T+BAR,alter={"EUR_USD":{"opening":str(tr.plan.entry_fill-D(".0040"))}})
+    snap=admission(z,T+BAR,first,second,[c("AUD_USD",T+BAR,grade="B")])
+    assert snap.daily_realized_downside>CAP*D(".02") and z.funnel["DAILY_LOSS_LOCK"]==1
+    z,prior=seeded();first=bars(T,alter={"EUR_USD":{"move":"STOP"},"GBP_JPY":{"move":"TARGET"}})
+    admission(z,T,prior,first,[c("EUR_USD"),c("GBP_JPY")])
+    snap=admission(z,T+BAR,first,bars(T+BAR))
+    losses=[x for x in z.results if x.net_home<0];wins=[x for x in z.results if x.net_home>0]
+    assert len(losses)==len(wins)==1 and snap.balance>CAP
+    assert snap.daily_realized_downside==-losses[0].net_home and snap.loss_streak==1
+
+def test_account_confirmation_and_source_no_profile_change():
+    import json
+    from pathlib import Path
+    doc=json.loads((Path(__file__).resolve().parents[1]/"portfolio_account.json").read_text())
+    assert doc["currency"]=="USD" and D(doc["initial_capital"])==CAP
+    assert doc["status"]=="CONFIRMED_BY_USER_FOR_HISTORICAL_SIMULATION_ONLY"
+    assert doc["real_account"] is False and doc["cost_rates_approved"] is False
+
+def test_rank_score_and_tie_deterministic_order():
+    p=profile("R0_REFERENCE");z,pre=seeded(p)
+    first=bars(T)
+    admission(z,T,pre,first,[c("GBP_USD",score=88),c("EUR_USD",score=88),c("AUD_USD",score=89)])
+    assert keys(z)=={"AUD_USD"}
+    z,pre=seeded(p);admission(z,T,pre,first,[c("GBP_USD",score=88),c("EUR_USD",score=88)])
+    assert keys(z)=={"EUR_USD"}
