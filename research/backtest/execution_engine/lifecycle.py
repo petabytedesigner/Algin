@@ -198,6 +198,25 @@ class Trade:
             self.financing.append(Financing(cutoff,days,usd,home))
         self.financing_through=through
 
+    @transition
+    def accrue_grid_open(self,event_time,opening_quotes):
+        """Portfolio cash event at each grid open, including absent own bar.
+
+        Prior observed bar must already be resolved. Only simultaneous OPEN
+        quotes are accepted; no later lookup. on_open at the same timestamp
+        finds no duplicate cutoff because financing_through has advanced.
+        """
+        self._active();grid(event_time)
+        if self.pending is not None or self.last_close is None or event_time<self.last_close:
+            raise IngestError("EXECUTION_PORTFOLIO_ROLLOVER_ORDER")
+        if not isinstance(opening_quotes,Mapping) or any(
+            not isinstance(q,Quote) or k!=q.instrument or q.event_time!=event_time or q.phase!="OPEN"
+            for k,q in opening_quotes.items()):
+            raise IngestError("EXECUTION_PORTFOLIO_ROLLOVER_QUOTE")
+        before=len(self.financing)
+        self._accrue(event_time,opening_quotes)
+        return tuple(self.financing[before:])
+
     def _record_gap(self,start,end,source_confirmed):
         gap=gap_between(start,end,source_confirmed=source_confirmed)
         if gap is not None:
