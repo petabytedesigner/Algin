@@ -1,0 +1,90 @@
+name: ALGIN — Ë integrated native verification
+on:
+  push:
+    branches: [research/algin-backtest-v1-2026-12-13]
+    paths:
+      - '.github/workflows/algin-backtest-integrated-verification.yml'
+permissions:
+  contents: read
+concurrency:
+  group: algin-integrated-verification
+  cancel-in-progress: false
+jobs:
+  synthetic:
+    if: github.repository == 'petabytedesigner/Algin' && github.ref == 'refs/heads/research/algin-backtest-v1-2026-12-13'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify integration-only changes against completed E
+        run: |
+          set -euo pipefail
+          pin=cfd023c5cfc7ba4fd56739c2ceca9b87500bed94
+          git fetch --quiet --no-tags --depth=1 origin "$pin"
+          python - <<'PY'
+          import subprocess
+          changed=subprocess.check_output(["git","diff","--name-only","cfd023c5cfc7ba4fd56739c2ceca9b87500bed94","HEAD"],text=True).splitlines()
+          exact={"research/backtest/INTEGRATION_MODEL.md",".github/workflows/algin-backtest-integrated-verification.yml"}
+          assert changed and all(p in exact or p.startswith(("research/backtest/integration_engine/","research/backtest/integration_tests/")) for p in changed)
+          print("INTEGRATION_ONLY_PINNED_E_AND_OPERATIONAL_SOURCE_VERIFIED")
+          PY
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - run: python -m pip install --no-deps -r research/backtest/data_pipeline/requirements.txt
+      - name: Hand-calculated integrated fixtures and all prior research regressions
+        env:
+          PYTHONPATH: ${{ github.workspace }}/research/backtest
+        run: python -m pytest -q research/backtest/integration_tests research/backtest/statistics_tests research/backtest/portfolio_tests research/backtest/execution_tests research/backtest/signal_tests research/backtest/data_tests
+  native:
+    needs: synthetic
+    if: github.repository == 'petabytedesigner/Algin' && github.ref == 'refs/heads/research/algin-backtest-v1-2026-12-13'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - run: python -m pip install --no-deps -r research/backtest/data_pipeline/requirements.txt
+      - name: Restore only pinned 2018 warmup and 2019 M15 source files
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GH_PROMPT_DISABLED: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(gh api repos/petabytedesigner/Data --jq 'select(.id == 1495404540 and .private == true and .full_name == "petabytedesigner/Data") | .id')" = 1495404540
+          pin=ca330eca1a75fdf4a1ce456cdd197adcfae664f2
+          test "$(gh api repos/petabytedesigner/Data/git/ref/heads/main --jq .object.sha)" = "$pin"
+          dest="$RUNNER_TEMP/algin-integration-data"
+          test ! -e "$dest" && test ! -L "$dest"
+          gh auth setup-git --hostname github.com
+          git clone --quiet --filter=blob:none --depth=1 --no-checkout --no-tags --single-branch --branch main https://github.com/petabytedesigner/Data.git "$dest"
+          test "$(git -C "$dest" rev-parse HEAD)" = "$pin"
+          patterns=()
+          for pair in EUR_USD GBP_USD USD_JPY AUD_USD USD_CAD NZD_USD EUR_JPY GBP_JPY; do
+            for year in 2018 2019; do
+              for file in manifest.json M15.parquet M15.receipt.json; do
+                patterns+=("/snapshots/v1/$pair/$year/$file")
+              done
+            done
+          done
+          printf '%s\n' "${patterns[@]}" > "$RUNNER_TEMP/algin-integration-sparse.txt"
+          git -C "$dest" sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/algin-integration-sparse.txt"
+          git -C "$dest" checkout --quiet --detach "$pin"
+          test "$(find "$dest/snapshots" -type f | wc -l)" -eq 48
+          for pattern in "${patterns[@]}"; do test -f "$dest$pattern"; done
+          git -C "$dest" remote remove origin
+          gh auth logout --hostname github.com >/dev/null 2>&1 || true
+          echo "PRIVATE_NATIVE_M15_SCOPE_VERIFIED"
+      - name: Full native signal execution portfolio statistics, exact rerun and truncated prefix
+        run: python -m research.backtest.integration_engine.pilot
+      - name: Remove private checkout and temporary report outputs
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/algin-integration-data" "$RUNNER_TEMP/algin-integration-results" "$RUNNER_TEMP/algin-integration-sparse.txt"
