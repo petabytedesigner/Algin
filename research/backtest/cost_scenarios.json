@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED_NOT_APPROVED",
+  "historical_costs_verified": false,
+  "spread_source": "OANDA_NATIVE_BID_ASK",
+  "account": {
+    "currency": "USD",
+    "initial_capital": 10000,
+    "status": "PROPOSED_NOT_APPROVED"
+  },
+  "defaults": {
+    "spread_multiplier": 1,
+    "market_entry_slippage_pips": 0.2,
+    "market_exit_slippage_pips": 0.2,
+    "tp_limit_slippage_pips": 0,
+    "commission_usd_per_100000_notional_per_filled_side": 3.5,
+    "financing_annual_debit_fraction": 0.05,
+    "financing_schedule": "MODELED_WEEKDAYS_17_AMERICA_NEW_YORK_WEDNESDAY_3X",
+    "entry_delay_bars": 0
+  },
+  "scenarios": [
+    {
+      "id": "SPREAD_ONLY_DIAGNOSTIC",
+      "overrides": {
+        "market_entry_slippage_pips": 0,
+        "market_exit_slippage_pips": 0,
+        "commission_usd_per_100000_notional_per_filled_side": 0,
+        "financing_annual_debit_fraction": 0
+      },
+      "not_full_net_cost": true
+    },
+    {
+      "id": "BASE_MODEL",
+      "overrides": {}
+    },
+    {
+      "id": "SLIPPAGE_STRESS",
+      "overrides": {
+        "market_entry_slippage_pips": 0.5,
+        "market_exit_slippage_pips": 0.5
+      }
+    },
+    {
+      "id": "SPREAD_STRESS",
+      "overrides": {
+        "spread_multiplier": 1.5
+      },
+      "requires_validated_intrabar_stress_model": true
+    },
+    {
+      "id": "COMMISSION_STRESS",
+      "overrides": {
+        "commission_usd_per_100000_notional_per_filled_side": 7
+      }
+    },
+    {
+      "id": "FINANCING_STRESS",
+      "overrides": {
+        "financing_annual_debit_fraction": 0.1
+      }
+    },
+    {
+      "id": "DELAY_STRESS",
+      "overrides": {
+        "entry_delay_bars": 1
+      }
+    },
+    {
+      "id": "COMBINED_STRESS",
+      "overrides": {
+        "spread_multiplier": 1.5,
+        "market_entry_slippage_pips": 0.5,
+        "market_exit_slippage_pips": 0.5,
+        "commission_usd_per_100000_notional_per_filled_side": 7,
+        "financing_annual_debit_fraction": 0.1,
+        "entry_delay_bars": 1
+      },
+      "requires_validated_intrabar_stress_model": true,
+      "not_attribution_experiment": true
+    }
+  ],
+  "actual_order_price_bound_separate_from_model": true,
+  "profile_changes": false,
+  "news_calendar": false,
+  "mt5": false
+}
