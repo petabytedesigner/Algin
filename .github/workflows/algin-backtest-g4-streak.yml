@@ -1,0 +1,135 @@
+name: ALGIN — G4 simulated loss-streak recovery
+on:
+  push:
+    branches: [research/algin-backtest-v1-2026-12-13]
+    paths:
+      - '.github/workflows/algin-backtest-g4-streak.yml'
+permissions:
+  contents: read
+concurrency:
+  group: algin-g4-streak-development
+  cancel-in-progress: false
+jobs:
+  streak:
+    if: github.repository == 'petabytedesigner/Algin' && github.ref == 'refs/heads/research/algin-backtest-v1-2026-12-13' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify only G4 additions since G2/G3 evidence
+        run: |
+          set -euo pipefail
+          pin=53c66f1f790d28b12c85d596736188beaa071dee
+          git fetch --quiet --no-tags --depth=1 origin "$pin"
+          python - <<'PY'
+          import subprocess
+          changed=subprocess.check_output(["git","diff","--name-only","53c66f1f790d28b12c85d596736188beaa071dee","HEAD"],text=True).splitlines()
+          assert set(changed)=={"research/backtest/G4_STREAK_PROTOCOL.json","research/backtest/g4_streak_audit.py","research/backtest/g4_tests/test_streak_audit.py",".github/workflows/algin-backtest-g4-streak.yml"}
+          print("G4_F_AND_ONGOING_RESEARCH_FROZEN")
+          PY
+          test ! -e research/backtest/evidence/G4_STREAK_AGGREGATE.json
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.18'
+      - run: python -m pip install --no-deps -r research/backtest/data_pipeline/requirements.txt
+      - name: Validate isolated G4 protocol and synthetic regressions
+        env:
+          PYTHONPATH: ${{ github.workspace }}/research/backtest
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from research.backtest.baseline_engine.authorization import validate
+          doc=validate(json.loads(Path("research/backtest/F_BASELINE_AUTHORIZATION.json").read_text()))
+          assert doc["cost_scenario"]=="BASE_MODEL" and doc["limits_provenance"]=="CURRENT_OANDA_SNAPSHOT_HYPOTHETICAL"
+          print("F_DEVELOPMENT_AUTHORIZATION_VERIFIED")
+          PY
+          python -m pytest -q research/backtest/g4_tests research/backtest/g23_tests research/backtest/g1_tests research/backtest/baseline_tests research/backtest/integration_tests research/backtest/statistics_tests research/backtest/portfolio_tests research/backtest/execution_tests research/backtest/signal_tests research/backtest/data_tests
+      - name: Restore only pinned development M15 files and private current-terms receipt
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          GH_PROMPT_DISABLED: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(gh api repos/petabytedesigner/Data --jq 'select(.id == 1495404540 and .private == true and .full_name == "petabytedesigner/Data") | .id')" = 1495404540
+          pin=ca330eca1a75fdf4a1ce456cdd197adcfae664f2
+          meta=f1281356202adc4f91b31b8bf8bf1ac1595732be
+          test "$(gh api repos/petabytedesigner/Data/git/ref/heads/main --jq .object.sha)" = "$pin"
+          test "$(gh api repos/petabytedesigner/Data/git/ref/heads/metadata/backtest-v1 --jq .object.sha)" = "$meta"
+          dest="$RUNNER_TEMP/algin-g4-data"
+          metadata="$RUNNER_TEMP/algin-g4-metadata.json"
+          test ! -e "$dest" && test ! -L "$dest" && test ! -e "$metadata" && test ! -L "$metadata"
+          gh api "repos/petabytedesigner/Data/contents/metadata/backtest-v1/account-instruments.receipt.json?ref=$meta" --jq '.content' | tr -d '\n' | base64 --decode > "$metadata"
+          echo "3871330912f60cd0e56bd1365d5e198faa10ae1f415b634b2072fc93f0e9b948  $metadata" | sha256sum --check --status
+          gh auth setup-git --hostname github.com
+          git clone --quiet --filter=blob:none --depth=1 --no-checkout --no-tags --single-branch --branch main https://github.com/petabytedesigner/Data.git "$dest"
+          test "$(git -C "$dest" rev-parse HEAD)" = "$pin"
+          patterns=()
+          for pair in EUR_USD GBP_USD USD_JPY AUD_USD USD_CAD NZD_USD EUR_JPY GBP_JPY; do
+            for year in 2016 2017 2018 2019 2020 2021; do
+              for file in manifest.json M15.parquet M15.receipt.json; do
+                patterns+=("/snapshots/v1/$pair/$year/$file")
+              done
+            done
+          done
+          printf '%s\n' "${patterns[@]}" > "$RUNNER_TEMP/algin-g4-sparse.txt"
+          git -C "$dest" sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/algin-g4-sparse.txt"
+          git -C "$dest" checkout --quiet --detach "$pin"
+          test "$(find "$dest/snapshots" -type f | wc -l)" -eq 144
+          for pattern in "${patterns[@]}"; do test -f "$dest$pattern"; done
+          git -C "$dest" remote remove origin
+          gh auth logout --hostname github.com >/dev/null 2>&1 || true
+          echo "G4_PRIVATE_DEVELOPMENT_M15_AND_RECEIPT_SCOPE_VERIFIED"
+      - name: Execute preregistered G4 simulated recovery policy
+        run: python -m research.backtest.g4_streak_audit
+      - name: Publish only the verified aggregate report to the research branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/algin-g4-results/public_aggregate.json"
+          target="research/backtest/evidence/G4_STREAK_AGGREGATE.json"
+          test -f "$report" && test ! -L "$report"
+          test ! -e "$target" && test ! -L "$target"
+          test -z "$(git status --porcelain)"
+          python - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          from research.backtest.portfolio_engine.ledger import canon
+          from research.backtest.g1_score_audit import audit_public
+          from research.backtest.g4_streak_audit import protocol_check
+          p=Path(os.environ["RUNNER_TEMP"])/"algin-g4-results/public_aggregate.json"
+          raw=p.read_bytes();d=json.loads(raw);f,protocol=protocol_check()
+          assert raw==canon(d)+b"\n"
+          assert d["status"]=="G4_COMPLETED_DESCRIPTIVE_NOT_ACCEPTANCE"
+          assert d["preregistration"]["code_sha"]==os.environ["GITHUB_SHA"]
+          assert d["protocol"]==protocol
+          assert d["baseline_trace_sha256"]==f["models"]["R0_PORTFOLIO"]["signal_funnel"]["trace_sha256"]
+          assert d["baseline_signals_reproduced"] is True
+          assert d["validation_or_final_read"] is False and d["broker_calls"] is False and d["news_used"] is False
+          assert d["variant_r0"]["funnel_first_reason"].get("LOSS_STREAK_LOCK",0)==0
+          audit_public(d)
+          print("G4_PUBLIC_REPORT_SHA256 "+hashlib.sha256(raw[:-1]).hexdigest())
+          PY
+          test "$(gh api repos/petabytedesigner/Algin/git/ref/heads/research/algin-backtest-v1-2026-12-13 --jq .object.sha)" = "$GITHUB_SHA"
+          cp -- "$report" "$target"
+          chmod 644 "$target"
+          git add -- "$target"
+          test "$(git diff --cached --name-only)" = "$target"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m "Record G4 loss-streak recovery aggregate results"
+          gh auth setup-git --hostname github.com
+          git push --quiet origin HEAD:refs/heads/research/algin-backtest-v1-2026-12-13
+          echo "G4_AGGREGATE_PUBLISHED_COMMIT $(git rev-parse HEAD)"
+      - name: Remove all private prices, metadata and individual trade outputs
+        if: always()
+        run: |
+          rm -rf -- "$RUNNER_TEMP/algin-g4-data" "$RUNNER_TEMP/algin-g4-results" "$RUNNER_TEMP/algin-g4-sparse.txt" "$RUNNER_TEMP/algin-g4-metadata.json"
