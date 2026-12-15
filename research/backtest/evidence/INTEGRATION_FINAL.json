@@ -1,0 +1,83 @@
+{
+  "phase": "Ë",
+  "status": "ENGINEERING_VERIFIED_NATIVE_DEVELOPMENT_NOT_BASELINE",
+  "branch": "research/algin-backtest-v1-2026-12-13",
+  "tested_commit": "03e5357ad5a34d3323e15233aa3a05f04768086d",
+  "previous_verified_E_evidence_commit": "cfd023c5cfc7ba4fd56739c2ceca9b87500bed94",
+  "operational_baseline_commit": "7cff8f064e6be755baa5b176106f536412ac1805",
+  "workflow": {
+    "run_id": 49599944027,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "synthetic",
+        "job_id": 152740157807,
+        "conclusion": "success"
+      },
+      {
+        "name": "native",
+        "job_id": 152740556657,
+        "conclusion": "success"
+      }
+    ],
+    "isolation_check": "INTEGRATION_ONLY_PINNED_E_AND_OPERATIONAL_SOURCE_VERIFIED"
+  },
+  "tests": {
+    "passed": 179,
+    "previous": 165,
+    "added": 14,
+    "runtime_seconds": 3.76
+  },
+  "native_verification": {
+    "acceptance_certified": false,
+    "broker_calls": false,
+    "capital_usd_synthetic": 10000,
+    "cost_scenario": "SPREAD_ONLY_DIAGNOSTIC",
+    "data_commit": "ca330eca1a75fdf4a1ce456cdd197adcfae664f2",
+    "determinism_exact": true,
+    "end_exclusive": "2020-01-01T00:00:00+00:00",
+    "full_trace_sha256": "c915da45ba354d1a85dd6f51be418df038c0e74ce57fa4959c5ae8e3cc5e1937",
+    "granularity": "M15",
+    "historical_costs_verified": false,
+    "historical_performance_released": false,
+    "input_signatures_sha256": "0b76043e8ac629bde35fe238bb07c6dba7dcbdb4fee99fc5d721918d8b49532a",
+    "instrument_count": 8,
+    "limit_provenance": "SYNTHETIC_TEST",
+    "manifest_sha256": "174e279c3016cbed073d92aa0bd4ffc258fa1f6cfe1f4455e3bc7ec9dd104184",
+    "native_rows": 198706,
+    "news_used": false,
+    "portfolio_ledger_events": 70533,
+    "portfolio_ledger_sha256": "2cecb36d4168dfcc1fd7ba48f559247677ffcf55046e97edc996c9dbf0731517",
+    "portfolio_raw_spot_checks": 3,
+    "portfolio_report_sha256": "aa9454195abf326ef87647d31e8fc7503cdb073a7351e57ee741c4d5e7538d9a",
+    "prefix_cut": "2019-07-01T00:00:00+00:00",
+    "prefix_events": 34983,
+    "prefix_ledger_sha256": "9b28d701964ce7f07d13d3e729a0e509deea6b8b842e6618734f747b4fcf651d",
+    "prefix_trace_sha256": "2a75a9f40909ffdd4d5ac2efcb63b4c76823214563c900cb801528e67b9c7747",
+    "private_reports_uploaded": false,
+    "signal_only_raw_spot_checks": 8,
+    "signal_only_report_sha256": "6abcc8081b9369029e4cec6a652a9ac0b52c865f79592476b71b1bd5f456f4b0",
+    "source": "OANDA_NATIVE_MBA",
+    "start": "2019-01-01T00:00:00+00:00",
+    "status": "NATIVE_DEVELOPMENT_INTEGRATION_VERIFIED_NOT_BASELINE",
+    "truncated_input_prefix_exact": true,
+    "validation_or_final_read": false,
+    "warmup_rows": 1592
+  },
+  "engineering_settings": {
+    "profile": "R0_REFERENCE",
+    "account": "USER_CONFIRMED_SYNTHETIC_USD_10000",
+    "spread": "OANDA_NATIVE_BID_ASK",
+    "additional_costs": "ZERO_DIAGNOSTIC_ONLY",
+    "margin": "SYNTHETIC_TEST_RATE_0.05_NOT_HISTORICAL",
+    "resampling": "engineering 100 draws seed 187 confidence .95, not historical acceptance"
+  },
+  "limitations": [
+    "Full native 2019 integration only, not full-length development baseline or evidence of strategy edge.",
+    "Raw source arithmetic independently spot-checked, not visual inspection or actual historical tick/broker fills.",
+    "Internal model results discarded with private checkout; no price rows, monetary/trading performance report, or artifact publicly disclosed.",
+    "Full F scope/long-term private report storage, approved cost and margin assumptions, management/recovery variants and acceptance policy remain to be frozen.",
+    "Validation and final raw prices not loaded; true independent final remains unresolved. Historical experiment registry remains locked."
+  ],
+  "next_phase": "F"
+}
