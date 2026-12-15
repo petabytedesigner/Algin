@@ -1,0 +1,54 @@
+{
+  "phase": "E",
+  "status": "ENGINEERING_VERIFIED_SYNTHETIC_ONLY",
+  "branch": "research/algin-backtest-v1-2026-12-13",
+  "tested_commit": "e9db9a15199f9a9c0fdb230bffd0c09c662a32f7",
+  "previous_verified_DH_evidence_commit": "4d485d889bb251aa2beb1f3d8235d981aa3fddc0",
+  "operational_baseline_commit": "7cff8f064e6be755baa5b176106f536412ac1805",
+  "workflow": {
+    "run_id": 49593816572,
+    "job_id": 152718214454,
+    "conclusion": "success",
+    "isolation_check": "E_ONLY_PINNED_DH_AND_OPERATIONAL_SOURCE_VERIFIED"
+  },
+  "tests": {
+    "passed": 165,
+    "previous": 136,
+    "added": 29,
+    "runtime_seconds": 4.08
+  },
+  "libraries": {
+    "python": "3.11.18",
+    "pandas": "2.2.3",
+    "numpy": "1.26.4",
+    "pyarrow": "19.0.1",
+    "pytest": "8.3.5",
+    "stdlib": [
+      "decimal",
+      "sqlite3",
+      "hashlib"
+    ]
+  },
+  "verified": [
+    "actual synthetic execution ledger 3R and -1R, aggregate expectancy and PF",
+    "verified hash-chain anchor, cash, close and horizon reconciliation",
+    "unknown monetary/path and unresolved states kept separate",
+    "NAV observed drawdown and censored recovery",
+    "all declared pair/year strata including zero count",
+    "grade/direction/session/hour/fee/excursion/duration/R statistics",
+    "D first-reason trace funnel",
+    "merged chronological week block bootstrap and R Monte Carlo",
+    "paired calendar block comparison",
+    "append-only preregistration registry including failed/incomplete trials",
+    "point targets cannot certify historical acceptance"
+  ],
+  "limitations": [
+    "No historical results or credentials; no Data repo reads or broker calls.",
+    "Historical registry and all historical splits intentionally blocked in Phase E until reviewed integration.",
+    "Monte Carlo drawdown in absolute fixed-risk R, not NAV percentage; no independent sample guarantee.",
+    "Random controls and historical cost stress require full replay later; no actual control result.",
+    "Private report output and aligned volatility/overlapping flags, full coverage, source spot check, full engine integration remain for Ë.",
+    "Historical costs, current margin proxy, recovery variants and acceptance support/resampling thresholds not approved; independent final unresolved."
+  ],
+  "next_phase": "Ë"
+}
