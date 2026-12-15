@@ -20,20 +20,23 @@ def audit(repo):
         verify_provenance(m["provenance"],pair,2019)
         rows,stats=validate_gran(root,pair,2019,"M15")
         require(stats==m["granularities"]["M15"],"EXECUTION_SOURCE_MANIFEST")
-        n=0
+        n=0;stress_invalid=0
         for row in rows:
             try:
                 b=Bar.from_row(row)
                 require(b.opening().phase=="OPEN" and b.closing().phase=="CLOSE","EXECUTION_QUOTE_PHASE")
+                stress_invalid+=b.ask.high<b.bid.high or b.ask.low<b.bid.low
             except IngestError as e:
                 raise IngestError("EXECUTION_INPUT_"+pair+"_"+str(e)) from None
             n+=1
         require(n==stats["rows"] and n>0,"EXECUTION_SOURCE_ROW_COUNT")
         out[pair]={"rows":n,"sha256":stats["sha256"],"logical_sha256":stats["logical_sha256"],
-                   "price_tick":str(spec(pair).tick),"pip":str(spec(pair).pip)}
+                   "price_tick":str(spec(pair).tick),"pip":str(spec(pair).pip),
+                   "stress_extrema_order_invalid":stress_invalid}
     return {"status":"NATIVE_BID_ASK_EXECUTION_INPUTS_VERIFIED",
             "source":"OANDA_PRACTICE_V20_GET","data_commit":DATA_COMMIT,"year":2019,"granularity":"M15",
             "total_rows":sum(x["rows"] for x in out.values()),"instruments":out,
+            "stress_extrema_order_invalid":sum(x["stress_extrema_order_invalid"] for x in out.values()),
             "broker_calls":False,"news_used":False,"performance_results_computed":False,
             "backtest_permitted":False,"historical_tradeability_verified":False}
 
