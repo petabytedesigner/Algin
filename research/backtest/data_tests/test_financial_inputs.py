@@ -56,7 +56,7 @@ def test_catalog_fixed_get_and_no_redirect():
             self.calls+=1
             raise HTTPError(req.full_url,307,"private",{"Location":"https://example.invalid"},BytesIO(b"private"))
     x=Redirect()
-    with pytest.raises(IngestError,match="CATALOG_HTTP_307"):m.get_catalog("fake","test",x)
+    with pytest.raises(IngestError,match="CATALOG_HTTP_307_OTHER_ORIGIN"):m.get_catalog("fake","test",x)
     assert x.calls==1
 
 T=datetime(2022,1,5,12,tzinfo=timezone.utc)
